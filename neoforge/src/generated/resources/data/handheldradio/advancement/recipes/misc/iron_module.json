@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "iron_module"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_copper_wire": {
+      "conditions": {
+        "items": [
+          {
+            "items": "handheldradio:copper_wire"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_receiving_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "handheldradio:receiving_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "handheldradio:iron_module"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_receiving_module",
+      "has_copper_wire"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "handheldradio:iron_module"
+    ]
+  }
+}

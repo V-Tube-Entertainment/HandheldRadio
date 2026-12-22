@@ -1,0 +1,6 @@
+{
+  "parent": "handheldradio:item/transceiver/transceiver_in_hand",
+  "textures": {
+    "0": "handheldradio:item/glowing_transceiver_model"
+  }
+}

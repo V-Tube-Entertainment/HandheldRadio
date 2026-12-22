@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "transmitting_module"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "handheldradio:antenna"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "pattern": [
+    " A ",
+    "CIC",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:transmitting_module"
+  }
+}

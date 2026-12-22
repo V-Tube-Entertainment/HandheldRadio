@@ -1,0 +1,30 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "handheldradio:block/speaker",
+			"x": 180
+		},
+		"facing=east": {
+			"model": "handheldradio:block/speaker",
+			"x": 90,
+			"y": 90
+		},
+		"facing=north": {
+			"model": "handheldradio:block/speaker",
+			"x": 90
+		},
+		"facing=south": {
+			"model": "handheldradio:block/speaker",
+			"x": 90,
+			"y": 180
+		},
+		"facing=up": {
+			"model": "handheldradio:block/speaker"
+		},
+		"facing=west": {
+			"model": "handheldradio:block/speaker",
+			"x": 90,
+			"y": 270
+		}
+	}
+}

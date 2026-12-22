@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "handheldradio:block/speaker_back",
+		"side": "handheldradio:block/speaker_side",
+		"top": "handheldradio:block/speaker_front"
+	}
+}

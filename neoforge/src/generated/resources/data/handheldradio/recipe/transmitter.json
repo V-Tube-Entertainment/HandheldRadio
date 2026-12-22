@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "transmitter"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "handheldradio:antenna"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "T": {
+      "item": "handheldradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " A ",
+    "QBT",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:transmitter"
+  }
+}

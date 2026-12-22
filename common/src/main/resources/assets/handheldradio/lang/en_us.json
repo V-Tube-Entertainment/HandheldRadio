@@ -1,0 +1,92 @@
+{
+  "item_group.handheldradio": "Handheld Radio",
+
+  "item.handheldradio.transmitting_module": "Transmitting Module",
+  "item.handheldradio.receiving_module": "Receiving Module",
+  "item.handheldradio.speaker_module": "Speaker Module",
+  "item.handheldradio.listener_module": "Listener Module",
+
+  "item.handheldradio.iron_module": "Iron %1$s Module",
+  "item.handheldradio.gold_module": "Gold %1$s Module",
+  "item.handheldradio.diamond_module": "Diamond %1$s Module",
+  "item.handheldradio.netherite_module": "Netherite %1$s Module",
+
+  "module.handheldradio.empty": "Empty",
+
+  "tooltip.handheldradio.installed_module": "%2$s %1$s Module",
+  "tooltip.handheldradio.charge": "Charge: %s / %s",
+
+  "grade.handheldradio.iron": "Iron",
+  "grade.handheldradio.gold": "Gold",
+  "grade.handheldradio.diamond": "Diamond",
+  "grade.handheldradio.netherite": "Netherite",
+
+
+  "module.handheldradio.clarity": "Clarity",
+  "module.handheldradio.clarity.effects": "Provides clearer audio",
+
+  "module.handheldradio.range": "Range",
+  "module.handheldradio.range.transmitting.effects": "Increases the range",
+  "module.handheldradio.range.receiving.effects": "Increases the range",
+
+  "module.handheldradio.latch": "Latch",
+  "module.handheldradio.latch.effects": "Allows for toggling of the listening state",
+
+  "module.handheldradio.battery": "Battery",
+  "module.handheldradio.battery.effects": "Stores more power in the battery",
+
+  "module.handheldradio.solar": "Solar",
+  "module.handheldradio.solar.effects": "Charges battery in sunlight",
+
+  "item.modifiers.transmitting": "When in Transmitting item:",
+  "item.modifiers.receiving": "When in Receiving item:",
+  "item.modifiers.emitting": "When in Emitting item:",
+  "item.modifiers.listening": "When in Listening item:",
+  "item.modifiers.powering": "When in Powering item:",
+
+  "item.handheldradio.transceiver": "Transceiver",
+  "item.handheldradio.walkie_talkie": "Walkie Talkie",
+  "item.handheldradio.spuddie_talkie": "Spuddie Talkie",
+  "item.handheldradio.copper_wire": "Copper Wire",
+  "block.handheldradio.radio": "Radio",
+  "block.handheldradio.antenna": "Antenna",
+  "block.handheldradio.speaker": "Speaker",
+  "block.handheldradio.microphone": "Microphone",
+  "block.handheldradio.radiosmither": "Radiosmithing Station",
+  "block.handheldradio.frequencer": "Frequencer",
+  "block.handheldradio.receiver": "Receiver",
+  "block.handheldradio.transmitter": "Transmitter",
+  "block.handheldradio.relay": "Relay Tower",
+  "block.handheldradio.dish": "Dish",
+  "block.handheldradio.audio_loader": "Audio Loader",
+  "block.handheldradio.insulator": "Insulator",
+
+  "screen.handheldradio.frequencing.catalyst": "CATALYST",
+  "screen.handheldradio.frequencing.efficiency": "EFFICIENCY: %s%%",
+  "screen.handheldradio.frequencing.antenna_strength": "ANTENNA STRENGTH:",
+
+  "screen.handheldradio.radiosmither": "Radiosmithing Station",
+  "screen.handheldradio.radiosmither.module_type": "The kind of upgrade the modules in the bays will become. Press Apply to fit them.",
+  "screen.handheldradio.radiosmither.am": "AM",
+  "screen.handheldradio.radiosmither.fm": "FM",
+  "screen.handheldradio.radiosmither.am_description": "More range, worse sound quality",
+  "screen.handheldradio.radiosmither.fm_description": "Better sound quality, less range",
+
+  "subtitles.handheldradio.radio_open": "Radio starts broadcasting",
+  "subtitles.handheldradio.radio_close": "Radio stops broadcasting",
+
+  "subtitles.handheldradio.short_circuit": "Wire short-circuits",
+
+  "subtitles.handheldradio.tilt_microphone": "Microphone tilts",
+  "subtitles.handheldradio.press_microphone": "Microphone toggles",
+
+  "subtitles.handheldradio.spin_insulator": "Insulator spins",
+
+  "tooltip.handheldradio.transceiver_frequency": "Frequency: %s",
+  "tooltip.handheldradio.receiver_user": "User: %s",
+
+  "key.handheldradio.use_handheld": "Use Handheld",
+
+  "key.categories.handheldradio.handheldradio": "Handheld Radio"
+}
+

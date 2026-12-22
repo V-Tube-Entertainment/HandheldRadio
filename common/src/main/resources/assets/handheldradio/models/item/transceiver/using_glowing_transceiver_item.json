@@ -1,0 +1,6 @@
+{
+	"parent": "handheldradio:item/transceiver/using_transceiver_item",
+	"textures": {
+		"layer1": "handheldradio:item/transceiver_glow"
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=east": {
+			"model": "handheldradio:block/relay",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "handheldradio:block/relay"
+		},
+		"facing=south": {
+			"model": "handheldradio:block/relay",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "handheldradio:block/relay",
+			"y": 270
+		}
+	}
+}

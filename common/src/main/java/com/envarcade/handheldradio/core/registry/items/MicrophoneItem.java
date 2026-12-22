@@ -1,0 +1,25 @@
+package com.envarcade.handheldradio.core.registry.items;
+
+import com.envarcade.handheldradio.central.Module;
+import com.envarcade.handheldradio.core.central.Alterable;
+import com.envarcade.handheldradio.core.registry.SimpleRadioBlocks;
+import com.envarcade.handheldradio.core.registry.SimpleRadioModules;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+
+public class MicrophoneItem extends BlockItem implements Alterable {
+    public MicrophoneItem(Properties settings) {
+        super(SimpleRadioBlocks.MICROPHONE, settings);
+    }
+
+    @Override
+    public InteractionResult place(BlockPlaceContext context) {
+        return super.place(context);
+    }
+
+    @Override
+    public boolean canAcceptUpgrade(Module upgrade) {
+        return upgrade == SimpleRadioModules.RANGE;
+    }
+}

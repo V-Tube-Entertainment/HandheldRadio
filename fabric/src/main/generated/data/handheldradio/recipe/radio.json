@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "handheldradio:items_enabled",
+      "values": [
+        "radio"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "handheldradio:antenna"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "Y": {
+      "item": "handheldradio:speaker_module"
+    },
+    "Z": {
+      "item": "handheldradio:receiving_module"
+    }
+  },
+  "pattern": [
+    " ZA",
+    "RIC",
+    " Y "
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:radio"
+  }
+}

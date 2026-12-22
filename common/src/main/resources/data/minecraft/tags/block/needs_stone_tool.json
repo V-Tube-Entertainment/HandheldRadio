@@ -1,19 +1,19 @@
 {
   "replace": false,
   "values": [
-    "simpleradio:radio",
-    "simpleradio:radiosmither",
+    "handheldradio:radio",
+    "handheldradio:radiosmither",
 
-    "simpleradio:speaker",
-    "simpleradio:microphone",
+    "handheldradio:speaker",
+    "handheldradio:microphone",
 
-    "simpleradio:receiver",
-    "simpleradio:transmitter",
-    "simpleradio:relay",
-    "simpleradio:dish",
-    "simpleradio:audio_loader",
-    "simpleradio:antenna",
+    "handheldradio:receiver",
+    "handheldradio:transmitter",
+    "handheldradio:relay",
+    "handheldradio:dish",
+    "handheldradio:audio_loader",
+    "handheldradio:antenna",
 
-    "simpleradio:insulator"
+    "handheldradio:insulator"
   ]
 }

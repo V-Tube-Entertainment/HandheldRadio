@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-22T10:48:51.0980811	Tags for minecraft:block mod id handheldradio
+16cd5758a29629c750c3aacc2bc334cd46467421 data/minecraft/tags/block/mineable/axe.json
+260d72300692d172731dc99009b62a04ad06c75f data/minecraft/tags/block/mineable/pickaxe.json
+260d72300692d172731dc99009b62a04ad06c75f data/minecraft/tags/block/needs_stone_tool.json

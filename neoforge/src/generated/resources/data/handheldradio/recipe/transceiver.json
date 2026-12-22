@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "transceiver"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "handheldradio:antenna"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Q": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "W": {
+      "item": "handheldradio:listener_module"
+    },
+    "X": {
+      "item": "handheldradio:transmitting_module"
+    },
+    "Y": {
+      "item": "handheldradio:speaker_module"
+    },
+    "Z": {
+      "item": "handheldradio:receiving_module"
+    }
+  },
+  "pattern": [
+    "AWC",
+    "XIZ",
+    "QYQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:transceiver"
+  }
+}

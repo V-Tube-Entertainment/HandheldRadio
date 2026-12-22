@@ -1,13 +1,13 @@
-// 1.21.1	2026-08-11T01:35:58.3654292	Loot Tables
-b89fe1935e18d27be75e2029cde64a7da0e1ef66 data/simpleradio/loot_table/blocks/antenna.json
-e626f64d2d1662dd23f50ee0eb58b1a872d0d78a data/simpleradio/loot_table/blocks/audio_loader.json
-88344ad53de65e3e8113a9d730d2453a48625aec data/simpleradio/loot_table/blocks/dish.json
-44102d7d898139e02e7024a0efe0f95c2ce14e17 data/simpleradio/loot_table/blocks/frequencer.json
-5c2d08f4efe7382321118ce85e8e092d1541de9c data/simpleradio/loot_table/blocks/insulator.json
-c7fd5ad593c3ef5de5b7cfd3812eebefa934c1ea data/simpleradio/loot_table/blocks/microphone.json
-bf4d769ab926db685afe025533905e835c4db552 data/simpleradio/loot_table/blocks/radio.json
-3ffd7fb7cfadbffa7a225074548018c811093d47 data/simpleradio/loot_table/blocks/radiosmither.json
-01ad984f6618568d97a5bf2630e2d2f6e08963a3 data/simpleradio/loot_table/blocks/receiver.json
-b5ef083d4b3ec395eb558cea308a057802c7c54f data/simpleradio/loot_table/blocks/relay.json
-33e1514c2840e5dcc6dfcbaac354f26a47598c38 data/simpleradio/loot_table/blocks/speaker.json
-d612dab3a4d98f34b6eea0524d14ac782f1e2c20 data/simpleradio/loot_table/blocks/transmitter.json
+// 1.21.1	2026-12-22T10:48:51.0794304	Loot Tables
+b8bb6011d2590c965db24955a3b7c83959ec1b61 data/handheldradio/loot_table/blocks/antenna.json
+8b2441fb7d31e9bd1367c14ed2c2b59049ae708d data/handheldradio/loot_table/blocks/audio_loader.json
+abc4fa2f4103f088f028b453868f89e1d3b2d9ae data/handheldradio/loot_table/blocks/dish.json
+cf046b0b653f93d739476dada719d65359c76057 data/handheldradio/loot_table/blocks/frequencer.json
+29e8f717967d27ad26d340c9e2d9ad577e64f02d data/handheldradio/loot_table/blocks/insulator.json
+d760108336b5ac6323d6bdd7ffc6442d5f4559fb data/handheldradio/loot_table/blocks/microphone.json
+d3503f01bd391e4b226d1eff5683db4bca46f70b data/handheldradio/loot_table/blocks/radio.json
+e99ff56f1381493bf7379398031aac8a457909ff data/handheldradio/loot_table/blocks/radiosmither.json
+1847e665a0b735817c85353f16e317105efc38c0 data/handheldradio/loot_table/blocks/receiver.json
+fa0dca6e5602a3168dca2f9f5c9fc2a26785c3dd data/handheldradio/loot_table/blocks/relay.json
+60fbb8e238fefddc0ca4dc76d83f99d9916d4e0e data/handheldradio/loot_table/blocks/speaker.json
+7b449e7f8bd28210dc41a805c44a530b5391847a data/handheldradio/loot_table/blocks/transmitter.json

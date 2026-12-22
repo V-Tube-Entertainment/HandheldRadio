@@ -8,30 +8,31 @@
         "${mod_author}"
     ],
     "contact": {
-        "homepage": "https://fabricmc.net/",
-        "sources": "https://github.com/FabricMC/fabric-example-mod"
+        "homepage": "https://github.com/V-Tube-Entertainment/HandheldRadio",
+        "issues": "https://github.com/V-Tube-Entertainment/HandheldRadio/issues",
+        "sources": "https://github.com/V-Tube-Entertainment/HandheldRadio"
     },
     "license": "${license}",
     "icon": "assets/${mod_id}/${mod_id}.png",
     "environment": "*",
     "entrypoints": {
         "fabric-gametest": [
-            "com.codinglitch.simpleradio.gametest.SimpleRadioTests"
+            "com.envarcade.handheldradio.gametest.SimpleRadioTests"
         ],
         "fabric-datagen": [
-            "com.codinglitch.simpleradio.datagen.SimpleRadioDataGenerator"
+            "com.envarcade.handheldradio.datagen.SimpleRadioDataGenerator"
         ],
         "main": [
-            "com.codinglitch.simpleradio.SimpleRadio"
+            "com.envarcade.handheldradio.SimpleRadio"
         ],
         "client": [
-            "com.codinglitch.simpleradio.client.SimpleRadioClient"
+            "com.envarcade.handheldradio.client.SimpleRadioClient"
         ],
         "voicechat": [
-            "com.codinglitch.simpleradio.RadioPlugin"
+            "com.envarcade.handheldradio.RadioPlugin"
         ],
         "lexiconfig": [
-            "com.codinglitch.simpleradio.SimpleRadioLibrary"
+            "com.envarcade.handheldradio.SimpleRadioLibrary"
         ]
     },
     "mixins": [
@@ -50,6 +51,6 @@
     "suggests": {
         "another-mod": "*"
     },
-    "accessWidener" : "simpleradio.classtweaker"
+    "accessWidener" : "handheldradio.classtweaker"
 }
   

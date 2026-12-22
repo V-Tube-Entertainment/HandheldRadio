@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "speaker_module"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    }
+  },
+  "pattern": [
+    " N ",
+    " I ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:speaker_module"
+  }
+}

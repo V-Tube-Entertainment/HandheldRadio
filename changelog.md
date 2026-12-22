@@ -9,11 +9,15 @@
 - Directional dishes: receivers with enormous reach along the axis they point and almost none off it.
 - An audio loader block that broadcasts a music disc over a frequency.
 
+### Changed
+- Renamed the mod from Simple Radio to Handheld Radio. The mod id is now `handheldradio` and the Java package is `com.envarcade.handheldradio`. Blocks, items and configs from worlds that used the `simpleradio` id do not carry over, and resource packs, datapacks and addons need updating to the new id.
+
 ### Compatibility
 - Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish aimed at the sky is what makes such a link practical.
 - Etched. Records can now be identified and broadcast over a frequency, and streamed back on the receiving end. This was previously stubbed out.
 
 ### Fixed
+- Removing the catalyst from an audio loader did not stop the disc it was broadcasting.
 - Radios on Sable and Create Aeronautics sub-levels. Antenna scanning, sound playback, activity updates and wire routing all read the projected position where they needed the block's real one, which broke ranges and could silence blocks entirely on an assembled vehicle.
 - Handheld radios carried on a sub-level reported their raw plot-grid position instead of a world one.
 - Speaker audio channels were created half a block off before the first tick corrected them.

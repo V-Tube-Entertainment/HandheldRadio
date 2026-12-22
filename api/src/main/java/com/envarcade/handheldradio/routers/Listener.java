@@ -1,0 +1,15 @@
+package com.envarcade.handheldradio.routers;
+
+import com.envarcade.handheldradio.radio.Source;
+
+import java.util.function.UnaryOperator;
+
+public interface Listener extends Router {
+
+    float getRange();
+    void setRange(float range);
+
+    void transformer(UnaryOperator<Source> transformer);
+
+    void listen(Source source);
+}

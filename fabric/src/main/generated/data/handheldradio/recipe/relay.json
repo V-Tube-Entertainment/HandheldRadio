@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "handheldradio:items_enabled",
+      "values": [
+        "relay"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "handheldradio:antenna"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "R": {
+      "item": "handheldradio:receiving_module"
+    },
+    "T": {
+      "item": "handheldradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " A ",
+    "TBR",
+    "QCQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:relay"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "radio_open": {
+    "subtitle": "subtitles.handheldradio.radio_open",
+    "sounds": [
+      "handheldradio:radio_open"
+    ]
+  },
+  "radio_close": {
+    "subtitle": "subtitles.handheldradio.radio_close",
+    "sounds": [
+      "handheldradio:radio_close"
+    ]
+  },
+  "short_circuit": {
+    "sounds": [
+      "handheldradio:short_circuit/short_circuit1",
+      "handheldradio:short_circuit/short_circuit2"
+    ],
+    "subtitle": "subtitles.handheldradio.short_circuit"
+  },
+  "press_microphone": {
+    "subtitle": "subtitles.handheldradio.press_microphone",
+    "sounds": [
+      "handheldradio:press_microphone"
+    ]
+  },
+  "tilt_microphone": {
+    "sounds": [
+      "handheldradio:tilt_microphone/tilt_microphone1",
+      "handheldradio:tilt_microphone/tilt_microphone2",
+      "handheldradio:tilt_microphone/tilt_microphone3"
+    ],
+    "subtitle": "subtitles.handheldradio.tilt_microphone"
+  },
+  "spin_insulator": {
+    "subtitle": "subtitles.handheldradio.spin_insulator",
+    "sounds": [
+      "handheldradio:spin_insulator"
+    ]
+  }
+}
+

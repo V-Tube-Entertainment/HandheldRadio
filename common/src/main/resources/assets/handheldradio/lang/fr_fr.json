@@ -1,0 +1,62 @@
+{
+  "item_group.handheldradio": "Handheld Radio",
+
+  "item.handheldradio.transmitting_module": "Module de transmission",
+  "item.handheldradio.receiving_module": "Module de réception",
+  "item.handheldradio.speaker_module": "Module de haut-parleur",
+  "item.handheldradio.listener_module": "Module de captation",
+
+  "item.handheldradio.iron_module": "Module %1$s en fer",
+  "item.handheldradio.gold_module": "Module %1$s en or",
+  "item.handheldradio.diamond_module": "Module %1$s en diamant",
+  "item.handheldradio.netherite_module": "Module %1$s en netherite",
+
+  "module.handheldradio.empty": "vide",
+
+  "upgrade.handheldradio.clarity": "Clarté",
+  "upgrade.handheldradio.clarity.effects": "Rend le son plus clair",
+
+  "upgrade.handheldradio.range": "Portée",
+  "upgrade.handheldradio.range.transmitting.effects": "Augmente la portée",
+  "upgrade.handheldradio.range.receiving.effects": "Augmente la portée",
+
+  "upgrade.handheldradio.latch": "Interrupteur",
+  "upgrade.handheldradio.latch.effects": "Permet de basculer l'écoute",
+
+  "upgrade.handheldradio.battery": "Batterie",
+  "upgrade.handheldradio.battery.effects": "Stocke plus d'énergie dans la batterie",
+
+  "upgrade.handheldradio.solar": "Solaire",
+  "upgrade.handheldradio.solar.effects": "Recharge la batterie au soleil",
+
+  "item.modifiers.transmitting": "Dans un item de transmission :",
+  "item.modifiers.receiving": "Dans un item de réception :",
+  "item.modifiers.emitting": "Dans un item d'émission :",
+  "item.modifiers.listening": "Dans un item de captation :",
+  "item.modifiers.powering": "Dans un item de charge :",
+
+  "item.handheldradio.transceiver": "Émetteur-récepteur",
+  "item.handheldradio.walkie_talkie": "Talkie-walkie",
+  "item.handheldradio.spuddie_talkie": "Talkie-patate",
+  "block.handheldradio.radio": "Radio",
+  "block.handheldradio.antenna": "Antenne",
+  "block.handheldradio.speaker": "Haut-parleur",
+  "block.handheldradio.microphone": "Microphone",
+  "block.handheldradio.radiosmither": "Station radio",
+  "block.handheldradio.frequencer": "Fréquenceur",
+
+  "screen.handheldradio.radiosmither": "Station radio",
+  "screen.handheldradio.radiosmither.am": "AM",
+  "screen.handheldradio.radiosmither.fm": "FM",
+  "screen.handheldradio.radiosmither.am_description": "Plus de portée, son de moins bonne qualité",
+  "screen.handheldradio.radiosmither.fm_description": "Son de meilleure qualitée, moins de portée",
+
+  "screen.handheldradio.radiosmither.frequency": "Définir la fréquence",
+
+  "subtitles.handheldradio.radio_open": "La radio commence à émettre",
+  "subtitles.handheldradio.radio_close": "La radio cesse d'émettre",
+
+  "tooltip.handheldradio.transceiver_frequency": "Fréquence : %s",
+  "tooltip.handheldradio.receiver_user": "Utilisateur·ice : %s"
+}
+

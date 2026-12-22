@@ -17,6 +17,10 @@
 
 ---
 
+# Handheld Radio
+
+Handheld Radio is a fork of [Simple Radio](https://github.com/CodinGlitch/SimpleRadio) by CodinGlitch, licensed under the GNU GPLv3. The links and badges on this page lead to the original project.
+
 ## Overview
 
 This mod is a plugin of Simple Voice Chat which adds radio communication over frequencies you can use to communicate with your friends while far away!

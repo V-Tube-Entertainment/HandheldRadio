@@ -1,0 +1,77 @@
+{
+  "item_group.handheldradio": "Handheld Radio",
+
+  "item.handheldradio.transmitting_module": "Модуль передатчика",
+  "item.handheldradio.receiving_module": "Модуль приёмника",
+  "item.handheldradio.speaker_module": "Модуль динамика",
+  "item.handheldradio.listener_module": "Модуль микрофона",
+
+  "item.handheldradio.iron_module": "Железный модуль: %1$s",
+  "item.handheldradio.gold_module": "Золотой модуль: %1$s",
+  "item.handheldradio.diamond_module": "Алмазный модуль: %1$s",
+  "item.handheldradio.netherite_module": "Незеритовый модуль: %1$s",
+
+  "module.handheldradio.empty": "Пусто",
+
+  "upgrade.handheldradio.clarity": "Чистота сигнала",
+  "upgrade.handheldradio.clarity.effects": "Обеспечивает более чёткий звук",
+
+  "upgrade.handheldradio.range": "Дальность",
+  "upgrade.handheldradio.range.transmitting.effects": "Увеличивает дальность передачи сигнала",
+  "upgrade.handheldradio.range.receiving.effects": "Увеличивает дальность получения сигнала",
+
+  "upgrade.handheldradio.latch": "Переключатель",
+  "upgrade.handheldradio.latch.effects": "Позволяет переключать состояние прослушивания",
+
+  "upgrade.handheldradio.battery": "Батарея",
+  "upgrade.handheldradio.battery.effects": "Хранит больше энергии в аккумуляторе",
+
+  "upgrade.handheldradio.solar": "Солнечная панель",
+  "upgrade.handheldradio.solar.effects": "Заряжает аккумулятор при солнечном свете",
+
+  "item.modifiers.transmitting": "Во время передачи:",
+  "item.modifiers.receiving": "Во время получения:",
+  "item.modifiers.emitting": "Во время распространения:",
+  "item.modifiers.listening": "Во время прослушивания:",
+  "item.modifiers.powering": "Во время питания:",
+
+  "item.handheldradio.transceiver": "Рация",
+  "item.handheldradio.walkie_talkie": "Портативная рация",
+  "item.handheldradio.spuddie_talkie": "Портативная картофельная рация",
+  "item.handheldradio.copper_wire": "Медный провод",
+  "block.handheldradio.radio": "Радио",
+  "block.handheldradio.antenna": "Антенна",
+  "block.handheldradio.speaker": "Динамик",
+  "block.handheldradio.microphone": "Микрофон",
+  "block.handheldradio.radiosmither": "Радиотехнический стол",
+  "block.handheldradio.frequencer": "Преобразователь частоты",
+  "block.handheldradio.receiver": "Приёмник",
+  "block.handheldradio.transmitter": "Передатчик",
+  "block.handheldradio.insulator": "Опора провода",
+
+  "screen.handheldradio.frequencing.catalyst": "ФИЛЬТР СИГНАЛА",
+  "screen.handheldradio.frequencing.efficiency": "ЭФФЕКТИВНОСТЬ: %s%%",
+  "screen.handheldradio.frequencing.antenna_strength": "МОЩНОСТЬ АНТЕННЫ:",
+
+  "screen.handheldradio.radiosmither": "Радиотехнический стол",
+  "screen.handheldradio.radiosmither.am": "AM",
+  "screen.handheldradio.radiosmither.fm": "FM",
+  "screen.handheldradio.radiosmither.am_description": "Больший радиус передачи сигнала, но хуже качество звука.",
+  "screen.handheldradio.radiosmither.fm_description": "Меньший радиус передачи сигнала, но лучше качество звука.",
+
+  "subtitles.handheldradio.radio_open": "Радио начинает вещание",
+  "subtitles.handheldradio.radio_close": "Радио прекращает вещание",
+
+  "subtitles.handheldradio.short_circuit": "Провод коротит",
+
+  "subtitles.handheldradio.tilt_microphone": "Щелчок микрофона",
+  "subtitles.handheldradio.press_microphone": "Микрофон переключается",
+
+  "subtitles.handheldradio.spin_insulator": "Опора провода вращается",
+
+  "tooltip.handheldradio.transceiver_frequency": "Частота: %s",
+  "tooltip.handheldradio.receiver_user": "Пользователь: %s"
+}
+
+
+

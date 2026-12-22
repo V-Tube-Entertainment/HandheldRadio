@@ -1,0 +1,12 @@
+package com.envarcade.handheldradio.routers;
+
+public interface Speaker extends Router {
+
+    float getRange();
+    void setRange(float range);
+
+    String getCategory();
+    void setCategory(String category);
+
+    int getSpeakingTime();
+}

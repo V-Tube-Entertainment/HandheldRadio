@@ -104,7 +104,6 @@ publishMods {
 
     curseforge {
         projectId = curseforge_id
-        projectSlug = "simple-voice-radio"
         accessToken = project.findProperty("curseforge_token")
 
         minecraftVersionRange {
