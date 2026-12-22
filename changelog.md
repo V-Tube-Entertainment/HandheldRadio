@@ -1,0 +1,19 @@
+## 4.6.0.0
+
+### Added
+- Weather and environmental interference. Rain and thunderstorms degrade transmissions, with AM suffering the full penalty and FM shrugging most of it off.
+- Sky clearance and altitude affect range: an antenna under open sky transmits further the higher it sits, while one roofed over or buried is penalised.
+- Relay towers, which receive on a frequency and rebroadcast at full strength so chained towers extend range.
+- Working upgrade modules. Range and clarity modules can now be fitted to radios at the Radiosmithing Station, which gained three module bays and a control for choosing which kind of upgrade a module becomes.
+- Rechargeable batteries for handheld transceivers. Charge is spent while transmitting and scales with how much is actually being said. Battery modules raise capacity, solar modules recharge in daylight, and redstone dust in a Radiosmithing Station bay tops a set up.
+- Directional dishes: receivers with enormous reach along the axis they point and almost none off it.
+- An audio loader block that broadcasts a music disc over a frequency.
+
+### Compatibility
+- Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish aimed at the sky is what makes such a link practical.
+- Etched. Records can now be identified and broadcast over a frequency, and streamed back on the receiving end. This was previously stubbed out.
+
+### Fixed
+- Radios on Sable and Create Aeronautics sub-levels. Antenna scanning, sound playback, activity updates and wire routing all read the projected position where they needed the block's real one, which broke ranges and could silence blocks entirely on an assembled vehicle.
+- Handheld radios carried on a sub-level reported their raw plot-grid position instead of a world one.
+- Speaker audio channels were created half a block off before the first tick corrected them.

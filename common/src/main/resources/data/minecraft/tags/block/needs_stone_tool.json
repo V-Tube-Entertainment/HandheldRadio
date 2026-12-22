@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "simpleradio:radio",
+    "simpleradio:radiosmither",
+
+    "simpleradio:speaker",
+    "simpleradio:microphone",
+
+    "simpleradio:receiver",
+    "simpleradio:transmitter",
+    "simpleradio:relay",
+    "simpleradio:dish",
+    "simpleradio:audio_loader",
+    "simpleradio:antenna",
+
+    "simpleradio:insulator"
+  ]
+}

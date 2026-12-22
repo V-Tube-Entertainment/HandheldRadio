@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=east": {
+			"model": "simpleradio:block/relay",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "simpleradio:block/relay"
+		},
+		"facing=south": {
+			"model": "simpleradio:block/relay",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "simpleradio:block/relay",
+			"y": 270
+		}
+	}
+}

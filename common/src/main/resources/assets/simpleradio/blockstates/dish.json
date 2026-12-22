@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "simpleradio:block/dish"
+    },
+    "facing=down": {
+      "model": "simpleradio:block/dish",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "simpleradio:block/dish",
+      "x": 270
+    },
+    "facing=south": {
+      "model": "simpleradio:block/dish",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "simpleradio:block/dish",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "simpleradio:block/dish",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

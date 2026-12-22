@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=east": {
+			"model": "simpleradio:block/audio_loader",
+			"y": 90
+		},
+		"facing=north": {
+			"model": "simpleradio:block/audio_loader"
+		},
+		"facing=south": {
+			"model": "simpleradio:block/audio_loader",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "simpleradio:block/audio_loader",
+			"y": 270
+		}
+	}
+}

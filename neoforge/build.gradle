@@ -1,0 +1,98 @@
+plugins {
+    id 'multiloader-loader'
+    alias(libs.plugins.moddevgradle)
+
+    id 'publish-neoforge'
+
+}
+
+apply from: 'https://raw.githubusercontent.com/CodinGlitch/gradle-templates/main/repository-publishers/codinglitch.gradle'
+
+neoForge {
+    version = libs.versions.neoforge.asProvider().get()
+
+    accessTransformers.from(project(':common').file('src/main/resources/META-INF/accesstransformer.cfg'))
+
+    parchment.minecraftVersion.set(libs.versions.parchment.minecraft.get())
+    parchment.mappingsVersion.set(libs.versions.parchment.mappings.get())
+
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+        }
+        clientMain {
+            client()
+            devLogin = true
+        }
+        clientAlt {
+            client()
+            programArguments.addAll '--username', 'Dev'
+        }
+        data {
+            data()
+
+            // DataGen can be run by - "./gradlew :neoforge:runData" in Terminal.
+            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+
+        }
+        server {
+            server()
+        }
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.development
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir "src/generated/resources"
+
+configurations {
+    // Holds the published Create: Cosmonautics jar, which is never put on a compile classpath directly.
+    cosmonauticsRaw
+}
+
+/**
+ * Repackages the Create: Cosmonautics jar without its javac plugin service declaration.
+ *
+ * Cosmonautics shades Orekit, and the shaded META-INF/services/com.sun.source.util.Plugin still names
+ * orekit's DefaultDataContextPlugin, a class that is not actually bundled. javac scans every jar on the compile
+ * classpath for those service entries and aborts with a ServiceConfigurationError on the missing class, which
+ * makes the published jar unusable as a compile dependency as-is. Dropping that one entry costs us nothing:
+ * it is a build-time plugin of theirs, irrelevant to the API we call.
+ */
+tasks.register('cosmonauticsApi', Jar) {
+    archiveBaseName = 'cosmonautics-api'
+    destinationDirectory = layout.buildDirectory.dir('compat')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from { configurations.cosmonauticsRaw.collect { zipTree(it) } }
+    exclude 'META-INF/services/com.sun.source.util.Plugin'
+}
+
+dependencies {
+    compileOnly(libs.neoforge.computercraft.api)
+    compileOnly(libs.neoforge.voicechat)
+
+    compileOnly(libs.sablecompanion)
+    // Create: Cosmonautics is NeoForge-only, so its integration lives entirely on this side. Compiled against
+    // the repackaged jar produced below rather than the published one; see cosmonauticsApi.
+    cosmonauticsRaw(libs.neoforge.cosmonautics)
+    compileOnly(files(tasks.named('cosmonauticsApi')))
+    compileOnly(libs.neoforge.etched)
+    compileOnly(libs.neoforge.curios) { artifact { classifier = "api" } }
+
+    runtimeOnly libs.neoforge.lexiconfig
+    runtimeOnly libs.bundles.neoforge.environment
+}
+
+substituteResources.dependsOn compileDatagenJava, processDatagenResources
+datagenClasses.finalizedBy substituteResources

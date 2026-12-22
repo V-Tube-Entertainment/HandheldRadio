@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "simpleradio:items_enabled",
+      "item": "audio_loader"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "simpleradio:copper_wire"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "T": {
+      "item": "simpleradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " Q ",
+    "TJC",
+    " Q "
+  ],
+  "result": {
+    "count": 1,
+    "id": "simpleradio:audio_loader"
+  }
+}
