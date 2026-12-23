@@ -8,6 +8,7 @@
     "MixinBlockEntity",
     "MixinEntity",
     "MixinExplosion",
+    "MixinGameTestServer",
     "MixinJukeboxSongPlayer",
     "MixinLevel",
     "MixinMinecraftServer",
