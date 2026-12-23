@@ -9,6 +9,7 @@ import com.envarcade.handheldradio.core.registry.*;
 import com.envarcade.handheldradio.datagen.SimpleRadioBlockLootTableProvider;
 import com.envarcade.handheldradio.datagen.SimpleRadioBlockTagProvider;
 import com.envarcade.handheldradio.datagen.SimpleRadioRecipeProvider;
+import com.envarcade.handheldradio.gametest.MovingBlockTests;
 import com.envarcade.handheldradio.gametest.SimpleRadioTests;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -113,6 +114,7 @@ public class NeoForgeLoader {
     @SubscribeEvent
     public static void loadTests(RegisterGameTestsEvent event) {
         event.register(SimpleRadioTests.class);
+        event.register(MovingBlockTests.class);
     }
 
     public static void addReloadListeners(AddReloadListenerEvent event) {

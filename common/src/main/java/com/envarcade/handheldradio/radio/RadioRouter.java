@@ -201,12 +201,19 @@ public class RadioRouter implements Socket, Router {
      * sub-level (Sable/Create Aeronautics) it must be projected out before it can be compared against anything else.
      */
     private WorldlyPosition ownerLocation() {
-        BlockPos realLocation = BlockPos.containing(owner.getX(), owner.getY(), owner.getZ());
+        return locationOf(owner);
+    }
+
+    /**
+     * @return where an entity is in the world, even if it is riding or standing in a sub-level.
+     */
+    protected static WorldlyPosition locationOf(Entity entity) {
+        BlockPos realLocation = BlockPos.containing(entity.getX(), entity.getY(), entity.getZ());
         WorldlyPosition location = new WorldlyPosition(
-                (float) owner.getX(), (float) owner.getY(), (float) owner.getZ(), owner.level(), realLocation
+                (float) entity.getX(), (float) entity.getY(), (float) entity.getZ(), entity.level(), realLocation
         );
 
-        return CompatCore.modifyPosition(owner, location);
+        return CompatCore.modifyPosition(entity, location);
     }
 
     @Nullable
@@ -530,10 +537,7 @@ public class RadioRouter implements Socket, Router {
             for (Player player : location.level.players()) {
                 // Both sides of this comparison have to be world-space, otherwise a player standing inside a
                 // sub-level (Sable/Create Aeronautics) never appears close enough to a router on that same vehicle.
-                WorldlyPosition playerLocation = CompatCore.modifyPosition(player, new WorldlyPosition(
-                        (float) player.getX(), (float) player.getY(), (float) player.getZ(), player.level(),
-                        BlockPos.containing(player.getX(), player.getY(), player.getZ())
-                ));
+                WorldlyPosition playerLocation = locationOf(player);
 
                 if (location.position().distance(playerLocation.position()) <= 100) {
                     Services.NETWORKING.sendToPlayer((ServerPlayer) player, new ClientboundActivityPacket(activity, this.getIdentifier()));

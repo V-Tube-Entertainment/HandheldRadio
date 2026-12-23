@@ -15,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * playing it, keyed by {@link #playbackSeed}. Stopping means sending a second source with the same seed, an
  * empty sound and zero volume, which is the protocol ClientRadioManager already understands.
  */
-public class AudioLoaderBlockEntity extends CatalyzingBlockEntity implements Transmitting {
+public class AudioLoaderBlockEntity extends CatalyzingBlockEntity implements Transmitting, Clearable {
     public boolean isDirty = true;
     public int antennaPower = 0;
 
@@ -84,6 +85,15 @@ public class AudioLoaderBlockEntity extends CatalyzingBlockEntity implements Tra
         }
 
         return previous;
+    }
+
+    /**
+     * Mods that move blocks clear them after copying their contents. Without this the disc stays behind, and gets
+     * dropped as a second copy when the original block is taken away.
+     */
+    @Override
+    public void clearContent() {
+        setRecord(ItemStack.EMPTY);
     }
 
     // ---- Playback ---- \\

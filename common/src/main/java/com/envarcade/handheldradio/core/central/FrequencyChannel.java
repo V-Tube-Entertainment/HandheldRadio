@@ -25,6 +25,7 @@ public class FrequencyChannel implements Frequency {
 
     public boolean isValid = true;
 
+    private final Frequencies frequencies;
     public final Modulation modulation;
     public final String frequency;
 
@@ -37,6 +38,7 @@ public class FrequencyChannel implements Frequency {
             frequency = DEFAULT_FREQUENCY;
         }
 
+        this.frequencies = frequencies;
         this.frequency = frequency;
         this.modulation = modulation;
         this.receivers = new RouterContainer<>();
@@ -70,6 +72,15 @@ public class FrequencyChannel implements Frequency {
         return this.transmitters.getContent();
     }
 
+    /**
+     * Puts this channel back in use. It is dropped once its last router leaves, but a block that is being moved may
+     * already have loaded a reference to it by then, and has to be able to pick up where it left off.
+     */
+    private void revive() {
+        this.isValid = true;
+        frequencies.add(this);
+    }
+
     //---- Receivers ----\\
 
 
@@ -94,6 +105,7 @@ public class FrequencyChannel implements Frequency {
     @Override
     public void registerReceiver(Receiver receiver) {
         receivers.add(receiver);
+        revive();
     }
 
     @Override
@@ -153,7 +165,7 @@ public class FrequencyChannel implements Frequency {
                 .findFirst();
 
         receivers.removeIf(criteria);
-        if (!this.validate()) RadioManager.getInstance().frequencies().remove(this);
+        if (!this.validate()) frequencies.remove(this);
 
         return first.orElse(null);
     }
@@ -197,6 +209,7 @@ public class FrequencyChannel implements Frequency {
     @Override
     public void registerTransmitter(Transmitter transmitter) {
         transmitters.add(transmitter);
+        revive();
     }
 
     @Override
@@ -256,7 +269,7 @@ public class FrequencyChannel implements Frequency {
                 .findFirst();
 
         transmitters.removeIf(criteria);
-        if (!this.validate()) RadioManager.getInstance().frequencies().remove(this);
+        if (!this.validate()) frequencies.remove(this);
 
         return first.orElse(null);
     }

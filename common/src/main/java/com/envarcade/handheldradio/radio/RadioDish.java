@@ -21,7 +21,10 @@ import java.util.UUID;
  * which is where the reach needed to talk to orbit comes from.
  */
 public class RadioDish extends RadioReceiver {
-    /** Unit vector the dish points along, in world space. */
+    /** How far above the horizon a dish has to point to count as aimed at the sky, as the vertical part of its aim. */
+    private static final float SKYWARD = 0.5f;
+
+    /** Unit vector the block points along. See {@link #getAim} for where that is in the world. */
     public Vector3f facing = new Vector3f(0, 1, 0);
 
     public RadioDish(Frequency frequency, WorldlyPosition location, UUID id) {
@@ -30,6 +33,13 @@ public class RadioDish extends RadioReceiver {
 
     public void setFacing(Direction direction) {
         this.facing = new Vector3f(direction.getStepX(), direction.getStepY(), direction.getStepZ());
+    }
+
+    /**
+     * @return the unit vector the dish points along in world space, which turns with whatever vehicle it is on.
+     */
+    public Vector3f getAim() {
+        return rotation == null ? facing : rotation.transform(facing, new Vector3f());
     }
 
     @Override
@@ -42,10 +52,12 @@ public class RadioDish extends RadioReceiver {
         WorldlyPosition self = getLocation();
         if (self == null) return power;
 
+        Vector3f aim = getAim();
+
         // A transmission from another dimension has no meaningful bearing within this one, so a dish pointed at
         // the sky counts as aimed at it: from here, another world is up.
         if (self.level != null && from.level != null && self.level != from.level) {
-            if (facing.y <= 0) return power * config.offAxisPower.floatValue();
+            if (aim.y < SKYWARD) return power * config.offAxisPower.floatValue();
 
             return power * config.orbitalBonus.floatValue();
         }
@@ -55,7 +67,7 @@ public class RadioDish extends RadioReceiver {
 
         toSource.normalize();
 
-        double dot = Math.max(-1d, Math.min(1d, toSource.dot(facing)));
+        double dot = Math.max(-1d, Math.min(1d, toSource.dot(aim)));
         double alignment = Math.toDegrees(Math.acos(dot));
         double cone = Math.max(1d, config.coneAngle);
 

@@ -18,7 +18,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.*;
@@ -175,7 +174,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
             position = this.position.position();
         } else {
             level = (ServerLevel) owner.level();
-            position = owner.position().toVector3f();
+            position = locationOf(owner).position();
         }
         if (level == null || position == null) return;
 
@@ -207,7 +206,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
             }
 
             for (ServerPlayer player : level.players()) {
-                if (player.position().distanceTo(new Vec3(position)) < 50) {
+                if (locationOf(player).position().distance(position) < 50) {
                     Services.NETWORKING.sendToPlayer(player, new ClientboundSpeakSoundPacket(
                             this.getReference(), radioSource.sound,
                             radioSource.volume, radioSource.pitch, this.effect.severity, radioSource.offset, radioSource.seed

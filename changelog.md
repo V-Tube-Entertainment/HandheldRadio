@@ -15,8 +15,14 @@
 ### Compatibility
 - Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish aimed at the sky is what makes such a link practical.
 - Etched. Records can now be identified and broadcast over a frequency, and streamed back on the receiving end. This was previously stubbed out.
+- Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 
 ### Fixed
+- Radios that were the only one on their frequency went deaf when they became part of a vehicle, until they were retuned or reloaded.
+- Microphones and carried radios on a Sable, Create Aeronautics or Create: Loconautics vehicle did not pick up voices or sounds made aboard it.
+- Dishes kept pointing the way they were built when the vehicle they were on turned.
+- Wires stayed behind when a vehicle left, and disconnected once that area unloaded.
+- Assembling a vehicle with a disc in an audio loader dropped a second copy of the disc.
 - Removing the catalyst from an audio loader did not stop the disc it was broadcasting.
 - Radios on Sable and Create Aeronautics sub-levels. Antenna scanning, sound playback, activity updates and wire routing all read the projected position where they needed the block's real one, which broke ranges and could silence blocks entirely on an assembled vehicle.
 - Handheld radios carried on a sub-level reported their raw plot-grid position instead of a world one.

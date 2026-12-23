@@ -484,6 +484,15 @@ public class RadioManager extends ServerSimpleRadioApi {
 
     // --- Audio Gathering --- \\
 
+    /**
+     * Sounds made on a sub-level (Sable/Create Aeronautics/Create: Loconautics) are reported where its blocks are
+     * stored, millions of blocks out. Listeners are placed where the vehicle is, so the two only compare once the
+     * sound has been projected out as well. Works on a copy, as projecting changes the position in place.
+     */
+    private static WorldlyPosition worldLocation(WorldlyPosition location) {
+        return CompatCore.modifyPosition(WorldlyPosition.of(location, location.level, location.realLocation()));
+    }
+
     // I mixin here instead of using the appropriate events to access the channel as well as prevent duplicates
     public void onLocationalPacket(Level level, LocationalAudioChannel channel, byte[] data) {
 
@@ -499,7 +508,8 @@ public class RadioManager extends ServerSimpleRadioApi {
 
 
         Vector3f senderPosition = new Vector3f((float) channel.getLocation().getX(), (float) channel.getLocation().getY(), (float) channel.getLocation().getZ());
-        sendAudio(WorldlyPosition.of(senderPosition, level), channel.getId(), data);
+        BlockPos senderBlock = BlockPos.containing(channel.getLocation().getX(), channel.getLocation().getY(), channel.getLocation().getZ());
+        sendAudio(WorldlyPosition.of(senderPosition, level, senderBlock), channel.getId(), data);
     }
 
     public void onEntityPacket(Level level, EntityAudioChannel channel, EntitySoundPacket packet) {
@@ -515,7 +525,7 @@ public class RadioManager extends ServerSimpleRadioApi {
 
 
         Vector3f senderPosition = sender.position().toVector3f();
-        sendAudio(WorldlyPosition.of(senderPosition, level), sender.getUUID(), event.getPacket().getOpusEncodedData());
+        sendAudio(WorldlyPosition.of(senderPosition, level, sender.blockPosition()), sender.getUUID(), event.getPacket().getOpusEncodedData());
     }
 
     public void sendRecord(ItemStack stack, WorldlyPosition position, long identifier) {
@@ -564,6 +574,7 @@ public class RadioManager extends ServerSimpleRadioApi {
         if (level.isClientSide) return;
         if (!SimpleRadioLibrary.SERVER_CONFIG.router.soundListening) return;
         if (!level.isLoaded(location.realLocation())) return;
+        location = worldLocation(location);
 
         Map<Float, Listener> qualified = LISTENERS.getAt(location);
 
@@ -594,6 +605,8 @@ public class RadioManager extends ServerSimpleRadioApi {
     @Override
     public void sendAudio(WorldlyPosition location, UUID sender, byte[] data) {
         Level level = location.level;
+        location = worldLocation(location);
+
         Map<Float, Listener> qualified = LISTENERS.getAt(location);
 
         Map<Listener, Source> sources = new HashMap<>();

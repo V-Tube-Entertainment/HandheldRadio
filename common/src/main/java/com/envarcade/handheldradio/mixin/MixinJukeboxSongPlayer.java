@@ -37,7 +37,7 @@ public abstract class MixinJukeboxSongPlayer {
         if (levelAccessor instanceof ServerLevel serverLevel) {
             RadioManager.getInstance().sendRecord(
                     jukebox.getTheItem(),
-                    WorldlyPosition.of(blockPos.getCenter().toVector3f(), serverLevel),
+                    WorldlyPosition.of(blockPos, serverLevel, blockPos),
                     blockPos.asLong()
             );
         }
@@ -63,7 +63,7 @@ public abstract class MixinJukeboxSongPlayer {
 
             RadioManager.getInstance().updateRecord(
                     jukebox.getTheItem(),
-                    WorldlyPosition.of(jukebox.getBlockPos().getCenter().toVector3f(), serverLevel),
+                    WorldlyPosition.of(jukebox.getBlockPos(), serverLevel, jukebox.getBlockPos()),
                     offset,
                     jukebox.getBlockPos().asLong()
             );

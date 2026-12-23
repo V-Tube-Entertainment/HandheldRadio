@@ -9,7 +9,6 @@ import com.envarcade.handheldradio.routers.RouterContainer;
 import com.envarcade.handheldradio.routers.Speaker;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -37,12 +36,9 @@ public class ListenersImpl implements Listeners {
     public Map<Float, Listener> getAt(WorldlyPosition at) {
         TreeMap<Float, Listener> qualified = new TreeMap<>();
         for (Listener listener : get()) {
-            Vector3f position;
-            if (listener.getPosition() != null) {
-                position = listener.getPosition().position();
-            } else if (listener.getOwner() != null) {
-                position = listener.getOwner().position().toVector3f();
-            } else continue;
+            // The location rather than the owner's own position, which is not a world one while riding a sub-level.
+            WorldlyPosition position = listener.getLocation();
+            if (position == null) continue;
 
             float distance = position.distance(at);
             if (distance > listener.getRange()) continue;

@@ -9,6 +9,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Math;
 
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +20,10 @@ public class FrequenciesImpl implements Frequencies {
     // negative for AM, positive for FM; this will need to be changed if we add PM
     private final Map<Integer, Frequency> FREQUENCIES = new HashMap<>();
 
+    // Every channel something still refers to, including ones dropped for having no routers. Handing the same channel
+    // out again keeps two radios from ending up on different channels that share a number.
+    private final Map<Integer, WeakReference<Frequency>> known = new HashMap<>();
+
     public static String DEFAULT_FREQUENCY = "000.00FM";
     public static Frequency.Modulation DEFAULT_MODULATION = Frequency.Modulation.FREQUENCY;
     public static int FREQUENCY_DIGITS = 5;
@@ -27,6 +32,7 @@ public class FrequenciesImpl implements Frequencies {
 
     public void close() {
         FREQUENCIES.clear();
+        known.clear();
     }
 
     @Override
@@ -57,6 +63,13 @@ public class FrequenciesImpl implements Frequencies {
         Frequency found = get(frequency, modulation);
         if (found != null) return found;
 
+        WeakReference<Frequency> reference = known.get(getFrequencyIndex(frequency, modulation));
+        Frequency dropped = reference == null ? null : reference.get();
+        if (dropped != null) {
+            add(dropped);
+            return dropped;
+        }
+
         return new FrequencyChannel(this, frequency, modulation);
     }
 
@@ -68,12 +81,14 @@ public class FrequenciesImpl implements Frequencies {
 
     @Override
     public void add(Frequency frequency) {
-        FREQUENCIES.put(frequency.getIndex(), frequency);
+        if (FREQUENCIES.putIfAbsent(frequency.getIndex(), frequency) == null)
+            known.put(frequency.getIndex(), new WeakReference<>(frequency));
     }
 
     @Override
     public void remove(Frequency frequency) {
-        FREQUENCIES.remove(frequency.getIndex());
+        // Only this exact channel; the number may have been taken over by another.
+        FREQUENCIES.remove(frequency.getIndex(), frequency);
     }
 
     @Override

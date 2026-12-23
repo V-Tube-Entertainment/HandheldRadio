@@ -83,6 +83,9 @@ dependencies {
     compileOnly(libs.neoforge.voicechat)
 
     compileOnly(libs.sablecompanion)
+    // Only the moving-block game tests touch these; the mod itself goes through the companion API above.
+    compileOnly(libs.neoforge.sable)
+    compileOnly(libs.neoforge.create)
     // Create: Cosmonautics is NeoForge-only, so its integration lives entirely on this side. Compiled against
     // the repackaged jar produced below rather than the published one; see cosmonauticsApi.
     cosmonauticsRaw(libs.neoforge.cosmonautics)

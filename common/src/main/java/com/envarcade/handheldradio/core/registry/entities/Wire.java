@@ -382,7 +382,9 @@ public class Wire extends Entity implements Wiring {
                     to.connect(this);
                 }
 
-                //this.moveTo(new Vec3(from.getLocation().position()));
+                // Keep up with sockets on a moving vehicle; left behind, the wire would unload and disconnect.
+                Vec3 anchor = new Vec3(from.getLocation().position());
+                if (this.distanceToSqr(anchor) > 0.25) this.setPos(anchor);
 
                 this.killTime = -1;
             } else {
