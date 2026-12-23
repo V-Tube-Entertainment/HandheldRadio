@@ -4,15 +4,12 @@
 <div align="center" style="text-align:center;">
 <a href="https://www.patreon.com/codinglitch"><img alt="Patreon Badge" src="https://github.com/user-attachments/assets/03a71fc7-a02a-4425-b0bf-5a16a252cfcc"></a>&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://ko-fi.com/codinglitch"><img alt="Ko-fi Badge" src="https://github.com/user-attachments/assets/9776503f-d44b-4237-a2d7-d0d8670cb5fa"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://discord.gg/8zDE5ZTqCj"><img alt="Discord Badge" src="https://github.com/user-attachments/assets/f7e24fc0-101f-41f1-b489-42873aa45e42"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://www.curseforge.com/minecraft/mc-mods/simple-voice-radio"><img alt="CurseForge Badge" src="https://github.com/user-attachments/assets/e7eccf85-61dd-4787-8e0e-ad928bd20bf4"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://modrinth.com/mod/simple-radio"><img alt="Modrinth Badge" src="https://github.com/user-attachments/assets/f1208ac6-f6d7-472f-a0bc-1482c6a27190"></a>
+<a href="https://discord.gg/8zDE5ZTqCj"><img alt="Discord Badge" src="https://github.com/user-attachments/assets/f7e24fc0-101f-41f1-b489-42873aa45e42"></a>
 </div>
 <br>
 <div align="center" style="text-align:center;">
 <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img alt="Static Badge" src="https://img.shields.io/badge/License-GPLv3-darkred?style=flat-square&labelColor=222222"></a>
 <a href="https://github.com/CodinGlitch/SimpleRadio"><img alt="Github Badge" src="https://img.shields.io/badge/SimpleRadio-222222?style=flat-square&logo=github"></a>
-<a href="https://modrinth.com/mod/simple-voice-radio"><img alt="Modrinth Game Versions" src="https://img.shields.io/modrinth/game-versions/simple-radio?style=flat-square&label=Available%20for&labelColor=222222&color=white"></a>
 </div>
 
 ---
