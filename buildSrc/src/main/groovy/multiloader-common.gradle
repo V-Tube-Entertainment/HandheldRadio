@@ -165,8 +165,6 @@ processResources {
             "minecraft_version"             : libs.versions.minecraft.asProvider().get(),
             "minecraft_range_interval"      : libs.versions.minecraft.range.interval.get(),
             "minecraft_range_builder"       : libs.versions.minecraft.range.builder.get(),
-            "fabric_version"                : libs.versions.fabric.api.get(),
-            "fabric_loader_version"         : libs.versions.fabric.loader.get(),
             "neoforge_version"              : libs.versions.neoforge.asProvider().get(),
             "neoforge_version_range"        : libs.versions.neoforge.range.get(),
 
@@ -174,7 +172,7 @@ processResources {
             "voicechat_version"             : libs.versions.voicechat.asProvider().get(),
     ]
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
         expand expandProps
     }
     inputs.properties(expandProps)

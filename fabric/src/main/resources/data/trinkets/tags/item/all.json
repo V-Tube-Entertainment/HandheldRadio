@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "handheldradio:transceiver",
-    "handheldradio:walkie_talkie",
-    "handheldradio:spuddie_talkie"
-  ]
-}
