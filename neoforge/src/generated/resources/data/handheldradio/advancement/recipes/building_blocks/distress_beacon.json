@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "distress_beacon"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "handheldradio:distress_beacon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_transmitting_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "handheldradio:transmitting_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_transmitting_module"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "handheldradio:distress_beacon"
+    ]
+  }
+}

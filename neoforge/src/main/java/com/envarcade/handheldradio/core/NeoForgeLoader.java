@@ -3,6 +3,7 @@ package com.envarcade.handheldradio.core;
 import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.compat.CCCompat;
+import com.envarcade.handheldradio.compat.create.CreateContent;
 import com.envarcade.handheldradio.core.networking.CustomPacket;
 import com.envarcade.handheldradio.core.networking.SimpleRadioNetworking;
 import com.envarcade.handheldradio.core.networking.packets.ClientboundCatalystsPacket;
@@ -68,6 +69,9 @@ public class NeoForgeLoader {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
+        // Adds to the maps below, so this comes before anything is registered from them.
+        if (CompatCore.CREATE.isLoaded()) CreateContent.register(event);
+
         event.register(Registries.ITEM, helper -> SimpleRadioItems.ITEMS.forEach((location, itemHolder) -> helper.register(location, itemHolder.get())));
         event.register(Registries.BLOCK, helper -> SimpleRadioBlocks.BLOCKS.forEach((helper::register)));
 

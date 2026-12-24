@@ -11,6 +11,13 @@
 - Dish arrays: a controller surrounded by a 3x3, 5x5 or 7x7 square of dish panels becomes one large dish that both receives and transmits where it points.
 - Create contraptions can carry dish arrays while they stay on the air. The aim follows the movement, wires stay connected, and the array holds together without glue.
 - With Create installed, dish arrays are made from its parts, can be picked up with its wrench, and show their details through Engineer's Goggles.
+- Tracking bearings, which turn and tilt a dish array to follow another radio, a place or a distress beacon. They make up for the vehicle they are on turning beneath them.
+- A signal meter that shows the strength, distance and losses of a signal, and links tracking bearings to their target.
+- Receivers, dishes, dish arrays and tracking bearings give their signal strength to comparators, and with Create also to display links along with their frequency.
+- Cipher keys. A locked radio is only understood by radios locked with the same key, and is static to everyone else.
+- Distress beacons, which repeat a call for help while they are switched on.
+- Announcers, which record a message and play it over their wires when powered or when a train arrives at the Create station beside them.
+- Intercoms, which connect everyone aboard the same train, ship or contraption and nobody else.
 
 ### Changed
 - A transmission now reaches every receiver at the strength meant for it. Each one used to get what was left of the signal after it had reached the one before, so those further down the list heard less than they should have.
@@ -25,6 +32,7 @@
 - Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 
 ### Fixed
+- Relay towers only passed a signal on as far as what was left of it would have reached, rather than at full strength.
 - On a dedicated server, players were not told which items are catalysts, so powered blocks looked as if they had none.
 - Radios that were the only one on their frequency went deaf when they became part of a vehicle, until they were retuned or reloaded.
 - Microphones and carried radios on a Sable, Create Aeronautics or Create: Loconautics vehicle did not pick up voices or sounds made aboard it.

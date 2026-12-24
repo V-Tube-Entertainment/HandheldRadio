@@ -90,6 +90,7 @@ public class TransceiverItem extends Item implements Listening, Speaking, Receiv
         speaker.setUpgrades(upgrades);
         receiver.setUpgrades(upgrades);
         transmitter.setUpgrades(upgrades);
+        CipherKeyItem.apply(stack, receiver, transmitter);
 
         // Set transmitter activation state only if a player isn't holding it
         transmitter.setActive(!(entity instanceof Player));

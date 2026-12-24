@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "handheldradio:block/distress_beacon_off"
+    },
+    "lit=true": {
+      "model": "handheldradio:block/distress_beacon_on"
+    }
+  }
+}

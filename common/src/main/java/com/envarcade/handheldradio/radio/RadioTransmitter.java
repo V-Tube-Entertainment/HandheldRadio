@@ -23,6 +23,9 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
 
     public FrequencingType frequencingType;
 
+    /** Set on beacons, which dishes with nothing else to follow turn towards. */
+    public boolean distress = false;
+
     protected RadioTransmitter(Frequency frequency, UUID id) {
         super(id);
         this.frequency(frequency);
@@ -134,6 +137,8 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
 
             //CommonSimpleRadio.info("transmitting at {}", source.transmissionPower);
         }
+        // Something scrambled already stays as it is, which is how a relay passes on what it cannot understand.
+        if (source.cipher == null) source.cipher = this.cipher;
         return super.prepareSource(source, destination);
     }
 

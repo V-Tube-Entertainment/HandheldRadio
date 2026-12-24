@@ -1,11 +1,14 @@
-// 1.21.1	2026-12-24T10:01:15.2740749	Loot Tables
+// 1.21.1	2026-12-24T10:55:15.9691304	Loot Tables
+7cc08e6d6c4b1a11f31a16509342644a45794991 data/handheldradio/loot_table/blocks/announcer.json
 b8bb6011d2590c965db24955a3b7c83959ec1b61 data/handheldradio/loot_table/blocks/antenna.json
 8b2441fb7d31e9bd1367c14ed2c2b59049ae708d data/handheldradio/loot_table/blocks/audio_loader.json
 abc4fa2f4103f088f028b453868f89e1d3b2d9ae data/handheldradio/loot_table/blocks/dish.json
 b84c4ee9d9ac2a1c1374ead075df852a10d7c92c data/handheldradio/loot_table/blocks/dish_array.json
 85d769e627afdec0eccd08d304decd1ad23802f9 data/handheldradio/loot_table/blocks/dish_panel.json
+bd8ba2682aa4d7d87dbf7f1897e15a1fd082d1de data/handheldradio/loot_table/blocks/distress_beacon.json
 cf046b0b653f93d739476dada719d65359c76057 data/handheldradio/loot_table/blocks/frequencer.json
 29e8f717967d27ad26d340c9e2d9ad577e64f02d data/handheldradio/loot_table/blocks/insulator.json
+e560406f9af2e6ed94e6511b255e8894ebb8e442 data/handheldradio/loot_table/blocks/intercom.json
 d760108336b5ac6323d6bdd7ffc6442d5f4559fb data/handheldradio/loot_table/blocks/microphone.json
 d3503f01bd391e4b226d1eff5683db4bca46f70b data/handheldradio/loot_table/blocks/radio.json
 e99ff56f1381493bf7379398031aac8a457909ff data/handheldradio/loot_table/blocks/radiosmither.json

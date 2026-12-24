@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "handheldradio:insulator"
+    "handheldradio:insulator",
+    {
+      "id": "handheldradio:tracking_bearing",
+      "required": false
+    }
   ]
 }

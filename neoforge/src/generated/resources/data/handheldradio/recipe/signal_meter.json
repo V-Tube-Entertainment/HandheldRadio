@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "signal_meter"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "R": {
+      "item": "handheldradio:receiving_module"
+    }
+  },
+  "pattern": [
+    " A ",
+    "IGI",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:signal_meter"
+  }
+}

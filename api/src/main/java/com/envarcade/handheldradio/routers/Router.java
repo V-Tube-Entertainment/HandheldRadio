@@ -66,6 +66,12 @@ public interface Router {
      */
     default void setUpgrades(java.util.List<com.envarcade.handheldradio.central.InstalledModule> upgrades) {}
 
+    /**
+     * Sets the key this router scrambles what it transmits with, and understands what it receives by.
+     * @param cipher the key, or null to transmit openly
+     */
+    default void setCipher(java.util.UUID cipher) {}
+
     void setConnectionOffset(Vec3 connectionOffset);
     void setPosition(WorldlyPosition position);
     void setRotation(Quaternionf position);

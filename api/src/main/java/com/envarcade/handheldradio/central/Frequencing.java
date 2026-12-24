@@ -146,6 +146,11 @@ public interface Frequencing {
         return receiver != null;
     }
 
+    /** @return something short to tell keys apart by, that does not give the key away. */
+    static String fingerprint(UUID cipher) {
+        return String.format("%04X", (cipher.hashCode() * 31 >>> 8) & 0xFFFF);
+    }
+
     default void tick(ItemStack stack, Level level) {
         if (!stack.has(FREQUENCY) || stack.get(FREQUENCY).isEmpty())
             setFrequency(stack, this.getDefaultFrequency(), this.getDefaultModulation());
@@ -156,6 +161,10 @@ public interface Frequencing {
             components.add(Component.literal(
                     stack.get(FREQUENCY) + stack.get(MODULATION).shorthand
             ).withStyle(ChatFormatting.DARK_GRAY));
+        }
+
+        if (stack.has(CIPHER)) {
+            components.add(Component.translatable("tooltip.handheldradio.locked", fingerprint(stack.get(CIPHER))).withStyle(ChatFormatting.GOLD));
         }
 
         if (stack.has(UPGRADES)) {

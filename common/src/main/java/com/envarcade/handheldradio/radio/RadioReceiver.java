@@ -109,6 +109,8 @@ public class RadioReceiver extends RadioRouter implements Receiver {
         if (acceptCriteria != null && !acceptCriteria.test(source)) return;
         if (source.getPower() <= 0) return;
 
+        if (cipher != null && source instanceof RadioSource scrambled && cipher.equals(scrambled.cipher)) scrambled.cipher = null;
+
         this.compileActivity(source);
 
         //super.accept(source);

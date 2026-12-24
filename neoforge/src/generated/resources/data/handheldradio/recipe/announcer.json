@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "announcer"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "J": {
+      "item": "minecraft:note_block"
+    },
+    "L": {
+      "item": "handheldradio:listener_module"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "handheldradio:copper_wire"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "RJR",
+    "CWC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:announcer"
+  }
+}

@@ -75,6 +75,7 @@ public class RadioListener extends RadioRouter implements Listener {
     public void listen(Source source) {
         if (dataTransformer != null) {
             source = dataTransformer.apply(source);
+            if (source == null) return; // dealt with already
         }
 
         this.compileActivity(source);

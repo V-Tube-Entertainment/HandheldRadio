@@ -161,6 +161,7 @@ public class DishArrayBlockEntity extends CatalyzingBlockEntity implements Recei
             receiver.setActive(working);
             transmitter.setActive(working);
         }
+        array.updateSignal();
     }
 
     private void playSound(SoundEvent sound) {

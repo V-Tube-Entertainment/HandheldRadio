@@ -50,6 +50,17 @@ public class SimpleRadioBlockEntities {
             RelayBlockEntity::new, id("relay"), SimpleRadioBlocks.RELAY
     );
 
+    public static final BlockEntityType<DistressBeaconBlockEntity> DISTRESS_BEACON = Services.REGISTRY.registerBlockEntity(
+            DistressBeaconBlockEntity::new, id("distress_beacon"), SimpleRadioBlocks.DISTRESS_BEACON
+    );
+
+    public static final BlockEntityType<AnnouncerBlockEntity> ANNOUNCER = Services.REGISTRY.registerBlockEntity(
+            AnnouncerBlockEntity::new, id("announcer"), SimpleRadioBlocks.ANNOUNCER
+    );
+    public static final BlockEntityType<IntercomBlockEntity> INTERCOM = Services.REGISTRY.registerBlockEntity(
+            IntercomBlockEntity::new, id("intercom"), SimpleRadioBlocks.INTERCOM
+    );
+
     public static final BlockEntityType<InsulatorBlockEntity> INSULATOR = Services.REGISTRY.registerBlockEntity(
             InsulatorBlockEntity::new, id("socket"), SimpleRadioBlocks.INSULATOR
     );

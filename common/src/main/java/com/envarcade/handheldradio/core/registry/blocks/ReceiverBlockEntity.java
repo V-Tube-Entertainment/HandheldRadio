@@ -87,6 +87,7 @@ public class ReceiverBlockEntity extends CatalyzingBlockEntity implements Receiv
         CatalyzingBlockEntity.tick(level, pos, blockState, blockEntity);
 
         if (blockEntity.receiver != null) blockEntity.receiver.setActive(blockEntity.catalyst != null);
+        blockEntity.updateSignal();
 
         if (!blockEntity.catalyzed) return;
 

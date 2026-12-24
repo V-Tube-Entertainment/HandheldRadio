@@ -104,7 +104,7 @@ public class ReceiverBlock extends BaseEntityBlock implements Routing, Receiving
 
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return 0;
+        return CatalyzingBlockEntity.signalPower(level, pos);
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {

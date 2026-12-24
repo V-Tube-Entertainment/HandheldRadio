@@ -51,6 +51,10 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
     /** Upgrade modules fitted to this block. Never null. */
     public List<InstalledModule> upgrades = List.of();
 
+    /** The key this block is locked with, or null if it is open. */
+    @Nullable
+    public UUID cipher;
+
     public AuditoryBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState state) {
         super(blockEntityType, pos, state);
     }
@@ -80,7 +84,7 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
     }
 
     /**
-     * Pushes this block's installed upgrades onto whichever routers it owns.
+     * Pushes this block's installed upgrades and its key onto whichever routers it owns.
      * Call this again if the upgrades change while the block is active.
      */
     public void applyUpgrades() {
@@ -88,6 +92,10 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
         if (transmitter != null) transmitter.setUpgrades(upgrades);
         if (listener != null) listener.setUpgrades(upgrades);
         if (speaker != null) speaker.setUpgrades(upgrades);
+
+        for (Router router : new Router[] {receiver, transmitter, listener, speaker}) {
+            if (router != null) router.setCipher(cipher);
+        }
     }
 
     /**
@@ -136,6 +144,7 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
         if (stack.has(FREQUENCY))  tag.putString("frequency",  stack.get(FREQUENCY));
         if (stack.has(MODULATION)) tag.putString("modulation", stack.get(MODULATION).shorthand);
         if (stack.has(REFERENCE))  tag.putUUID("reference",    stack.get(REFERENCE));
+        if (stack.has(CIPHER))     tag.putUUID("cipher",       stack.get(CIPHER));
         if (stack.has(UPGRADES))   InstalledModule.save(tag, stack.get(UPGRADES));
         return tag;
     }
@@ -149,6 +158,10 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
 
         if (this.id != null) {
             stack.set(REFERENCE, this.id);
+        }
+
+        if (this.cipher != null) {
+            stack.set(CIPHER, this.cipher);
         }
 
         if (!this.upgrades.isEmpty()) {
@@ -175,6 +188,7 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
             this.id = UUID.randomUUID();
         }
 
+        this.cipher = tag.hasUUID("cipher") ? tag.getUUID("cipher") : null;
         this.upgrades = InstalledModule.load(tag);
     }
 
@@ -187,6 +201,8 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
         if (this.id != null) {
             tag.putUUID("reference", this.id);
         }
+
+        if (this.cipher != null) tag.putUUID("cipher", this.cipher);
 
         InstalledModule.save(tag, this.upgrades);
     }
@@ -201,6 +217,7 @@ public abstract class AuditoryBlockEntity extends BlockEntity implements Socket 
     public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
         this.saveAdditional(tag, provider);
+        tag.remove("cipher"); // nobody else needs to know
         return tag;
     }
 

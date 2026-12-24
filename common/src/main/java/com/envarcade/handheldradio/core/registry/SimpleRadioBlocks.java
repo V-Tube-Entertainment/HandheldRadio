@@ -52,6 +52,18 @@ public class SimpleRadioBlocks {
             Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL)
     ));
 
+    public static DistressBeaconBlock DISTRESS_BEACON = (DistressBeaconBlock) register(id("distress_beacon"), new DistressBeaconBlock(
+            Block.Properties.of().strength(1.0F, 6.0F).sound(SoundType.COPPER).noOcclusion()
+                    .lightLevel(state -> state.getValue(DistressBeaconBlock.LIT) ? 9 : 0)
+    ));
+
+    public static AnnouncerBlock ANNOUNCER = (AnnouncerBlock) register(id("announcer"), new AnnouncerBlock(
+            Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.COPPER)
+    ));
+    public static IntercomBlock INTERCOM = (IntercomBlock) register(id("intercom"), new IntercomBlock(
+            Block.Properties.of().strength(1.0F, 6.0F).sound(SoundType.COPPER).noOcclusion()
+    ));
+
     public static FrequencerBlock FREQUENCER = (FrequencerBlock) register(id("frequencer"), new FrequencerBlock(
             Block.Properties.of().strength(1.0F, 6.0F).sound(SoundType.METAL)
     ));

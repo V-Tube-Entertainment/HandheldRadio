@@ -9,6 +9,7 @@ import com.envarcade.handheldradio.core.registry.SimpleRadioFrequencing;
 import com.envarcade.handheldradio.core.registry.entities.Wire;
 import com.envarcade.handheldradio.routers.Router;
 import net.minecraft.core.registries.BuiltInRegistries;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import org.joml.Math;
@@ -46,6 +47,10 @@ public class RadioSource implements Source {
 
     /** How many relay towers have already rebroadcast this source. Capped by the relay maxHops config. */
     public int relayHops = 0;
+
+    /** The key this is scrambled with, or null while anyone can understand it. */
+    @Nullable
+    public UUID cipher;
 
     protected RadioSource() {}
 
@@ -194,6 +199,7 @@ public class RadioSource implements Source {
         copy.transmissionCap = this.transmissionCap;
 
         copy.relayHops = this.relayHops;
+        copy.cipher = this.cipher;
 
         return copy;
     }

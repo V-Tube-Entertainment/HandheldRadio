@@ -1,4 +1,4 @@
-package com.envarcade.handheldradio.compat;
+package com.envarcade.handheldradio.compat.create;
 
 import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.SimpleRadioApi;
@@ -11,6 +11,7 @@ import com.envarcade.handheldradio.radio.RadioArrayTransmitter;
 import com.envarcade.handheldradio.radio.RadioRouter;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
+import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.render.ContraptionMatrices;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
@@ -22,9 +23,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -53,6 +58,9 @@ public class DishArrayMovement implements MovementBehaviour {
             receiver.size = transmitter.size = tag.getInt("size");
             receiver.setUpgrades(InstalledModule.load(tag));
             transmitter.setUpgrades(InstalledModule.load(tag));
+            UUID cipher = tag.hasUUID("cipher") ? tag.getUUID("cipher") : null;
+            receiver.setCipher(cipher);
+            transmitter.setCipher(cipher);
             receiver.carrier = this;
             transmitter.carrier = this;
         }
@@ -127,6 +135,23 @@ public class DishArrayMovement implements MovementBehaviour {
         Carried carried = new Carried(context, frequency);
         context.temporaryData = carried;
         return carried;
+    }
+
+    /** @return the routers of every working array on this contraption. */
+    static List<RadioArrayTransmitter> transmitters(Contraption contraption) {
+        List<RadioArrayTransmitter> transmitters = new ArrayList<>();
+        for (var actor : contraption.getActors()) {
+            if (actor.right != null && actor.right.temporaryData instanceof Carried carried && carried.holds()) transmitters.add(carried.transmitter);
+        }
+        return transmitters;
+    }
+
+    @Nullable
+    static RadioArrayReceiver receiver(Contraption contraption) {
+        for (var actor : contraption.getActors()) {
+            if (actor.right != null && actor.right.temporaryData instanceof Carried carried && carried.holds()) return carried.receiver;
+        }
+        return null;
     }
 
     @Override

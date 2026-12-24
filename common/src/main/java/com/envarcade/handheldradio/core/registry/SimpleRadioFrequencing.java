@@ -38,6 +38,11 @@ public class SimpleRadioFrequencing {
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.dish_array)
     );
 
+    public static FrequencingType DISTRESS_BEACON = FrequencingRegistry.register(
+            CommonSimpleRadio.id("distress_beacon"),
+            FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.distress_beacon)
+    );
+
     public static FrequencingType RELAY = FrequencingRegistry.register(
             CommonSimpleRadio.id("relay"),
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.relay)

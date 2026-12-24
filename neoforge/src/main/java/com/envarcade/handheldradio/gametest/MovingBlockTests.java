@@ -4,6 +4,8 @@ import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.gametest.tests.ContraptionTest;
 import com.envarcade.handheldradio.gametest.tests.MovingDishArrayTest;
 import com.envarcade.handheldradio.gametest.tests.SubLevelTest;
+import com.envarcade.handheldradio.gametest.tests.TrackingBearingTest;
+import com.envarcade.handheldradio.gametest.tests.TrainRadioTest;
 import com.envarcade.handheldradio.gametest.tests.VehicleBearingTest;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.TestFunction;
@@ -23,6 +25,8 @@ public class MovingBlockTests {
         if (CompatCore.CREATE.isLoaded()) {
             tests.addAll(SimpleRadioTestFunction.from(ContraptionTest.class));
             tests.addAll(SimpleRadioTestFunction.from(MovingDishArrayTest.class));
+            tests.addAll(SimpleRadioTestFunction.from(TrackingBearingTest.class));
+            tests.addAll(SimpleRadioTestFunction.from(TrainRadioTest.class));
         }
         if (CompatCore.SABLE.isLoaded() && CompatCore.CREATE.isLoaded()) tests.addAll(SimpleRadioTestFunction.from(VehicleBearingTest.class));
         return tests;

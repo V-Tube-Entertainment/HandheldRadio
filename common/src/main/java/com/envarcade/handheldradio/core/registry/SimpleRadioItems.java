@@ -37,6 +37,12 @@ public class SimpleRadioItems {
     public static Item DISH_PANEL = register(id("dish_panel"), new BlockItem(SimpleRadioBlocks.DISH_PANEL, new Item.Properties()));
     public static RelayItem RELAY = register(id("relay"), new RelayItem(new Item.Properties().stacksTo(16)));
 
+    public static DistressBeaconItem DISTRESS_BEACON = register(id("distress_beacon"), new DistressBeaconItem(new Item.Properties().stacksTo(16)));
+    public static Item ANNOUNCER = register(id("announcer"), new BlockItem(SimpleRadioBlocks.ANNOUNCER, new Item.Properties()));
+    public static Item INTERCOM = register(id("intercom"), new BlockItem(SimpleRadioBlocks.INTERCOM, new Item.Properties()));
+    public static CipherKeyItem CIPHER_KEY = register(id("cipher_key"), new CipherKeyItem(new Item.Properties().stacksTo(1)));
+    public static SignalMeterItem SIGNAL_METER = register(id("signal_meter"), new SignalMeterItem(new Item.Properties().stacksTo(1)));
+
     public static Item FREQUENCER = register(id("frequencer"), new BlockItem(SimpleRadioBlocks.FREQUENCER, new Item.Properties().stacksTo(1)), null);
 
     public static Item ANTENNA = register(id("antenna"), new BlockItem(SimpleRadioBlocks.ANTENNA, new Item.Properties().stacksTo(16)));

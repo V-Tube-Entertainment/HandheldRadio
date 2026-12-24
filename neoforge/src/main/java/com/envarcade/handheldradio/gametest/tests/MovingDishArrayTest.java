@@ -47,6 +47,10 @@ public class MovingDishArrayTest {
         return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", name));
     }
 
+    static void motor(SimpleRadioTestHelper helper) {
+        helper.setBlock(MOTOR, create("creative_motor").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
+    }
+
     static void bearing(SimpleRadioTestHelper helper) {
         helper.setBlock(MOTOR, create("creative_motor").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
         helper.setBlock(BEARING, create("mechanical_bearing").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));

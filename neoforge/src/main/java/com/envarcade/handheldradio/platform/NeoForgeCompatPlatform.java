@@ -1,11 +1,15 @@
 package com.envarcade.handheldradio.platform;
 
+import com.envarcade.handheldradio.compat.SableCompat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import java.util.UUID;
 import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import com.envarcade.handheldradio.compat.CCCompat;
 import com.envarcade.handheldradio.compat.CosmonauticsCompat;
 import com.envarcade.handheldradio.compat.EtchedCompat;
-import com.envarcade.handheldradio.compat.CreateCompat;
+import com.envarcade.handheldradio.compat.create.CreateCompat;
 import com.envarcade.handheldradio.compat.CuriosCompat;
 import com.envarcade.handheldradio.platform.services.CompatPlatform;
 import com.envarcade.handheldradio.radio.RadioManager;
@@ -20,6 +24,16 @@ import org.joml.Quaternionf;
 import java.util.function.Predicate;
 
 public class NeoForgeCompatPlatform implements CompatPlatform {
+    @Override
+    public UUID vehicleAt(Level level, BlockPos pos) {
+        return CompatCore.SABLE.enabled ? SableCompat.vehicleAt(level, pos) : null;
+    }
+
+    @Override
+    public UUID trainArriving(Level level, BlockPos station) {
+        return CompatCore.CREATE.enabled ? CreateCompat.trainArriving(level, station) : null;
+    }
+
     @Override
     public void onData(RadioSpeaker channel, RadioSource source, short[] decoded) {
 

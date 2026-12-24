@@ -67,6 +67,53 @@
   "message.handheldradio.dish_array.no_catalyst": "%sx%s dish array: needs a catalyst",
   "message.handheldradio.dish_array.ready": "%sx%s dish array: on the air at %s",
 
+  "block.handheldradio.distress_beacon": "Distress Beacon",
+
+  "block.handheldradio.announcer": "Announcer",
+  "message.handheldradio.announcer.recording": "Recording for up to %s seconds. Use again to finish",
+  "message.handheldradio.announcer.recorded": "Recorded %s seconds. Sneak and use to play it",
+  "message.handheldradio.announcer.playing": "Playing %s seconds over its wires",
+  "message.handheldradio.announcer.stopped": "Stopped",
+  "message.handheldradio.announcer.empty": "Nothing has been recorded",
+
+  "block.handheldradio.intercom": "Intercom",
+  "message.handheldradio.intercom.ashore": "This only reaches others aboard the same train, ship or contraption",
+
+  "item.handheldradio.cipher_key": "Cipher Key",
+  "tooltip.handheldradio.cipher_key": "Key %s",
+  "tooltip.handheldradio.cipher_key.blank": "Blank. Use to cut it",
+  "tooltip.handheldradio.locked": "Locked with key %s",
+  "message.handheldradio.cipher_key.blank": "This key is blank. Use it away from the radio to cut it first",
+  "message.handheldradio.cipher_key.cut": "Cut key %s",
+  "message.handheldradio.cipher_key.copied": "Copied key %s",
+  "message.handheldradio.cipher_key.locked": "Locked with key %s: only static without it",
+  "message.handheldradio.cipher_key.unlocked": "Unlocked: anyone can listen",
+
+  "item.handheldradio.signal_meter": "Signal Meter",
+  "tooltip.handheldradio.signal_meter.target": "Linked to %s",
+  "message.handheldradio.signal_meter.linked": "Linked to a radio on %s. Use it on a tracking bearing to follow this",
+  "message.handheldradio.signal_meter.place": "Linked to %s. Use it on a tracking bearing to point there",
+  "message.handheldradio.signal_meter.cleared": "Link cleared",
+  "message.handheldradio.signal_meter.silent": "nothing on the air",
+  "message.handheldradio.signal_meter.distance": "%s blocks",
+  "message.handheldradio.signal_meter.locked": "locked",
+  "message.handheldradio.signal_meter.aim": "aim %s%%",
+  "message.handheldradio.signal_meter.environment": "surroundings %s%%",
+
+  "block.handheldradio.tracking_bearing": "Tracking Bearing",
+  "message.handheldradio.tracking_bearing.set": "Following %s",
+  "message.handheldradio.tracking_bearing.cleared": "Not following anything",
+  "goggles.handheldradio.tracking_bearing": "Tracking:",
+  "goggles.handheldradio.tracking_bearing.none": "Listening for distress beacons. Use a linked signal meter to set a target",
+  "goggles.handheldradio.tracking_bearing.beacon": "Homing in on a distress beacon",
+  "goggles.handheldradio.tracking_bearing.no_array": "There is no dish array on this",
+  "goggles.handheldradio.tracking_bearing.target": "Target: %s",
+  "goggles.handheldradio.tracking_bearing.locked": "On target",
+  "goggles.handheldradio.tracking_bearing.turning": "Off by %s°",
+  "goggles.handheldradio.tracking_bearing.signal": "Signal: %s%%",
+  "handheldradio.display_source.radio_signal": "Radio Signal",
+  "handheldradio.display_source.radio_frequency": "Radio Frequency",
+
   "goggles.handheldradio.dish_array": "Dish Array:",
   "goggles.handheldradio.dish_array.size": "Size: %s",
   "goggles.handheldradio.dish_array.frequency": "Frequency: %s",
@@ -91,6 +138,9 @@
 
   "subtitles.handheldradio.tilt_microphone": "Microphone tilts",
   "subtitles.handheldradio.press_microphone": "Microphone toggles",
+
+  "subtitles.handheldradio.distress_signal": "Distress beacon calls",
+  "subtitles.handheldradio.static": "Static",
 
   "subtitles.handheldradio.spin_insulator": "Insulator spins",
 

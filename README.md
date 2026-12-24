@@ -50,6 +50,8 @@ This mod is a plugin of Simple Voice Chat which adds radio communication over fr
 | ✅      | Relay towers                                                                                           |
 | ✅      | Directional dishes, with Create: Cosmonautics orbital distance                                          |
 | ✅      | Audio loader that broadcasts music discs over a frequency                                              |
+| ✅      | Tracking bearings, signal meters and signal strength on Create display boards                          |
+| ✅      | Cipher keys, distress beacons, station announcers and intercoms                                        |
 | ✅      | Multiblock dish arrays that keep working while Create turns them                                       |
 | ❌      | Transmission mapping                                                                                   |
 
@@ -61,6 +63,8 @@ Surround a **Dish Array Controller** with a flat 3x3, 5x5 or 7x7 square of **Dis
 
 With Create installed, an array moves as one piece without glue and stays on the air while it does, with its wires attached. To aim one, put it on a Mechanical Bearing. By default a bearing puts its structure back down, at a right angle, when it stops. Set it to *Only place when Anchor Destroyed* to have the array hold any angle you stop it at.
 
+A **Tracking Bearing** aims for you. Power it like any other bearing, and it turns the array and tilts its dishes until they face the target, then stays on it while either end moves, whether that is a train, a ship or the other array. Click a radio with a **Signal Meter** to link it, or sneak and click any block to remember that place, then use the meter on the bearing. A bearing without a target turns to the nearest distress beacon calling on the array's frequency.
+
 Arrays are then also made from Create's own parts (copper sheets, andesite alloy, brass casing and electron tubes), can be picked up with a wrench, and show their size, frequency, power and beam width through Engineer's Goggles.
 
 <br>
@@ -68,6 +72,14 @@ Arrays are then also made from Create's own parts (copper sheets, andesite alloy
 See the [roadmap](https://github.com/CodinGlitch/SimpleRadio/wiki/Roadmap) to find out each features' progress and development priority!
 
 Check the [wiki](https://github.com/CodinGlitch/SimpleRadio/wiki) for more information on the features of the mod!
+
+## Signals and channels
+
+- **Signal Meter**: hold it to see how strong the best signal on its frequency is where you stand, and what is costing it strength. Receivers, dishes, arrays and tracking bearings also give their signal to comparators, and to Create's display links along with their frequency.
+- **Cipher Key**: use a blank key once to cut it. Use it on a radio, or with a handheld radio in your other hand, to lock that radio, and again to unlock it. Only radios locked with the same key understand each other; everyone else hears static. Hold a blank key in your other hand to copy one. Relays pass locked signals on without needing the key.
+- **Distress Beacon**: calls SOS on its frequency for as long as it is switched on, by hand or by redstone.
+- **Announcer**: right-click to record a message, and again to finish. It plays over its wires, to speakers or to a transmitter, when it gets a redstone signal or when a train pulls into the Create station next to it. Sneak and right-click to try it out. Breaking it erases the message.
+- **Intercom**: connects everyone aboard one train, ship or contraption, without a frequency for others to listen in on. Right-click one to switch its microphone on.
 
 ## Supported Versions and Mod Loaders
 

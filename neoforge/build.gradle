@@ -58,6 +58,7 @@ sourceSets.main.resources.srcDir "src/generated/resources"
 configurations {
     // Holds the published Create: Cosmonautics jar, which is never put on a compile classpath directly.
     cosmonauticsRaw
+    createRaw
 }
 
 /**
@@ -78,7 +79,17 @@ tasks.register('cosmonauticsApi', Jar) {
     exclude 'META-INF/services/com.sun.source.util.Plugin'
 }
 
+/** Libraries that Create carries inside its own jar, and that its classes cannot be extended without. */
+tasks.register('createLibraries', Sync) {
+    from { configurations.createRaw.collect { zipTree(it).matching { include 'META-INF/jarjar/*.jar' } } }
+    eachFile { path = name }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('compat/create')
+}
+
 dependencies {
+    createRaw(libs.neoforge.create)
+    compileOnly(fileTree(layout.buildDirectory.dir('compat/create')) { include '*.jar'; builtBy tasks.named('createLibraries') })
     compileOnly(libs.neoforge.computercraft.api)
     compileOnly(libs.neoforge.voicechat)
 

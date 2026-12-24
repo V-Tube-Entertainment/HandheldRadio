@@ -4,6 +4,7 @@ import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.client.core.SimpleRadioArmPoses;
 import com.envarcade.handheldradio.compat.CuriosCompat;
+import com.envarcade.handheldradio.compat.create.CreateClientContent;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.entity.HumanoidArm;
@@ -32,6 +33,7 @@ public class SimpleRadioClient {
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         CommonSimpleRadioClient.loadBlockEntityRenderers(event::registerBlockEntityRenderer);
+        if (CompatCore.CREATE.isLoaded()) CreateClientContent.registerRenderers(event);
         CommonSimpleRadioClient.loadEntityRenderers(event::registerEntityRenderer);
     }
 
@@ -60,6 +62,8 @@ public class SimpleRadioClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         CommonSimpleRadioClient.initialize();
         CommonSimpleRadioClient.loadProperties(ItemProperties::register);
+
+        if (CompatCore.CREATE.isLoaded()) event.enqueueWork(CreateClientContent::registerVisuals);
 
         if (CompatCore.CURIOS.isLoaded()) {
             CuriosCompat.initialize();

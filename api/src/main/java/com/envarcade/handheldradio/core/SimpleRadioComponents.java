@@ -2,6 +2,7 @@ package com.envarcade.handheldradio.core;
 
 import com.envarcade.handheldradio.central.Frequency;
 import com.envarcade.handheldradio.central.InstalledModule;
+import com.envarcade.handheldradio.central.DishTarget;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
@@ -95,6 +96,16 @@ public class SimpleRadioComponents {
 
     public static final DataComponentType<Long> WIRE_POSITION = register(
             "wire_position", DataComponentType.<Long>builder().persistent(Codec.LONG).build()
+    );
+
+    /** What a signal meter is linked to, for tracking bearings to follow. */
+    public static final DataComponentType<DishTarget> DISH_TARGET = register(
+            "dish_target", DataComponentType.<DishTarget>builder().persistent(DishTarget.CODEC).build()
+    );
+
+    /** The key a radio is locked with, or that a cipher key is cut to. */
+    public static final DataComponentType<UUID> CIPHER = register(
+            "cipher", DataComponentType.<UUID>builder().persistent(Codecs.UUID).build()
     );
 
     private static <T> DataComponentType<T> register(String location, DataComponentType<T> componentType) {

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "handheldradio:signal_meter"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "pattern": [
+    " M ",
+    "EBE",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:tracking_bearing"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "values": [
     "handheldradio:dish_array",
-    "handheldradio:dish_panel"
+    "handheldradio:dish_panel",
+    { "id": "handheldradio:tracking_bearing", "required": false }
   ]
 }

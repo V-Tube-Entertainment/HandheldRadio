@@ -204,6 +204,62 @@ public class CommonRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(conditionBuilder.apply(SimpleRadioItems.DISH_PANEL));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SimpleRadioItems.SIGNAL_METER)
+                .define('A', Items.AMETHYST_SHARD)
+                .define('I', Items.COPPER_INGOT)
+                .define('G', Items.GLASS_PANE)
+                .define('R', SimpleRadioItems.RECEIVING_MODULE)
+                .pattern(" A ")
+                .pattern("IGI")
+                .pattern("IRI")
+                .unlockedBy("has_receiving_module", has(SimpleRadioItems.RECEIVING_MODULE))
+                .save(conditionBuilder.apply(SimpleRadioItems.SIGNAL_METER));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SimpleRadioItems.CIPHER_KEY)
+                .define('C', Items.COPPER_INGOT)
+                .define('A', Items.AMETHYST_SHARD)
+                .define('Q', Items.QUARTZ)
+                .pattern(" A")
+                .pattern("CQ")
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD))
+                .save(conditionBuilder.apply(SimpleRadioItems.CIPHER_KEY));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISTRESS_BEACON)
+                .define('G', Items.RED_STAINED_GLASS)
+                .define('L', Items.REDSTONE_LAMP)
+                .define('C', Items.COPPER_INGOT)
+                .define('A', Items.AMETHYST_BLOCK)
+                .define('T', SimpleRadioItems.TRANSMITTING_MODULE)
+                .pattern(" G ")
+                .pattern("CLC")
+                .pattern("TAT")
+                .unlockedBy("has_transmitting_module", has(SimpleRadioItems.TRANSMITTING_MODULE))
+                .save(conditionBuilder.apply(SimpleRadioItems.DISTRESS_BEACON));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.ANNOUNCER)
+                .define('C', Items.COPPER_INGOT)
+                .define('J', Items.NOTE_BLOCK)
+                .define('R', Items.REDSTONE)
+                .define('L', SimpleRadioItems.LISTENER_MODULE)
+                .define('W', SimpleRadioItems.COPPER_WIRE)
+                .pattern("CLC")
+                .pattern("RJR")
+                .pattern("CWC")
+                .unlockedBy("has_listener_module", has(SimpleRadioItems.LISTENER_MODULE))
+                .save(conditionBuilder.apply(SimpleRadioItems.ANNOUNCER));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.INTERCOM, 2)
+                .define('C', Items.COPPER_INGOT)
+                .define('B', Items.STONE_BUTTON)
+                .define('L', SimpleRadioItems.LISTENER_MODULE)
+                .define('S', SimpleRadioItems.SPEAKER_MODULE)
+                .pattern("CSC")
+                .pattern("CLC")
+                .pattern("CBC")
+                .unlockedBy("has_listener_module", has(SimpleRadioItems.LISTENER_MODULE))
+                .unlockedBy("has_speaker_module", has(SimpleRadioItems.SPEAKER_MODULE))
+                .save(conditionBuilder.apply(SimpleRadioItems.INTERCOM));
+
         // A relay is both halves of a link in one block, so it costs both modules and a gold block to bind them.
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.RELAY)
                 .define('B', Items.GOLD_BLOCK)

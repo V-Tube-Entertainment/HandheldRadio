@@ -3,10 +3,8 @@
   "values": [
     "handheldradio:radio",
     "handheldradio:radiosmither",
-
     "handheldradio:speaker",
     "handheldradio:microphone",
-
     "handheldradio:receiver",
     "handheldradio:transmitter",
     "handheldradio:relay",
@@ -14,6 +12,13 @@
     "handheldradio:dish_array",
     "handheldradio:dish_panel",
     "handheldradio:audio_loader",
-    "handheldradio:antenna"
+    "handheldradio:antenna",
+    {
+      "id": "handheldradio:tracking_bearing",
+      "required": false
+    },
+    "handheldradio:distress_beacon",
+    "handheldradio:announcer",
+    "handheldradio:intercom"
   ]
 }

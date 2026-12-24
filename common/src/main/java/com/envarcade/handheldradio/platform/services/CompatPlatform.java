@@ -1,5 +1,8 @@
 package com.envarcade.handheldradio.platform.services;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import java.util.UUID;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import net.minecraft.core.HolderLookup;
 import com.envarcade.handheldradio.radio.RadioManager;
@@ -29,6 +32,15 @@ public interface CompatPlatform {
      * the flat cross-dimensional penalty.
      */
     default Double orbitalDistance(WorldlyPosition from, WorldlyPosition to) { return null; }
+
+    /**
+     * @return the same for every block of one vehicle, including anything coupled to it, or null for blocks that are not
+     * on a vehicle.
+     */
+    default UUID vehicleAt(Level level, BlockPos pos) { return null; }
+
+    /** @return the train stopping at the station in this place, or null if there is no such station or train. */
+    default UUID trainArriving(Level level, BlockPos station) { return null; }
 
     RadioManager.CollectionResult verifyLocationCollection(WorldlyPosition location, Class<?> clazz);
     RadioManager.CollectionResult verifyEntityCollection(Entity entity, Predicate<ItemStack> inventoryCriteria);

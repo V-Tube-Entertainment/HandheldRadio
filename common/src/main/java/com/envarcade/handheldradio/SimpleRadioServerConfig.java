@@ -59,6 +59,15 @@ public class SimpleRadioServerConfig extends LexiconData {
     @LexiconPage(comment = "These are the configurations for the relay tower block.")
     public Relay relay = new Relay();
 
+    @LexiconPage(comment = "These are the configurations for the distress beacon block.")
+    public DistressBeacon distress_beacon = new DistressBeacon();
+
+    @LexiconPage(comment = "These are the configurations for the announcer block.")
+    public Announcer announcer = new Announcer();
+
+    @LexiconPage(comment = "These are the configurations for the intercom block.")
+    public Intercom intercom = new Intercom();
+
     @LexiconPage(comment = "These are the configurations for weather, altitude and other environmental interference.")
     public Environment environment = new Environment();
 
@@ -189,6 +198,51 @@ public class SimpleRadioServerConfig extends LexiconData {
         public Double transmissionDiminishment = 1d;
 
         @LexiconEntry(comment = "When false, removes the transmitter recipe. Defaults to true.")
+        public Boolean enabled = true;
+    }
+
+    public static class DistressBeacon extends LexiconPageData implements ConfigHolder {
+        @LexiconEntry(comment = "This is the capability of this item to make use of antennas. Essentially acts as a multiplier for the antenna score. Defaults to 0.")
+        public Integer antennaAptitude = 0;
+
+        @LexiconEntry(comment = "This is the transmission power for frequency modulation. Defaults to 6000.")
+        public Integer transmissionPowerFM = 6000;
+
+        @LexiconEntry(comment = "This is the threshold of transmission power in frequency modulation at which it begins to have an auditory effect. Defaults to 300.")
+        public Integer diminishThresholdFM = 300;
+
+        @LexiconEntry(comment = "This is the range after which players can no longer be heard for amplitude modulation. Defaults to 8000.")
+        public Integer transmissionPowerAM = 8000;
+
+        @LexiconEntry(comment = "This is the threshold of transmission power in amplitude modulation at which it begins to have an auditory effect. Defaults to 500.")
+        public Integer diminishThresholdAM = 500;
+
+        @LexiconEntry(comment = "This is the method of diminishment to use. ADDITIVE subtracts a flat amount, while MULTIPLICATIVE subtracts a percentage from the initial transmission power. Defaults to ADDITIVE.")
+        public String diminishmentMethod = "ADDITIVE";
+
+        @LexiconEntry(comment = "This is how much transmission power diminishes per block. Defaults to 1.")
+        public Double transmissionDiminishment = 1d;
+
+        @LexiconEntry(comment = "When false, removes the distress beacon recipe. Defaults to true.")
+        public Boolean enabled = true;
+    }
+
+    public static class Announcer extends LexiconPageData implements ConfigHolder {
+        @LexiconEntry(comment = "This is the longest message an announcer can record, in seconds. Messages are saved with the world at about 5 KB a second. Defaults to 20.")
+        public Integer maxSeconds = 20;
+
+        @LexiconEntry(comment = "When false, removes the announcer recipe. Defaults to true.")
+        public Boolean enabled = true;
+    }
+
+    public static class Intercom extends LexiconPageData implements ConfigHolder {
+        @LexiconEntry(comment = "This is the range that an intercom which is switched on can hear from. Defaults to 4.")
+        public Integer listeningRange = 4;
+
+        @LexiconEntry(comment = "This is the range in which an intercom can be heard. Defaults to 16.")
+        public Integer speakingRange = 16;
+
+        @LexiconEntry(comment = "When false, removes the intercom recipe. Defaults to true.")
         public Boolean enabled = true;
     }
 

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,talking=false": {
+      "model": "handheldradio:block/intercom_off"
+    },
+    "facing=north,talking=true": {
+      "model": "handheldradio:block/intercom_on"
+    },
+    "facing=east,talking=false": {
+      "model": "handheldradio:block/intercom_off",
+      "y": 90
+    },
+    "facing=east,talking=true": {
+      "model": "handheldradio:block/intercom_on",
+      "y": 90
+    },
+    "facing=south,talking=false": {
+      "model": "handheldradio:block/intercom_off",
+      "y": 180
+    },
+    "facing=south,talking=true": {
+      "model": "handheldradio:block/intercom_on",
+      "y": 180
+    },
+    "facing=west,talking=false": {
+      "model": "handheldradio:block/intercom_off",
+      "y": 270
+    },
+    "facing=west,talking=true": {
+      "model": "handheldradio:block/intercom_on",
+      "y": 270
+    }
+  }
+}

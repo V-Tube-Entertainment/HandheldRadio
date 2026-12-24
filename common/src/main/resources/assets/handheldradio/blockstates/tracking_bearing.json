@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "handheldradio:block/tracking_bearing",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "handheldradio:block/tracking_bearing",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "handheldradio:block/tracking_bearing",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "handheldradio:block/tracking_bearing",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "handheldradio:block/tracking_bearing"
+    },
+    "facing=west": {
+      "model": "handheldradio:block/tracking_bearing",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -64,6 +64,7 @@ public class DishArrayBlock extends BaseEntityBlock implements Routing, Receivin
             router.carrier = null;
             router.setPosition(location);
             router.setRotation(null);
+            if (router instanceof RadioArrayTransmitter transmitter) transmitter.tilt = null;
         }
         return router;
     }
@@ -121,6 +122,16 @@ public class DishArrayBlock extends BaseEntityBlock implements Routing, Receivin
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return CatalyzingBlockEntity.signalPower(level, pos);
     }
 
     @Override

@@ -3,6 +3,9 @@ package com.envarcade.handheldradio.core.registry.blocks;
 import com.envarcade.handheldradio.central.AuditoryBlockEntity;
 import com.envarcade.handheldradio.central.Catalyst;
 import com.envarcade.handheldradio.core.registry.CatalystRegistry;
+import com.envarcade.handheldradio.radio.RadioReceiver;
+import com.envarcade.handheldradio.radio.SignalReport;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -74,6 +77,23 @@ public abstract class CatalyzingBlockEntity extends AuditoryBlockEntity {
         } else {
             blockEntity.catalyzed = true;
         }
+    }
+
+    /** What this receives best at the moment, which is what it tells comparators and displays. */
+    @Nullable
+    public SignalReport signal;
+
+    /** Looks for signals about once a second. For blocks that receive. */
+    protected void updateSignal() {
+        if (level == null || level.isClientSide || (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
+
+        int before = SignalReport.redstone(signal);
+        this.signal = receiver instanceof RadioReceiver radio && radio.isActive() ? SignalReport.strongest(radio) : null;
+        if (SignalReport.redstone(signal) != before) level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+    }
+
+    static int signalPower(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof CatalyzingBlockEntity blockEntity ? SignalReport.redstone(blockEntity.signal) : 0;
     }
 
     public abstract BlockPos getAdaptorLocation();

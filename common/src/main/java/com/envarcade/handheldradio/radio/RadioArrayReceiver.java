@@ -6,6 +6,8 @@ import com.envarcade.handheldradio.central.Frequency;
 import com.envarcade.handheldradio.central.Wiring;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 
+import org.joml.Vector3f;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -31,6 +33,12 @@ public class RadioArrayReceiver extends RadioDish {
     public static Beam beam(int size) {
         SimpleRadioServerConfig.DishArray config = SimpleRadioLibrary.SERVER_CONFIG.dish_array;
         return new Beam(config.coneAngle * 3d / Math.max(3, size), config.offAxisPower, config.orbitalBonus);
+    }
+
+    /** Both halves are the same dish, so they point the same way. */
+    @Override
+    public Vector3f getAim() {
+        return transmitter == null ? super.getAim() : transmitter.getAim();
     }
 
     @Override

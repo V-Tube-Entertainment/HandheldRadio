@@ -12,5 +12,7 @@ public class SimpleRadioSounds {
     public static final SoundEvent TILT_MICROPHONE = SoundEvent.createVariableRangeEvent(CommonSimpleRadio.id("tilt_microphone"));
     public static final SoundEvent PRESS_MICROPHONE = SoundEvent.createVariableRangeEvent(CommonSimpleRadio.id("press_microphone"));
 
+    public static final SoundEvent DISTRESS_SIGNAL = SoundEvent.createVariableRangeEvent(CommonSimpleRadio.id("distress_signal"));
+
     public static final SoundEvent SPIN_INSULATOR = SoundEvent.createVariableRangeEvent(CommonSimpleRadio.id( "spin_insulator"));
 }

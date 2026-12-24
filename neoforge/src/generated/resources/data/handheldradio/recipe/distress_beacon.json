@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "distress_beacon"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:red_stained_glass"
+    },
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "T": {
+      "item": "handheldradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CLC",
+    "TAT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:distress_beacon"
+  }
+}

@@ -37,6 +37,17 @@
     "sounds": [
       "handheldradio:spin_insulator"
     ]
+  },
+  "distress_signal": {
+    "subtitle": "subtitles.handheldradio.distress_signal",
+    "sounds": [
+      "handheldradio:distress_signal"
+    ]
+  },
+  "static": {
+    "subtitle": "subtitles.handheldradio.static",
+    "sounds": [
+      "handheldradio:static"
+    ]
   }
 }
-

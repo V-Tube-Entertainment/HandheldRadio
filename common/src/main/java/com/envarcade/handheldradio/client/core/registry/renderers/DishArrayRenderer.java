@@ -3,6 +3,9 @@ package com.envarcade.handheldradio.client.core.registry.renderers;
 import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.core.registry.blocks.DishArrayBlock;
 import com.envarcade.handheldradio.core.registry.blocks.DishArrayBlockEntity;
+import com.envarcade.handheldradio.ClientSimpleRadioApi;
+import com.envarcade.handheldradio.radio.RadioArrayTransmitter;
+import com.envarcade.handheldradio.routers.Router;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LightTexture;
@@ -76,6 +79,8 @@ public class DishArrayRenderer implements BlockEntityRenderer<BlockEntity> {
 
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);
+        Router router = array.id == null ? null : ClientSimpleRadioApi.getInstance().getRouter(array.id, "RadioArrayTransmitter");
+        if (router instanceof RadioArrayTransmitter transmitter && transmitter.tilt != null) poseStack.mulPose(transmitter.tilt);
         poseStack.mulPose(array.getBlockState().getValue(DishArrayBlock.FACING).getRotation());
         poseStack.translate(0f, -0.5f, 0f);
         Mesh mesh = new Mesh(buffer.getBuffer(RenderType.entityCutout(TEXTURE)), poseStack.last(), light, overlay);

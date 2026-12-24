@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mode=idle": {
+      "model": "handheldradio:block/announcer_idle"
+    },
+    "facing=north,mode=recording": {
+      "model": "handheldradio:block/announcer_recording"
+    },
+    "facing=north,mode=playing": {
+      "model": "handheldradio:block/announcer_playing"
+    },
+    "facing=east,mode=idle": {
+      "model": "handheldradio:block/announcer_idle",
+      "y": 90
+    },
+    "facing=east,mode=recording": {
+      "model": "handheldradio:block/announcer_recording",
+      "y": 90
+    },
+    "facing=east,mode=playing": {
+      "model": "handheldradio:block/announcer_playing",
+      "y": 90
+    },
+    "facing=south,mode=idle": {
+      "model": "handheldradio:block/announcer_idle",
+      "y": 180
+    },
+    "facing=south,mode=recording": {
+      "model": "handheldradio:block/announcer_recording",
+      "y": 180
+    },
+    "facing=south,mode=playing": {
+      "model": "handheldradio:block/announcer_playing",
+      "y": 180
+    },
+    "facing=west,mode=idle": {
+      "model": "handheldradio:block/announcer_idle",
+      "y": 270
+    },
+    "facing=west,mode=recording": {
+      "model": "handheldradio:block/announcer_recording",
+      "y": 270
+    },
+    "facing=west,mode=playing": {
+      "model": "handheldradio:block/announcer_playing",
+      "y": 270
+    }
+  }
+}

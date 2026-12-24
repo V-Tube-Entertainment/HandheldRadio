@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bearing/block",
+  "textures": {
+    "side": "handheldradio:block/tracking_bearing_side",
+    "back": "create:block/gearbox"
+  }
+}

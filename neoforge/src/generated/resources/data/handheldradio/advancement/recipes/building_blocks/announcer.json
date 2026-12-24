@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "announcer"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_listener_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "handheldradio:listener_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "handheldradio:announcer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_listener_module"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "handheldradio:announcer"
+    ]
+  }
+}

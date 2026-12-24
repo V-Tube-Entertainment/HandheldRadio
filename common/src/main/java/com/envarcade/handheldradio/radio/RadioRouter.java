@@ -87,6 +87,10 @@ public class RadioRouter implements Socket, Router {
     /** Upgrade modules fitted to the item or block backing this router. Never null. */
     public List<InstalledModule> upgrades = List.of();
 
+    /** What this scrambles and unscrambles with, or null if it is open. */
+    @Nullable
+    public UUID cipher;
+
     public Quaternionf rotation = null;
     public Vec3 connectionOffset = Vec3.ZERO; // A given offset for the rendering of wires connected to it. Relative to rotation if given.
 
@@ -298,6 +302,10 @@ public class RadioRouter implements Socket, Router {
     @Override
     public void setUpgrades(List<InstalledModule> upgrades) {
         this.upgrades = upgrades == null ? List.of() : upgrades;
+    }
+    @Override
+    public void setCipher(@Nullable UUID cipher) {
+        this.cipher = cipher;
     }
     @Override
     public void setConnectionOffset(Vec3 connectionOffset) {

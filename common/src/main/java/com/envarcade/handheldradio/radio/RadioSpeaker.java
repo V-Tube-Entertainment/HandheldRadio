@@ -32,6 +32,10 @@ import java.util.function.Supplier;
  * <b>Does not route further.</b>
  */
 public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Speaker {
+    /** Heard instead of any sound that is scrambled. */
+    private static final String STATIC = "handheldradio:static";
+    private static final Random NOISE = new Random();
+
     // migrated to locational audio channels only due to alternatives not having range property
     public LocationalAudioChannel audioChannel;
     public AudioPlayer audioPlayer;
@@ -207,9 +211,12 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
 
             for (ServerPlayer player : level.players()) {
                 if (locationOf(player).position().distance(position) < 50) {
+                    // An empty sound is the sign to stop, which has to get through either way.
+                    boolean scrambled = radioSource.cipher != null && !radioSource.sound.isEmpty();
                     Services.NETWORKING.sendToPlayer(player, new ClientboundSpeakSoundPacket(
-                            this.getReference(), radioSource.sound,
-                            radioSource.volume, radioSource.pitch, this.effect.severity, radioSource.offset, radioSource.seed
+                            this.getReference(), scrambled ? STATIC : radioSource.sound,
+                            radioSource.volume, scrambled ? 1 : radioSource.pitch, scrambled ? 0 : this.effect.severity,
+                            scrambled ? 0 : radioSource.offset, radioSource.seed
                     ));
                 }
             }
@@ -235,6 +242,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
             return;
         }
         short[] decoded = decoder.decode(data);
+        if (radioSource.cipher != null) scramble(decoded);
         short[] filtered = effect.apply(decoded);
 
         if (!CommonRadioPlugin.isAudioValid(filtered)) return;
@@ -248,6 +256,11 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
 
         if (this.audioPlayer == null)
             getAudioPlayer().startPlaying();
+    }
+
+    /** Leaves nothing of the original but how long it is. */
+    public static void scramble(short[] audio) {
+        for (int i = 0; i < audio.length; i++) audio[i] = (short) (NOISE.nextGaussian() * 1200);
     }
 
     public OpusDecoder getDecoder(UUID sender) {

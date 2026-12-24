@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "handheldradio:block/announcer_recording",
+    "side": "handheldradio:block/copper_casing",
+    "top": "handheldradio:block/copper_casing",
+    "particle": "handheldradio:block/copper_casing"
+  }
+}

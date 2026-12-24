@@ -86,6 +86,7 @@ public class DishBlockEntity extends CatalyzingBlockEntity implements Receiving 
         CatalyzingBlockEntity.tick(level, pos, blockState, blockEntity);
 
         if (blockEntity.receiver != null) blockEntity.receiver.setActive(blockEntity.catalyst != null);
+        blockEntity.updateSignal();
 
         if (!blockEntity.catalyzed) return;
 

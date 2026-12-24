@@ -35,18 +35,25 @@ public class RadioRelay extends RadioTransmitter {
     public boolean shouldRouteTo(RadioSource source, RadioRouter destination) {
         if (!canRelay(source)) return false;
 
-        return super.shouldRouteTo(source, destination);
+        // Judged by what will be sent, not by what little was left of it on arrival.
+        RadioSource restored = source.copy();
+        restore(restored);
+        return super.shouldRouteTo(restored, destination);
+    }
+
+    private void restore(RadioSource source) {
+        float power = getPower(frequency.getModulation()) * SimpleRadioLibrary.SERVER_CONFIG.relay.restoration.floatValue();
+
+        source.frequencingType = this.frequencingType.id;
+        source.transmissionCap = power;
+        source.setPower(power);
     }
 
     @Override
     public RadioSource prepareSource(RadioSource source, RadioRouter destination) {
         // Restore the signal before it travels onward. Done here rather than in take() so that each destination
         // is served a source at full strength, matching how route() re-prepares per destination.
-        float power = getPower(frequency.getModulation()) * SimpleRadioLibrary.SERVER_CONFIG.relay.restoration.floatValue();
-
-        source.frequencingType = this.frequencingType.id;
-        source.transmissionCap = power;
-        source.setPower(power);
+        restore(source);
 
         return super.prepareSource(source, destination);
     }
