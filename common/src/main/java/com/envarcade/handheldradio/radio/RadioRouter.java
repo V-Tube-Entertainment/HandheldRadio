@@ -27,6 +27,7 @@ import org.joml.Vector3f;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiPredicate;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -64,6 +65,13 @@ public class RadioRouter implements Socket, Router {
 
     public Entity owner;
     public WorldlyPosition position;
+
+    /**
+     * Set while something that is neither a block nor an entity's inventory holds this router, such as a Create
+     * contraption. The carrier keeps the position and rotation up to date, and answers here whether it still does.
+     */
+    @Nullable
+    public BooleanSupplier carrier;
     public Vector3f oldPosition = new Vector3f();
 
     public Vector3f velocity = new Vector3f();
@@ -415,8 +423,10 @@ public class RadioRouter implements Socket, Router {
     public void tick(int tickCount) {
         // Calculate velocity and/or modify position/rotation for things like VS integration
         if (position != null) {
-            this.updateRotation(CompatCore.modifyRotation(position, rotation));
-            this.updateLocation(CompatCore.modifyPosition(position));
+            if (carrier == null) {
+                this.updateRotation(CompatCore.modifyRotation(position, rotation));
+                this.updateLocation(CompatCore.modifyPosition(position));
+            }
 
             Vector3f currentPosition = position.position();
             if (currentPosition != oldPosition) {
@@ -496,11 +506,9 @@ public class RadioRouter implements Socket, Router {
                 continue;
             }
 
-            radioSource = this.prepareSource(radioSource, router);
-
-            RadioSource oldSource = radioSource;
-            if (i < routers.size()-1) radioSource = radioSource.copy();
-            router.accept(oldSource);
+            // Copied before it travels, so that no router is sent what was left of the signal after reaching another.
+            RadioSource outgoing = i < routers.size()-1 ? radioSource.copy() : radioSource;
+            router.accept(this.prepareSource(outgoing, router));
         }
     }
 
@@ -553,6 +561,10 @@ public class RadioRouter implements Socket, Router {
 
     public boolean validate() {
         if (!valid) return false;
+        if (carrier != null) {
+            if (!carrier.getAsBoolean()) invalidate();
+            return valid;
+        }
 
         if (owner == null) {
             if (position == null) {

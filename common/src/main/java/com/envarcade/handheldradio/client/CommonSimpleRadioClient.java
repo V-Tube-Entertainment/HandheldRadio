@@ -96,6 +96,7 @@ public class CommonSimpleRadioClient {
 
         registry.register(SimpleRadioBlockEntities.TRANSMITTER, TransmitterRenderer::new);
         registry.register(SimpleRadioBlockEntities.RECEIVER, ReceiverRenderer::new);
+        registry.register(SimpleRadioBlockEntities.DISH_ARRAY, (BlockEntityRendererProvider<BlockEntity>) DishArrayRenderer::new);
     }
 
     public interface EntityRendererRegistry {

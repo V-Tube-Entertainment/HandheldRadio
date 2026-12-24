@@ -11,6 +11,8 @@
     "handheldradio:transmitter",
     "handheldradio:relay",
     "handheldradio:dish",
+    "handheldradio:dish_array",
+    "handheldradio:dish_panel",
     "handheldradio:audio_loader",
     "handheldradio:antenna",
 

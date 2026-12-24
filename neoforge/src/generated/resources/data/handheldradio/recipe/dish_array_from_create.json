@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "dish_array"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "D": {
+      "item": "handheldradio:dish"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "T": {
+      "item": "handheldradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " D ",
+    "ETE",
+    "CBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:dish_array"
+  }
+}

@@ -9,10 +9,12 @@ import com.envarcade.handheldradio.central.Socket;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import com.envarcade.handheldradio.core.registry.SimpleRadioBlocks;
 import com.envarcade.handheldradio.core.registry.blocks.AudioLoaderBlockEntity;
+import com.envarcade.handheldradio.core.registry.blocks.DishArrayBlockEntity;
 import com.envarcade.handheldradio.core.registry.blocks.DishBlock;
 import com.envarcade.handheldradio.core.registry.entities.Wire;
 import com.envarcade.handheldradio.gametest.SimpleRadioTestHelper;
 import com.envarcade.handheldradio.gametest.TestHolder;
+import com.envarcade.handheldradio.radio.RadioArrayReceiver;
 import com.envarcade.handheldradio.radio.RadioDish;
 import com.envarcade.handheldradio.radio.RadioRouter;
 import com.envarcade.handheldradio.radio.RadioSpeaker;
@@ -225,6 +227,29 @@ public class SubLevelTest {
             ));
             float old = dish.getPower(new WorldlyPosition(self.x, self.y, self.z - 100, self.level));
             helper.assertTrue(aimed > old, "The dish still points where it did before turning (" + aimed + " ahead, " + old + " north)");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "platform", timeoutTicks = 200)
+    public static void dishArrayTurnsWithVehicle(SimpleRadioTestHelper helper) {
+        beam(helper);
+        DishArrayBlockEntity built = DishArrayTest.build(helper, new BlockPos(2, 5, 2), Direction.NORTH, 1, "901.22");
+        UUID id = built.id;
+
+        ServerSubLevel[] vehicle = new ServerSubLevel[1];
+        helper.runAtTickTime(15, () -> {
+            helper.assertTrue(built.size == 3, "The array did not form");
+            vehicle[0] = assemble(helper);
+        });
+        helper.runAtTickTime(25, () -> fly(vehicle[0], 60, 90));
+        helper.runAtTickTime(29, () -> { // before a vehicle this top-heavy starts to tumble
+            RadioArrayReceiver receiver = (RadioArrayReceiver) ServerSimpleRadioApi.getInstance().getRouter(id, "RadioArrayReceiver");
+            helper.assertTrue(receiver != null && receiver.size == 3 && receiver.isActive(), "The array fell apart");
+
+            Vector3d ahead = vehicle[0].logicalPose().orientation().transform(new Vector3d(0, 0, -1));
+            double error = Math.toDegrees(ahead.angle(new Vector3d(receiver.getAim())));
+            helper.assertTrue(Math.abs(ahead.x) > 0.8 && error < 15, "The aim is " + error + " degrees off from " + ahead);
             helper.succeed();
         });
     }

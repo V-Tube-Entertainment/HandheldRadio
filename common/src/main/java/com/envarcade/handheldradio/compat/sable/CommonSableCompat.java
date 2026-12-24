@@ -3,7 +3,9 @@ package com.envarcade.handheldradio.compat.sable;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
@@ -32,6 +34,12 @@ public class CommonSableCompat {
         Vec3 projected = SableCompanion.INSTANCE.projectOutOfSubLevel(entity.level(), entity.position());
         position.set((float) projected.x, (float) projected.y, (float) projected.z);
         return position;
+    }
+
+    public static Vec3 projectPoint(Level level, Vec3 point) {
+        if (!SableCompanion.INSTANCE.isInPlotGrid(level, BlockPos.containing(point))) return point;
+
+        return SableCompanion.INSTANCE.projectOutOfSubLevel(level, point);
     }
 
     @Nullable

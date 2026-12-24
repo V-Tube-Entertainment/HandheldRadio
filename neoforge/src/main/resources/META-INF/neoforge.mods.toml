@@ -24,6 +24,10 @@ issueTrackerURL="https://github.com/V-Tube-Entertainment/HandheldRadio/issues"
 [[mixins]]
     config = "${mod_id}.neoforge.mixins.json"
 
+[[mixins]]
+    config = "${mod_id}.create.mixins.json"
+    requiredMods = ["create"]
+
 [[dependencies.${mod_id}]]
     modId = "neoforge"
     type = "required"

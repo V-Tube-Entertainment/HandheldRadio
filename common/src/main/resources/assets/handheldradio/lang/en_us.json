@@ -58,8 +58,20 @@
   "block.handheldradio.transmitter": "Transmitter",
   "block.handheldradio.relay": "Relay Tower",
   "block.handheldradio.dish": "Dish",
+  "block.handheldradio.dish_array": "Dish Array Controller",
+  "block.handheldradio.dish_panel": "Dish Panel",
   "block.handheldradio.audio_loader": "Audio Loader",
   "block.handheldradio.insulator": "Insulator",
+
+  "message.handheldradio.dish_array.incomplete": "Incomplete: surround the controller with a flat 3x3, 5x5 or 7x7 square of Dish Panels",
+  "message.handheldradio.dish_array.no_catalyst": "%sx%s dish array: needs a catalyst",
+  "message.handheldradio.dish_array.ready": "%sx%s dish array: on the air at %s",
+
+  "goggles.handheldradio.dish_array": "Dish Array:",
+  "goggles.handheldradio.dish_array.size": "Size: %s",
+  "goggles.handheldradio.dish_array.frequency": "Frequency: %s",
+  "goggles.handheldradio.dish_array.reach": "Transmission power: %s",
+  "goggles.handheldradio.dish_array.beam": "Beam: %s° across",
 
   "screen.handheldradio.frequencing.catalyst": "CATALYST",
   "screen.handheldradio.frequencing.efficiency": "EFFICIENCY: %s%%",

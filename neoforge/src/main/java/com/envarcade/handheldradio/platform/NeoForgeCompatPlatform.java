@@ -5,6 +5,7 @@ import com.envarcade.handheldradio.central.WorldlyPosition;
 import com.envarcade.handheldradio.compat.CCCompat;
 import com.envarcade.handheldradio.compat.CosmonauticsCompat;
 import com.envarcade.handheldradio.compat.EtchedCompat;
+import com.envarcade.handheldradio.compat.CreateCompat;
 import com.envarcade.handheldradio.compat.CuriosCompat;
 import com.envarcade.handheldradio.platform.services.CompatPlatform;
 import com.envarcade.handheldradio.radio.RadioManager;
@@ -91,6 +92,7 @@ public class NeoForgeCompatPlatform implements CompatPlatform {
     @Override
     public void postInitialize() {
         if (CompatCore.CREATE.isLoaded && CompatCore.CREATE.fitsVersion) {
+            CreateCompat.initialize();
         }
 
         if (CompatCore.CURIOS.isLoaded) {

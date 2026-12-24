@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "dish_array"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brass_casing": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create:brass_casing"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_dish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "handheldradio:dish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "handheldradio:dish_array_from_create"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dish",
+      "has_brass_casing"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "handheldradio:dish_array_from_create"
+    ]
+  }
+}

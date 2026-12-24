@@ -50,7 +50,18 @@ This mod is a plugin of Simple Voice Chat which adds radio communication over fr
 | ✅      | Relay towers                                                                                           |
 | ✅      | Directional dishes, with Create: Cosmonautics orbital distance                                          |
 | ✅      | Audio loader that broadcasts music discs over a frequency                                              |
+| ✅      | Multiblock dish arrays that keep working while Create turns them                                       |
 | ❌      | Transmission mapping                                                                                   |
+
+<br>
+
+## Dish arrays
+
+Surround a **Dish Array Controller** with a flat 3x3, 5x5 or 7x7 square of **Dish Panels** and they join into one large dish that receives and transmits in the direction it points. Larger arrays reach further through a narrower beam. The controller needs a catalyst; sneak and right-click it with an empty hand to see its status. Wires connect to the controller, for speakers and microphones alike.
+
+With Create installed, an array moves as one piece without glue and stays on the air while it does, with its wires attached. To aim one, put it on a Mechanical Bearing. By default a bearing puts its structure back down, at a right angle, when it stops. Set it to *Only place when Anchor Destroyed* to have the array hold any angle you stop it at.
+
+Arrays are then also made from Create's own parts (copper sheets, andesite alloy, brass casing and electron tubes), can be picked up with a wrench, and show their size, frequency, power and beam width through Engineer's Goggles.
 
 <br>
 
@@ -59,17 +70,8 @@ See the [roadmap](https://github.com/CodinGlitch/SimpleRadio/wiki/Roadmap) to fi
 Check the [wiki](https://github.com/CodinGlitch/SimpleRadio/wiki) for more information on the features of the mod!
 
 ## Supported Versions and Mod Loaders
-❌ - Unsupported
-✅ - Supported
-❓ - Untested
 
-| Loader       | 1.18.X | 1.19.X | 1.20.1 | 1.20.4 | 1.21.1 |
-|--------------|--------|--------|--------|--------|--------|
-| **Fabric**   | ❌      | ✅      | ✅      | ✅       | ❌       |
-| **Quilt**    | ❓      | ❓      | ❓      | ❓       | ❓       |
-| **Forge**    | ❌      | ✅      | ✅      | ✅       | ❌       |
-| **NeoForge** | ❌      | ✅      | ✅      | ✅       | ❌       |
-
+Handheld Radio is for **NeoForge** on Minecraft **1.21.1**. Fabric is not supported for now, as Create is not available there for this version.
 
 <br>
 

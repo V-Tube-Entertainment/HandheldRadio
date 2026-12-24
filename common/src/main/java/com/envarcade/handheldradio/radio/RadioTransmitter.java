@@ -57,6 +57,16 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
         float power = baseTransmissionPower + (antennaPower * frequencingType.antennaAptitude);
         return power * Upgrades.rangeMultiplier(upgrades);
     }
+
+    /**
+     * Transmission power towards a particular place. The counterpart of {@link RadioReceiver#getPower(WorldlyPosition)},
+     * for transmitters that are aimed.
+     *
+     * @param to where the transmission is going, which may be null
+     */
+    public float getPower(Frequency.Modulation modulation, @Nullable WorldlyPosition to) {
+        return getPower(modulation);
+    }
     @Override
     public FrequencingType getFrequencingType() {
         return frequencingType;
@@ -92,10 +102,10 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
             if (source.willShort(receiver)) return false;
 
             FrequencingType type = source.frequencingType == -1 ? this.frequencingType : source.getFrequencingType();
-            double transmissionPower = source.frequencingType == -1 ? this.getPower(this.frequency.getModulation()) : source.transmissionPower;
 
             WorldlyPosition fromPos = this.getLocation();
             WorldlyPosition toPos = receiver.getLocation();
+            double transmissionPower = source.frequencingType == -1 ? this.getPower(this.frequency.getModulation(), toPos) : source.transmissionPower;
 
             double distance = fromPos.distance(toPos);
 
@@ -116,7 +126,7 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
     @Override
     public RadioSource prepareSource(RadioSource source, RadioRouter destination) {
         if (source.frequencingType == -1) {
-            float transmissionPower = getPower(frequency.getModulation());
+            float transmissionPower = getPower(frequency.getModulation(), destination.getLocation());
 
             source.frequencingType = this.frequencingType.id;
             source.transmissionCap = transmissionPower;

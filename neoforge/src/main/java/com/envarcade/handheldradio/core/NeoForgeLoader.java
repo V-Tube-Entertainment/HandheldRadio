@@ -5,12 +5,14 @@ import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.compat.CCCompat;
 import com.envarcade.handheldradio.core.networking.CustomPacket;
 import com.envarcade.handheldradio.core.networking.SimpleRadioNetworking;
+import com.envarcade.handheldradio.core.networking.packets.ClientboundCatalystsPacket;
 import com.envarcade.handheldradio.core.registry.*;
 import com.envarcade.handheldradio.datagen.SimpleRadioBlockLootTableProvider;
 import com.envarcade.handheldradio.datagen.SimpleRadioBlockTagProvider;
 import com.envarcade.handheldradio.datagen.SimpleRadioRecipeProvider;
 import com.envarcade.handheldradio.gametest.MovingBlockTests;
 import com.envarcade.handheldradio.gametest.SimpleRadioTests;
+import com.envarcade.handheldradio.platform.Services;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.loot.LootTableProvider;
@@ -28,6 +30,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -121,6 +124,14 @@ public class NeoForgeLoader {
         event.addListener(new SimpleRadioCatalysts());
     }
 
+    /** Runs for anyone joining, before they are sent any blocks, and for everyone after a reload. */
+    public static void syncCatalysts(OnDatapackSyncEvent event) {
+        ClientboundCatalystsPacket packet = new ClientboundCatalystsPacket(CatalystRegistry.getCatalysts());
+        event.getRelevantPlayers()
+                .filter(player -> !player.server.isSingleplayerOwner(player.getGameProfile())) // shares ours already
+                .forEach(player -> Services.NETWORKING.sendToPlayer(player, packet));
+    }
+
     @SubscribeEvent
     public static void register(RegisterCapabilitiesEvent event) {
         // oh no! this is going to run before our compatibility configurations are loaded
@@ -135,5 +146,6 @@ public class NeoForgeLoader {
         loadItems();
 
         NeoForge.EVENT_BUS.addListener(NeoForgeLoader::addReloadListeners);
+        NeoForge.EVENT_BUS.addListener(NeoForgeLoader::syncCatalysts);
     }
 }

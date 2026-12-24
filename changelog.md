@@ -8,9 +8,16 @@
 - Rechargeable batteries for handheld transceivers. Charge is spent while transmitting and scales with how much is actually being said. Battery modules raise capacity, solar modules recharge in daylight, and redstone dust in a Radiosmithing Station bay tops a set up.
 - Directional dishes: receivers with enormous reach along the axis they point and almost none off it.
 - An audio loader block that broadcasts a music disc over a frequency.
+- Dish arrays: a controller surrounded by a 3x3, 5x5 or 7x7 square of dish panels becomes one large dish that both receives and transmits where it points.
+- Create contraptions can carry dish arrays while they stay on the air. The aim follows the movement, wires stay connected, and the array holds together without glue.
+- With Create installed, dish arrays are made from its parts, can be picked up with its wrench, and show their details through Engineer's Goggles.
 
 ### Changed
+- A transmission now reaches every receiver at the strength meant for it. Each one used to get what was left of the signal after it had reached the one before, so those further down the list heard less than they should have.
 - Renamed the mod from Simple Radio to Handheld Radio. The mod id is now `handheldradio` and the Java package is `com.envarcade.handheldradio`. Blocks, items and configs from worlds that used the `simpleradio` id do not carry over, and resource packs, datapacks and addons need updating to the new id.
+
+### Removed
+- Fabric support, for now. Create is not available there for this version of Minecraft.
 
 ### Compatibility
 - Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish aimed at the sky is what makes such a link practical.
@@ -18,6 +25,7 @@
 - Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 
 ### Fixed
+- On a dedicated server, players were not told which items are catalysts, so powered blocks looked as if they had none.
 - Radios that were the only one on their frequency went deaf when they became part of a vehicle, until they were retuned or reloaded.
 - Microphones and carried radios on a Sable, Create Aeronautics or Create: Loconautics vehicle did not pick up voices or sounds made aboard it.
 - Dishes kept pointing the way they were built when the vehicle they were on turned.

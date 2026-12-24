@@ -29,6 +29,12 @@ public class CatalystRegistry {
         return null;
     }
 
+    /** Takes over the catalysts of the server that this client is on. */
+    public static void replaceAll(List<Catalyst> catalysts) {
+        CATALYSTS.clear();
+        catalysts.forEach(catalyst -> CATALYSTS.put(catalyst.location, catalyst));
+    }
+
     public static Catalyst register(ResourceLocation location, Catalyst catalyst) {
         catalyst.location = location;
 

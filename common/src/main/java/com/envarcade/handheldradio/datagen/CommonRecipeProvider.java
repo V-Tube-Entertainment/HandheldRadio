@@ -180,6 +180,30 @@ public class CommonRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD))
                 .save(conditionBuilder.apply(SimpleRadioItems.DISH));
 
+        // The array's controller is a dish that has been given a transmitter as well.
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_ARRAY)
+                .define('D', SimpleRadioItems.DISH)
+                .define('B', Items.IRON_BLOCK)
+                .define('Q', Items.QUARTZ)
+                .define('C', SimpleRadioItems.COPPER_WIRE)
+                .define('T', SimpleRadioItems.TRANSMITTING_MODULE)
+                .pattern(" D ")
+                .pattern("QTQ")
+                .pattern("CBC")
+                .unlockedBy("has_dish", has(SimpleRadioItems.DISH))
+                .unlockedBy("has_transmitting_module", has(SimpleRadioItems.TRANSMITTING_MODULE))
+                .save(conditionBuilder.apply(SimpleRadioItems.DISH_ARRAY));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_PANEL, 4)
+                .define('C', Items.COPPER_INGOT)
+                .define('I', Items.IRON_INGOT)
+                .pattern(" C ")
+                .pattern("CIC")
+                .pattern(" C ")
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(conditionBuilder.apply(SimpleRadioItems.DISH_PANEL));
+
         // A relay is both halves of a link in one block, so it costs both modules and a gold block to bind them.
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.RELAY)
                 .define('B', Items.GOLD_BLOCK)

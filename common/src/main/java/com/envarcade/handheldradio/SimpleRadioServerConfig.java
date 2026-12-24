@@ -53,6 +53,9 @@ public class SimpleRadioServerConfig extends LexiconData {
     @LexiconPage(comment = "These are the configurations for the dish block.")
     public Dish dish = new Dish();
 
+    @LexiconPage(comment = "These are the configurations for the dish array. Powers are those of a 3x3 array, and grow with its area: a 5x5 has about 2.8 times as much, a 7x7 about 5.4 times.")
+    public DishArray dish_array = new DishArray();
+
     @LexiconPage(comment = "These are the configurations for the relay tower block.")
     public Relay relay = new Relay();
 
@@ -361,6 +364,44 @@ public class SimpleRadioServerConfig extends LexiconData {
         public Double orbitalBonus = 4d;
 
         @LexiconEntry(comment = "When false, removes the dish recipe. Defaults to true.")
+        public Boolean enabled = true;
+    }
+
+    public static class DishArray extends LexiconPageData implements ConfigHolder {
+        @LexiconEntry(comment = "This is how effective a 3x3 array is at receiving signals arriving straight down its axis, and is essentially a flat bonus to transmission power. Defaults to 4000.")
+        public Integer receptionPower = 4000;
+
+        @LexiconEntry(comment = "Effectively, this is the *floor* for which reception power can reduce travel distance to. Defaults to 20.")
+        public Integer receptionFloor = 20;
+
+        @LexiconEntry(comment = "This is the transmission power of a 3x3 array for frequency modulation, straight down its axis. Defaults to 5000.")
+        public Integer transmissionPowerFM = 5000;
+
+        @LexiconEntry(comment = "This is the threshold of transmission power in frequency modulation at which it begins to have an auditory effect. Defaults to 300.")
+        public Integer diminishThresholdFM = 300;
+
+        @LexiconEntry(comment = "This is the transmission power of a 3x3 array for amplitude modulation, straight down its axis. Defaults to 6500.")
+        public Integer transmissionPowerAM = 6500;
+
+        @LexiconEntry(comment = "This is the threshold of transmission power in amplitude modulation at which it begins to have an auditory effect. Defaults to 500.")
+        public Integer diminishThresholdAM = 500;
+
+        @LexiconEntry(comment = "This is the method of diminishment to use. ADDITIVE subtracts a flat amount, while MULTIPLICATIVE subtracts a percentage from the initial transmission power. Defaults to ADDITIVE.")
+        public String diminishmentMethod = "ADDITIVE";
+
+        @LexiconEntry(comment = "This is how much transmission power diminishes per block. Defaults to 1.")
+        public Double transmissionDiminishment = 1d;
+
+        @LexiconEntry(comment = "The half-angle of the beam of a 3x3 array, in degrees. Larger arrays have a proportionally narrower one: at 20, a 5x5 has 12 and a 7x7 about 8.6. Defaults to 20.")
+        public Double coneAngle = 20d;
+
+        @LexiconEntry(comment = "The fraction of its power an array retains outside its beam. Defaults to 0.05.")
+        public Double offAxisPower = 0.05d;
+
+        @LexiconEntry(comment = "Extra multiplier applied to an array's power when it is aimed at the sky and the other end is on another celestial body. Defaults to 4.")
+        public Double orbitalBonus = 4d;
+
+        @LexiconEntry(comment = "When false, removes the dish array and dish panel recipes. Defaults to true.")
         public Boolean enabled = true;
     }
 

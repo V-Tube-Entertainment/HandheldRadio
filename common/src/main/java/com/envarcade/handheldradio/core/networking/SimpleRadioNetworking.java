@@ -48,6 +48,7 @@ public class SimpleRadioNetworking {
         registry.register(ClientboundActivityPacket.TYPE, ClientboundActivityPacket.class, ClientboundActivityPacket.STREAM_CODEC, SimpleRadioClientNetworking::handleActivityPacket);
         registry.register(ClientboundRegisterRouterPacket.TYPE, ClientboundRegisterRouterPacket.class, ClientboundRegisterRouterPacket.STREAM_CODEC, SimpleRadioClientNetworking::handleRegisterRouter);
         registry.register(ClientboundSpeakSoundPacket.TYPE, ClientboundSpeakSoundPacket.class, ClientboundSpeakSoundPacket.STREAM_CODEC, SimpleRadioClientNetworking::handleSpeakSound);
+        registry.register(ClientboundCatalystsPacket.TYPE, ClientboundCatalystsPacket.class, ClientboundCatalystsPacket.STREAM_CODEC, ClientboundCatalystsPacket::handle);
         registry.register(ClientboundWireEffectPacket.TYPE, ClientboundWireEffectPacket.class, ClientboundWireEffectPacket.STREAM_CODEC, SimpleRadioClientNetworking::handleWireEffect);
     }
 

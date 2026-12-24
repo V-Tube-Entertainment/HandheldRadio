@@ -41,6 +41,13 @@ public class SimpleRadioBlocks {
             Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()
     ));
 
+    public static DishArrayBlock DISH_ARRAY = (DishArrayBlock) register(id("dish_array"), new DishArrayBlock(
+            Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()
+    ));
+    public static DishPanelBlock DISH_PANEL = (DishPanelBlock) register(id("dish_panel"), new DishPanelBlock(
+            Block.Properties.of().strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
+    ));
+
     public static RelayBlock RELAY = (RelayBlock) register(id("relay"), new RelayBlock(
             Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL)
     ));

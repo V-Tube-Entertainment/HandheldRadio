@@ -39,6 +39,8 @@ public class CommonBlockTagProvider extends TagsProvider<Block> {
                         SimpleRadioBlocks.TRANSMITTER,
                         SimpleRadioBlocks.RELAY,
                         SimpleRadioBlocks.DISH,
+                        SimpleRadioBlocks.DISH_ARRAY,
+                        SimpleRadioBlocks.DISH_PANEL,
                         SimpleRadioBlocks.AUDIO_LOADER,
 
                         SimpleRadioBlocks.SPEAKER,
@@ -56,6 +58,8 @@ public class CommonBlockTagProvider extends TagsProvider<Block> {
                         SimpleRadioBlocks.TRANSMITTER,
                         SimpleRadioBlocks.RELAY,
                         SimpleRadioBlocks.DISH,
+                        SimpleRadioBlocks.DISH_ARRAY,
+                        SimpleRadioBlocks.DISH_PANEL,
                         SimpleRadioBlocks.AUDIO_LOADER,
 
                         SimpleRadioBlocks.SPEAKER,

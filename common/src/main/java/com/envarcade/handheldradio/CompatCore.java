@@ -15,7 +15,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 import java.util.List;
@@ -139,6 +141,13 @@ public class CompatCore {
         }
 
         return Services.COMPAT.modifyPosition(position);
+    }
+
+    /**
+     * @return where a point is in the world, given that it may be stored in a sub-level.
+     */
+    public static Vec3 projectPoint(Level level, Vec3 point) {
+        return CompatCore.SABLE.enabled ? CommonSableCompat.projectPoint(level, point) : point;
     }
 
     public static Quaternionf modifyRotation(WorldlyPosition position, Quaternionf rotation) {

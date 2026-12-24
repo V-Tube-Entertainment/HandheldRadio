@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "handheldradio:items_enabled",
+      "item": "dish_array"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "handheldradio:copper_wire"
+    },
+    "D": {
+      "item": "handheldradio:dish"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "T": {
+      "item": "handheldradio:transmitting_module"
+    }
+  },
+  "pattern": [
+    " D ",
+    "QTQ",
+    "CBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handheldradio:dish_array"
+  }
+}

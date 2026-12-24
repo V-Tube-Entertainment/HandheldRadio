@@ -42,6 +42,10 @@ public class SimpleRadioBlockEntities {
             DishBlockEntity::new, id("dish"), SimpleRadioBlocks.DISH
     );
 
+    public static final BlockEntityType<DishArrayBlockEntity> DISH_ARRAY = Services.REGISTRY.registerBlockEntity(
+            DishArrayBlockEntity::new, id("dish_array"), SimpleRadioBlocks.DISH_ARRAY
+    );
+
     public static final BlockEntityType<RelayBlockEntity> RELAY = Services.REGISTRY.registerBlockEntity(
             RelayBlockEntity::new, id("relay"), SimpleRadioBlocks.RELAY
     );

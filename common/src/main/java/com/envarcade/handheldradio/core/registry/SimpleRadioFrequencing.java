@@ -33,6 +33,11 @@ public class SimpleRadioFrequencing {
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.dish)
     );
 
+    public static FrequencingType DISH_ARRAY = FrequencingRegistry.register(
+            CommonSimpleRadio.id("dish_array"),
+            FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.dish_array)
+    );
+
     public static FrequencingType RELAY = FrequencingRegistry.register(
             CommonSimpleRadio.id("relay"),
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.relay)

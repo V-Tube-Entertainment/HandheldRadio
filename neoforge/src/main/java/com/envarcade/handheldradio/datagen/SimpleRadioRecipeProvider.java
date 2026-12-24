@@ -17,6 +17,10 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.neoforged.neoforge.common.crafting.ConditionalRecipeOutput;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import com.envarcade.handheldradio.CommonSimpleRadio;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -32,11 +36,44 @@ public class SimpleRadioRecipeProvider extends RecipeProvider implements ICondit
             return exporter;
 
         ResourceLocation location = optional.get().getKey();
+        // Dish arrays are made from Create's parts instead when it is installed.
+        if (item == SimpleRadioItems.DISH_ARRAY || item == SimpleRadioItems.DISH_PANEL)
+            return exporter.withConditions(new ItemsEnabledCondition(location.getPath()), not(modLoaded("create")));
+
         return exporter.withConditions(new ItemsEnabledCondition(location.getPath()));
+    }
+
+    private static Item create(String name) {
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("create", name)).orElseThrow();
+    }
+
+    private void buildCreateRecipes(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_ARRAY)
+                .define('D', SimpleRadioItems.DISH)
+                .define('B', create("brass_casing"))
+                .define('E', create("electron_tube"))
+                .define('C', SimpleRadioItems.COPPER_WIRE)
+                .define('T', SimpleRadioItems.TRANSMITTING_MODULE)
+                .pattern(" D ")
+                .pattern("ETE")
+                .pattern("CBC")
+                .unlockedBy("has_dish", has(SimpleRadioItems.DISH))
+                .unlockedBy("has_brass_casing", has(create("brass_casing")))
+                .save(output.withConditions(new ItemsEnabledCondition("dish_array"), modLoaded("create")), CommonSimpleRadio.id("dish_array_from_create"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_PANEL, 4)
+                .define('S', create("copper_sheet"))
+                .define('A', create("andesite_alloy"))
+                .pattern(" S ")
+                .pattern("SAS")
+                .pattern(" S ")
+                .unlockedBy("has_copper_sheet", has(create("copper_sheet")))
+                .save(output.withConditions(new ItemsEnabledCondition("dish_panel"), modLoaded("create")), CommonSimpleRadio.id("dish_panel_from_create"));
     }
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
         CommonRecipeProvider.defineRecipes(item -> withItemConditions(output, item));
+        buildCreateRecipes(output);
     }
 }

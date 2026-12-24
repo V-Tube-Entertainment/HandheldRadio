@@ -33,6 +33,8 @@ public class SimpleRadioItems {
 
     public static AudioLoaderItem AUDIO_LOADER = register(id("audio_loader"), new AudioLoaderItem(new Item.Properties().stacksTo(16)));
     public static DishItem DISH = register(id("dish"), new DishItem(new Item.Properties().stacksTo(16)));
+    public static DishArrayItem DISH_ARRAY = register(id("dish_array"), new DishArrayItem(new Item.Properties().stacksTo(16)));
+    public static Item DISH_PANEL = register(id("dish_panel"), new BlockItem(SimpleRadioBlocks.DISH_PANEL, new Item.Properties()));
     public static RelayItem RELAY = register(id("relay"), new RelayItem(new Item.Properties().stacksTo(16)));
 
     public static Item FREQUENCER = register(id("frequencer"), new BlockItem(SimpleRadioBlocks.FREQUENCER, new Item.Properties().stacksTo(1)), null);
@@ -61,6 +63,8 @@ public class SimpleRadioItems {
             if (configData.isPresent()) {
                 holder.enabled = (boolean) configData.get().getEntry("enabled").orElse(false);
             }
+
+            if (path.equals("dish_panel")) holder.enabled = SimpleRadioLibrary.SERVER_CONFIG.dish_array.enabled;
 
             if (path.equals("walkie_talkie") || path.equals("spuddie_talkie")) {
                 LexiconPageData spudData = SimpleRadioLibrary.SERVER_CONFIG.getPage("walkie_talkie").orElse(null);
