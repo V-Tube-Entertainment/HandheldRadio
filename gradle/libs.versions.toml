@@ -49,8 +49,8 @@ valkyrien_skies     = "2.3.0-beta.5+2e2d63a807"
 
 sable_companion     = "1.6.0"
 
-# Modrinth version id for Create: Cosmonautics 26.12.310. Note the project slug is misspelled upstream
-# ("cosmonatics"); that is not a typo here.
+# Modrinth version id for Create: Cosmonautics 26.12.310. The library below uses the project's id, "micg1iTH",
+# as its name in links has changed before, which broke the build.
 cosmonautics        = "ra9FEsE4"
 
 create              = "create-1.21.1-6.0.9-215"
@@ -90,7 +90,7 @@ neoforge_valkyrienskies = { group="org.valkyrienskies", name="valkyrienskies-121
 
 neoforge_sable = { group="maven.modrinth", name="sable", version.ref="neoforge_sable" }
 
-neoforge_cosmonautics = { group="maven.modrinth", name="create-cosmonatics", version.ref="cosmonautics" }
+neoforge_cosmonautics = { group="maven.modrinth", name="micg1iTH", version.ref="cosmonautics" }
 
 neoforge_create = { group="maven.modrinth", name="create", version.ref="neoforge_create" }
 
