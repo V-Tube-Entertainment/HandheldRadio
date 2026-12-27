@@ -3,10 +3,36 @@ plugins {
     alias(libs.plugins.moddevgradle)
 
     id 'publish-neoforge'
-
+    id 'publish-envarcade'
+    alias(libs.plugins.duncan)
 }
 
-apply from: 'https://raw.githubusercontent.com/CodinGlitch/gradle-templates/main/repository-publishers/codinglitch.gradle'
+// Only the jars. Their dependencies would include every mod that we test with.
+publishing.publications.maven {
+    artifact jar
+    artifact sourcesJar
+}
+
+// The downloads site: "./gradlew publishToDuncan", with DUNCAN_API_URL, DUNCAN_API_KEY and BUILD_NUMBER set.
+// Its project and version family have to exist there first.
+duncan {
+    project = mod_id
+    versionFamily = duncan_family
+    version = baseVersion
+
+    compatibility {
+        gameVersions = supportedMinecraftVersions.split(',')*.trim()
+    }
+
+    build {
+        downloads {
+            register('mod') {
+                file = jar.archiveFile
+                nameResolver = { project, family, version, build -> "$project-$version-${build}.jar".toString() } as net.envarcade.duncan.gradle.DuncanExtension.Download.NameResolver
+            }
+        }
+    }
+}
 
 neoForge {
     version = libs.versions.neoforge.asProvider().get()

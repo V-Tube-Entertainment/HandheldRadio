@@ -97,7 +97,7 @@ publishMods {
     additionalFiles.from(sourcesJar)
     additionalFiles.from(javadocJar)
 
-    displayName = "[${project.name.toUpperCase()}] ${mod_name} ${libs.versions.minecraft.asProvider().get()}-${providers.gradleProperty("version").get()}"
+    displayName = "[${project.name.toUpperCase()}] ${mod_name} ${libs.versions.minecraft.asProvider().get()}-${providers.gradleProperty("baseVersion").get()}"
 
     changelog = file("${project.rootDir}/changelog.md").text
     type = STABLE

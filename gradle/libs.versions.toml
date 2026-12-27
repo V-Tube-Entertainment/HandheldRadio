@@ -10,6 +10,7 @@ neoforge            = "21.1.268"
 neoforge_range      = "[1,)"
 
 #---- Plugins ----#
+duncan              = "1.0.14"
 neoform             = "1.21.1-20240808.144430"
 mod_dev_gradle      = "2.0.123"
 
@@ -105,6 +106,7 @@ neoforge_curios = { group="top.theillusivec4.curios", name="curios-neoforge", ve
 
 [plugins]
 #---- Publishing ----#
+duncan = { id = "net.envarcade.duncan.gradle", version.ref = "duncan" }
 modpublish = { id = "me.modmuss50.mod-publish-plugin", version.ref = "mod_publish" }
 
 #---- Loaders ----#

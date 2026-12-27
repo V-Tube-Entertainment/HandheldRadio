@@ -14,6 +14,14 @@ pluginManagement {
             }
         }
         maven {
+            // The Duncan plugin
+            name = "envarcade"
+            url = 'https://repo.envarcade.dev/repository/envarcade/'
+            content {
+                includeGroupAndSubgroups "net.envarcade"
+            }
+        }
+        maven {
             name = "NeoForged"
             url = 'https://maven.neoforged.net/releases'
             content {

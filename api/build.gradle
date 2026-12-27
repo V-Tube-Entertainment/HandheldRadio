@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
+    id 'publish-envarcade'
 
     alias(libs.plugins.moddevgradle)
 }
@@ -8,8 +8,6 @@ plugins {
 base {
     archivesName = "${mod_id}-${project.name}"
 }
-
-apply from: 'https://raw.githubusercontent.com/CodinGlitch/gradle-templates/main/repository-publishers/codinglitch.gradle'
 
 neoForge {
     neoFormVersion = libs.versions.neoform.get()
@@ -23,6 +21,12 @@ dependencies {
     compileOnly(libs.mixinextras.common)
     //compileOnly project(":common")
 }
+
+java {
+    withSourcesJar()
+}
+
+publishing.publications.maven.from components.java
 
 configurations {
     apiJava {

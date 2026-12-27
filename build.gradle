@@ -2,3 +2,11 @@ plugins {
     alias(libs.plugins.moddevgradle) apply false
     alias(libs.plugins.modpublish)   apply false
 }
+
+// The same rules as our other projects, so that one Jenkins configuration suits them all
+def buildNumber = System.getenv('BUILD_NUMBER')
+def modVersion = System.getenv('PUBLISH_VERSION') ?: (buildNumber ? "${baseVersion}+build.${buildNumber}" : "${baseVersion}-local")
+
+allprojects {
+    version = modVersion.toString()
+}

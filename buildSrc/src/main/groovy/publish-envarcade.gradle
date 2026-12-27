@@ -1,0 +1,40 @@
+/** Publishing to the En-V Arcade Nexus, with the same variables as our other projects. */
+plugins {
+    id 'maven-publish'
+}
+
+publishing {
+    publications {
+        register('maven', MavenPublication) {
+            artifactId = "${mod_id}-${project.name}"
+
+            pom {
+                name = mod_name
+                description = project.description
+                url = 'https://github.com/V-Tube-Entertainment/HandheldRadio'
+                licenses {
+                    license {
+                        name = 'The GNU General Public License, Version 3.0'
+                        url = 'https://www.gnu.org/licenses/gpl-3.0.en.html'
+                    }
+                }
+                developers {
+                    mod_author.split(',').each { author ->
+                        developer { name = author.trim() }
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'envarcade'
+            url = System.getenv('NEXUS_URL') ?: 'https://repo.envarcade.dev/repository/envarcade/'
+            credentials {
+                username = System.getenv('ENVARCADE_USER') ?: project.findProperty('envarcade.user')
+                password = System.getenv('ENVARCADE_PASSWORD') ?: project.findProperty('envarcade.key')
+            }
+        }
+    }
+}
