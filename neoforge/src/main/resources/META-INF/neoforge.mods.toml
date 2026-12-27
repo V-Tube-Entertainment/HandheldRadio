@@ -9,6 +9,7 @@ issueTrackerURL="https://github.com/V-Tube-Entertainment/HandheldRadio/issues"
     displayName = "${mod_name}"
     displayURL="https://github.com/V-Tube-Entertainment/HandheldRadio"
     logoFile="${mod_id}.png"
+    logoBlur=false
     credits="${credits}"
     authors = "${mod_author}"
     description = '''${description}'''

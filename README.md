@@ -1,4 +1,4 @@
-<div align="center" style="text-align:center;"><img style="width:50%;" src="https://github.com/user-attachments/assets/074c208f-b8d8-472a-97d7-bf026d5638f9"></div>
+<div align="center" style="text-align:center;"><img alt="Handheld Radio" style="width:50%;" src=".github/banner.png"></div>
 <br><br>
 
 <div align="center" style="text-align:center;">

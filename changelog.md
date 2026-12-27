@@ -19,6 +19,8 @@
 - Intercoms, which connect everyone aboard the same train, ship or contraption and nobody else.
 
 ### Changed
+- New textures and models for every block, item and menu except the Spuddie Talkie, in the style of Create: cast brass, copper and zinc frames, dark wood, and amber displays.
+- A new logo, which now also shows in the mod list.
 - A transmission now reaches every receiver at the strength meant for it. Each one used to get what was left of the signal after it had reached the one before, so those further down the list heard less than they should have.
 - Renamed the mod from Simple Radio to Handheld Radio. The mod id is now `handheldradio` and the Java package is `com.envarcade.handheldradio`. Blocks, items and configs from worlds that used the `simpleradio` id do not carry over, and resource packs, datapacks and addons need updating to the new id.
 
@@ -38,6 +40,8 @@
 - Wires stayed behind when a vehicle left, and disconnected once that area unloaded.
 - Assembling a vehicle with a disc in an audio loader dropped a second copy of the disc.
 - Removing the catalyst from an audio loader did not stop the disc it was broadcasting.
+- Blocks beside or beneath an audio loader were see-through.
+- Opening a Radiosmithing Station that held a radio straight from a hopper or machine disconnected the player.
 - Radios on Sable and Create Aeronautics sub-levels. Antenna scanning, sound playback, activity updates and wire routing all read the projected position where they needed the block's real one, which broke ranges and could silence blocks entirely on an assembled vehicle.
 - Handheld radios carried on a sub-level reported their raw plot-grid position instead of a world one.
 - Speaker audio channels were created half a block off before the first tick corrected them.

@@ -4,6 +4,7 @@ import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.central.Frequencing;
 import com.envarcade.handheldradio.central.Frequency;
 import com.envarcade.handheldradio.client.core.central.BaseButton;
+import com.envarcade.handheldradio.client.core.registry.renderers.FrequencingRenderer;
 import com.envarcade.handheldradio.central.Module;
 import com.envarcade.handheldradio.core.networking.packets.ServerboundModuleUpdatePacket;
 import com.envarcade.handheldradio.core.networking.packets.ServerboundRadioUpdatePacket;
@@ -12,6 +13,8 @@ import com.envarcade.handheldradio.core.registry.menus.RadiosmitherMenu;
 import com.envarcade.handheldradio.platform.ClientServices;
 import com.envarcade.handheldradio.radio.FrequenciesImpl;
 import com.envarcade.handheldradio.radio.RadioManager;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -44,6 +47,16 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
     private static final int STOCK_HEIGHT = 183;
     /** A row of the background that is plain panel across its whole width, used to stretch the band. */
     private static final int FILLER_ROW = 94;
+
+    // Colours taken from radiosmither.png, for the parts drawn here
+    private static final int SLOT = 0xFFB99A6E;
+    private static final int SLOT_SHADOW = 0xFF8A6B47;
+    private static final int SLOT_LIGHT = 0xFFF3E5C6;
+    private static final int BRASS = 0xFFD39E4A;
+    private static final int BRASS_LIGHT = 0xFFFFE69A;
+    private static final int BRASS_SHADOW = 0xFF7D4A2A;
+    private static final int NAMEPLATE_TEXT = 0xFFFFE69A;
+    private static final int PANEL_TEXT = 0xFF5C432B;
 
     // -- Fields -- \\
     public ModulationButton FM_BUTTON;
@@ -187,18 +200,15 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
         renderModuleBays(graphics, x, y);
     }
 
-    /**
-     * The station background has no artwork for the module bays, so they are drawn here instead: a sunken
-     * vanilla-style slot per bay. Replace this with artwork baked into radiosmither.png when one exists.
-     */
+    /** The band is not part of the background, so its bays are drawn here to match the slots that are. */
     private void renderModuleBays(GuiGraphics graphics, int x, int y) {
         for (int bay = 0; bay < RadiosmitherMenu.MODULE_SLOTS; bay++) {
             int slotX = x + RadiosmitherMenu.MODULE_X - 1 + bay * 18;
             int slotY = y + RadiosmitherMenu.MODULE_Y - 1;
 
-            graphics.fill(slotX, slotY, slotX + 18, slotY + 18, 0xFF373737);
-            graphics.fill(slotX + 1, slotY + 1, slotX + 17, slotY + 17, 0xFF8B8B8B);
-            graphics.fill(slotX + 1, slotY + 1, slotX + 16, slotY + 16, 0xFF565656);
+            graphics.fill(slotX, slotY, slotX + 18, slotY + 18, SLOT_LIGHT);
+            graphics.fill(slotX, slotY, slotX + 17, slotY + 17, SLOT_SHADOW);
+            graphics.fill(slotX + 1, slotY + 1, slotX + 17, slotY + 17, SLOT);
         }
     }
 
@@ -233,7 +243,8 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
+        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, NAMEPLATE_TEXT, false);
+        graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, PANEL_TEXT, false);
     }
 
     @Override
@@ -255,8 +266,8 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
         super.init();
 
         this.FREQUENCY = new EditBox(this.font, this.leftPos + 90, this.topPos + 28, 50, 12, Component.translatable("screen.handheldradio.radiosmither.frequency"));
-        this.FREQUENCY.setTextColor(-1);
-        this.FREQUENCY.setTextColorUneditable(-1);
+        this.FREQUENCY.setTextColor(FrequencingRenderer.DISPLAY_TEXT);
+        this.FREQUENCY.setTextColorUneditable(FrequencingRenderer.DISPLAY_TEXT);
         this.FREQUENCY.setCanLoseFocus(true);
         this.FREQUENCY.setBordered(false);
         this.FREQUENCY.setMaxLength(FrequenciesImpl.FREQUENCY_DIGITS + 1);
@@ -282,15 +293,13 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
         });
 
         // Sits in the band alongside the module bays, wide enough to name the selected upgrade.
-        this.MODULE_BUTTON = Button.builder(moduleLabel(), button -> cycleModule())
-                .bounds(
-                        this.leftPos + RadiosmitherMenu.MODULE_X + RadiosmitherMenu.MODULE_SLOTS * 18 + 4,
-                        this.topPos + RadiosmitherMenu.MODULE_Y - 1,
-                        imageWidth - (RadiosmitherMenu.MODULE_X + RadiosmitherMenu.MODULE_SLOTS * 18 + 4) - 8,
-                        18
-                )
-                .tooltip(Tooltip.create(Component.translatable("screen.handheldradio.radiosmither.module_type")))
-                .build();
+        int moduleButtonX = RadiosmitherMenu.MODULE_X + RadiosmitherMenu.MODULE_SLOTS * 18 + 4;
+        this.MODULE_BUTTON = new BrassButton(
+                this.leftPos + moduleButtonX, this.topPos + RadiosmitherMenu.MODULE_Y - 1,
+                imageWidth - moduleButtonX - 8, 18,
+                moduleLabel(), button -> cycleModule()
+        );
+        this.MODULE_BUTTON.setTooltip(Tooltip.create(Component.translatable("screen.handheldradio.radiosmither.module_type")));
         this.addRenderableWidget(this.MODULE_BUTTON);
 
         this.KNOB = new KnobButton(this.leftPos + 154, this.topPos + 44);
@@ -331,14 +340,15 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
         if (slot == 0) {
             if (!stack.isEmpty() && stack.getItem() instanceof Frequencing frequencing) {
                 Frequency frequency = frequencing.getFrequency(stack);
-                String numbers = frequency.getFrequency();
+                // One that came straight from a machine has never been tuned
+                String numbers = frequency == null ? FrequenciesImpl.DEFAULT_FREQUENCY : frequency.getFrequency();
                 this.lastValidFrequency = numbers;
 
                 this.FREQUENCY.setValue(numbers);
                 this.FREQUENCY.setEditable(true);
                 this.setFocused(this.FREQUENCY);
 
-                setModulation(frequency.getModulation());
+                setModulation(frequency == null ? Frequency.Modulation.FREQUENCY : frequency.getModulation());
             } else {
                 this.FREQUENCY.setValue("");
                 this.FREQUENCY.setEditable(false);
@@ -353,6 +363,25 @@ public class RadiosmitherScreen extends AbstractContainerScreen<RadiosmitherMenu
 
     }
 
+
+    /** A plain button drawn as a brass plate. */
+    private static class BrassButton extends Button {
+        private BrassButton(int x, int y, int width, int height, Component message, OnPress onPress) {
+            super(x, y, width, height, message, onPress, DEFAULT_NARRATION);
+        }
+
+        @Override
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+            int left = getX(), top = getY(), right = left + getWidth(), bottom = top + getHeight();
+            graphics.fill(left, top, right, bottom, BRASS_SHADOW);
+            graphics.fill(left, top, right - 1, bottom - 1, BRASS_LIGHT);
+            graphics.fill(left + 1, top + 1, right - 1, bottom - 1, isHoveredOrFocused() ? 0xFFF0C665 : BRASS);
+
+            Font font = Minecraft.getInstance().font;
+            int textLeft = left + (getWidth() - font.width(getMessage())) / 2;
+            graphics.drawString(font, getMessage(), Math.max(left + 2, textLeft), top + (getHeight() - 8) / 2, 0xFF3A2616, false);
+        }
+    }
 
     public class KnobButton extends BaseButton {
         public KnobButton(int x, int y) {

@@ -31,6 +31,8 @@ import java.util.List;
 
 public class FrequencingRenderer {
     public static final int FRAME_RATE = 12;
+    /** The amber glow of a radio's display. */
+    public static final int DISPLAY_TEXT = 0xFFFFB85A;
 
     public static void renderCatalyst(CatalyzingBlockEntity blockEntity, BlockState state, PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -91,7 +93,7 @@ public class FrequencingRenderer {
             poseStack.translate(0.5f, -5f, 0);
 
             float width = -font.width(text) /**// 2f;
-            font.drawInBatch(text, width, 0, -1, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
+            font.drawInBatch(text, width, 0, DISPLAY_TEXT, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
 
             return;
         }
@@ -120,7 +122,7 @@ public class FrequencingRenderer {
                 "screen.handheldradio.frequencing.efficiency",
                 Math.round(blockEntity.catalyst.efficiency*100)
         ).getString();
-        font.drawInBatch(text, 0, 0, -1, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
+        font.drawInBatch(text, 0, 0, DISPLAY_TEXT, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
         poseStack.popPose();
 
         //--- Antenna Power Display ---\\
@@ -134,7 +136,7 @@ public class FrequencingRenderer {
         poseStack.translate(-28f, 8f, 0f);
         poseStack.scale(0.4f, 0.4f, 0.4f);
 
-        font.drawInBatch(I18n.get("screen.handheldradio.frequencing.antenna_strength"), 0, 0, -1, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
+        font.drawInBatch(I18n.get("screen.handheldradio.frequencing.antenna_strength"), 0, 0, DISPLAY_TEXT, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
         poseStack.popPose();
 
         poseStack.pushPose();
@@ -143,7 +145,7 @@ public class FrequencingRenderer {
 
         //antenna = String.valueOf((int) (progress * 100));
         float width = (float) (-font.width(antenna) / 2);
-        font.drawInBatch(antenna, width, 0, -1, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
+        font.drawInBatch(antenna, width, 0, DISPLAY_TEXT, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
 
         poseStack.popPose();
 
@@ -175,7 +177,7 @@ public class FrequencingRenderer {
         poseStack.translate(-28f, -10f, 0f);
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
-        font.drawInBatch(frequency, 0, 0, -1, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
+        font.drawInBatch(frequency, 0, 0, DISPLAY_TEXT, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 255);
         poseStack.popPose();
     }
 }
