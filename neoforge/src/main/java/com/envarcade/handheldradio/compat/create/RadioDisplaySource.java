@@ -8,7 +8,7 @@ import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStat
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-/** Shows what a receiver, dish, or the array on a tracking bearing is picking up. */
+/** Shows what a receiver, a dish array, or the array on a tracking bearing is picking up. */
 public class RadioDisplaySource extends SingleLineDisplaySource {
     private final boolean showsFrequency;
 

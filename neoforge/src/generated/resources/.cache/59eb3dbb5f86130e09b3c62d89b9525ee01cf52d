@@ -1,8 +1,7 @@
-// 1.21.1	2026-12-24T10:55:15.9691304	Loot Tables
+// 1.21.1	2026-12-26T19:15:05.665609	Loot Tables
 7cc08e6d6c4b1a11f31a16509342644a45794991 data/handheldradio/loot_table/blocks/announcer.json
 b8bb6011d2590c965db24955a3b7c83959ec1b61 data/handheldradio/loot_table/blocks/antenna.json
 8b2441fb7d31e9bd1367c14ed2c2b59049ae708d data/handheldradio/loot_table/blocks/audio_loader.json
-abc4fa2f4103f088f028b453868f89e1d3b2d9ae data/handheldradio/loot_table/blocks/dish.json
 b84c4ee9d9ac2a1c1374ead075df852a10d7c92c data/handheldradio/loot_table/blocks/dish_array.json
 85d769e627afdec0eccd08d304decd1ad23802f9 data/handheldradio/loot_table/blocks/dish_panel.json
 bd8ba2682aa4d7d87dbf7f1897e15a1fd082d1de data/handheldradio/loot_table/blocks/distress_beacon.json

@@ -14,11 +14,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dish": {
+    "has_receiving_module": {
       "conditions": {
         "items": [
           {
-            "items": "handheldradio:dish"
+            "items": "handheldradio:receiving_module"
           }
         ]
       },
@@ -44,7 +44,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dish",
+      "has_receiving_module",
       "has_transmitting_module"
     ]
   ],

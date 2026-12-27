@@ -50,9 +50,6 @@ public class SimpleRadioServerConfig extends LexiconData {
     @LexiconPage(comment = "These are the configurations for the audio loader block.")
     public AudioLoader audio_loader = new AudioLoader();
 
-    @LexiconPage(comment = "These are the configurations for the dish block.")
-    public Dish dish = new Dish();
-
     @LexiconPage(comment = "These are the configurations for the dish array. Powers are those of a 3x3 array, and grow with its area: a 5x5 has about 2.8 times as much, a 7x7 about 5.4 times.")
     public DishArray dish_array = new DishArray();
 
@@ -395,29 +392,6 @@ public class SimpleRadioServerConfig extends LexiconData {
         public Double volume = 1d;
 
         @LexiconEntry(comment = "When false, removes the audio loader recipe. Defaults to true.")
-        public Boolean enabled = true;
-    }
-
-    public static class Dish extends LexiconPageData implements ConfigHolder {
-        @LexiconEntry(comment = "This is the capability of this block to make use of antennas. Essentially acts as a multiplier for the antenna score. Defaults to 16.")
-        public Integer antennaAptitude = 16;
-
-        @LexiconEntry(comment = "This is how effective the dish is at receiving signals arriving straight down its axis, and is essentially a flat bonus to transmission power. Far higher than an ordinary receiver, which is the point of aiming one. Defaults to 2000.")
-        public Integer receptionPower = 2000;
-
-        @LexiconEntry(comment = "Effectively, this is the *floor* for which reception power can reduce travel distance to. Defaults to 20.")
-        public Integer receptionFloor = 20;
-
-        @LexiconEntry(comment = "The half-angle of the dish's beam, in degrees. A transmission arriving within this many degrees of where the dish points is received at full strength, tapering off to the edge. Defaults to 30.")
-        public Double coneAngle = 30d;
-
-        @LexiconEntry(comment = "The fraction of its power a dish retains for transmissions arriving from outside its beam entirely. At 0.05 a badly aimed dish is far worse than a plain receiver, which is the trade for its reach. Defaults to 0.05.")
-        public Double offAxisPower = 0.05d;
-
-        @LexiconEntry(comment = "Extra multiplier applied to a dish's power when it is aimed at the sky and the transmission comes from another celestial body. This is what makes talking to orbit or another planet practical. Defaults to 4.")
-        public Double orbitalBonus = 4d;
-
-        @LexiconEntry(comment = "When false, removes the dish recipe. Defaults to true.")
         public Boolean enabled = true;
     }
 

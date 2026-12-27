@@ -18,18 +18,18 @@
     "C": {
       "item": "handheldradio:copper_wire"
     },
-    "D": {
-      "item": "handheldradio:dish"
-    },
     "E": {
       "item": "create:electron_tube"
+    },
+    "R": {
+      "item": "handheldradio:receiving_module"
     },
     "T": {
       "item": "handheldradio:transmitting_module"
     }
   },
   "pattern": [
-    " D ",
+    " R ",
     "ETE",
     "CBC"
   ],

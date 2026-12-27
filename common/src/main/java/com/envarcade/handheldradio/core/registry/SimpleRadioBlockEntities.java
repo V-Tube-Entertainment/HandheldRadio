@@ -38,10 +38,6 @@ public class SimpleRadioBlockEntities {
             AudioLoaderBlockEntity::new, id("audio_loader"), SimpleRadioBlocks.AUDIO_LOADER
     );
 
-    public static final BlockEntityType<DishBlockEntity> DISH = Services.REGISTRY.registerBlockEntity(
-            DishBlockEntity::new, id("dish"), SimpleRadioBlocks.DISH
-    );
-
     public static final BlockEntityType<DishArrayBlockEntity> DISH_ARRAY = Services.REGISTRY.registerBlockEntity(
             DishArrayBlockEntity::new, id("dish_array"), SimpleRadioBlocks.DISH_ARRAY
     );

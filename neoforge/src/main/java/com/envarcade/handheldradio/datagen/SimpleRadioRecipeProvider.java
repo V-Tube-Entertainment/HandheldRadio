@@ -49,15 +49,15 @@ public class SimpleRadioRecipeProvider extends RecipeProvider implements ICondit
 
     private void buildCreateRecipes(RecipeOutput output) {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_ARRAY)
-                .define('D', SimpleRadioItems.DISH)
+                .define('R', SimpleRadioItems.RECEIVING_MODULE)
                 .define('B', create("brass_casing"))
                 .define('E', create("electron_tube"))
                 .define('C', SimpleRadioItems.COPPER_WIRE)
                 .define('T', SimpleRadioItems.TRANSMITTING_MODULE)
-                .pattern(" D ")
+                .pattern(" R ")
                 .pattern("ETE")
                 .pattern("CBC")
-                .unlockedBy("has_dish", has(SimpleRadioItems.DISH))
+                .unlockedBy("has_receiving_module", has(SimpleRadioItems.RECEIVING_MODULE))
                 .unlockedBy("has_brass_casing", has(create("brass_casing")))
                 .save(output.withConditions(new ItemsEnabledCondition("dish_array"), modLoaded("create")), CommonSimpleRadio.id("dish_array_from_create"));
 

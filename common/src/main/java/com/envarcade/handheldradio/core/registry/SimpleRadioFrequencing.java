@@ -28,11 +28,6 @@ public class SimpleRadioFrequencing {
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.audio_loader)
     );
 
-    public static FrequencingType DISH = FrequencingRegistry.register(
-            CommonSimpleRadio.id("dish"),
-            FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.dish)
-    );
-
     public static FrequencingType DISH_ARRAY = FrequencingRegistry.register(
             CommonSimpleRadio.id("dish_array"),
             FrequencingRegistry.fromConfig(SimpleRadioLibrary.SERVER_CONFIG.dish_array)

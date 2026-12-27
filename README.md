@@ -48,11 +48,10 @@ This mod is a plugin of Simple Voice Chat which adds radio communication over fr
 | ✅      | Weather and environmental interference                                                                 |
 | ✅      | Altitude influences interference amount                                                                |
 | ✅      | Relay towers                                                                                           |
-| ✅      | Directional dishes, with Create: Cosmonautics orbital distance                                          |
 | ✅      | Audio loader that broadcasts music discs over a frequency                                              |
 | ✅      | Tracking bearings, signal meters and signal strength on Create display boards                          |
 | ✅      | Cipher keys, distress beacons, station announcers and intercoms                                        |
-| ✅      | Multiblock dish arrays that keep working while Create turns them                                       |
+| ✅      | Multiblock dish arrays that keep working while Create turns them, with Cosmonautics orbital distance   |
 | ❌      | Transmission mapping                                                                                   |
 
 <br>
@@ -75,7 +74,7 @@ Check the [wiki](https://github.com/CodinGlitch/SimpleRadio/wiki) for more infor
 
 ## Signals and channels
 
-- **Signal Meter**: hold it to see how strong the best signal on its frequency is where you stand, and what is costing it strength. Receivers, dishes, arrays and tracking bearings also give their signal to comparators, and to Create's display links along with their frequency.
+- **Signal Meter**: hold it to see how strong the best signal on its frequency is where you stand, and what is costing it strength. Receivers, dish arrays and tracking bearings also give their signal to comparators, and to Create's display links along with their frequency.
 - **Cipher Key**: use a blank key once to cut it. Use it on a radio, or with a handheld radio in your other hand, to lock that radio, and again to unlock it. Only radios locked with the same key understand each other; everyone else hears static. Hold a blank key in your other hand to copy one. Relays pass locked signals on without needing the key.
 - **Distress Beacon**: calls SOS on its frequency for as long as it is switched on, by hand or by redstone.
 - **Announcer**: right-click to record a message, and again to finish. It plays over its wires, to speakers or to a transmitter, when it gets a redstone signal or when a train pulls into the Create station next to it. Sneak and right-click to try it out. Breaking it erases the message.

@@ -37,10 +37,6 @@ public class SimpleRadioBlocks {
             Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL)
     ));
 
-    public static DishBlock DISH = (DishBlock) register(id("dish"), new DishBlock(
-            Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()
-    ));
-
     public static DishArrayBlock DISH_ARRAY = (DishArrayBlock) register(id("dish_array"), new DishArrayBlock(
             Block.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()
     ));

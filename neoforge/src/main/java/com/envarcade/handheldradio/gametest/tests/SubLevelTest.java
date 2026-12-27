@@ -10,12 +10,10 @@ import com.envarcade.handheldradio.central.WorldlyPosition;
 import com.envarcade.handheldradio.core.registry.SimpleRadioBlocks;
 import com.envarcade.handheldradio.core.registry.blocks.AudioLoaderBlockEntity;
 import com.envarcade.handheldradio.core.registry.blocks.DishArrayBlockEntity;
-import com.envarcade.handheldradio.core.registry.blocks.DishBlock;
 import com.envarcade.handheldradio.core.registry.entities.Wire;
 import com.envarcade.handheldradio.gametest.SimpleRadioTestHelper;
 import com.envarcade.handheldradio.gametest.TestHolder;
 import com.envarcade.handheldradio.radio.RadioArrayReceiver;
-import com.envarcade.handheldradio.radio.RadioDish;
 import com.envarcade.handheldradio.radio.RadioRouter;
 import com.envarcade.handheldradio.radio.RadioSpeaker;
 import com.envarcade.handheldradio.routers.Router;
@@ -197,36 +195,6 @@ public class SubLevelTest {
         });
         helper.runAtTickTime(90, () -> {
             helper.assertTrue(heard.get() > 0 && sound.get(), "Picked up on the vehicle: voice " + (heard.get() > 0) + ", sound " + sound.get());
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = "platform", timeoutTicks = 200)
-    public static void dishTurnsWithVehicle(SimpleRadioTestHelper helper) {
-        beam(helper);
-        helper.setBlock(LEFT, SimpleRadioBlocks.DISH.defaultBlockState().setValue(DishBlock.FACING, Direction.NORTH));
-
-        ServerSubLevel[] vehicle = new ServerSubLevel[1];
-        UUID[] id = new UUID[1];
-        helper.runAtTickTime(2, () -> {
-            AuditoryBlockEntity dish = helper.getBlockEntity(LEFT);
-            dish.frequency = ServerSimpleRadioApi.getInstance().frequencies().getOrCreate("901.11", Frequency.Modulation.FREQUENCY);
-            id[0] = dish.id;
-        });
-        helper.runAtTickTime(10, () -> vehicle[0] = assemble(helper));
-        helper.runAtTickTime(20, () -> fly(vehicle[0], 60, 90));
-        helper.runAtTickTime(24, () -> {
-            RadioDish dish = (RadioDish) find(id[0], helper);
-            dish.antennaPower = 100;
-
-            Vector3d ahead = vehicle[0].logicalPose().orientation().transform(new Vector3d(0, 0, -1));
-            helper.assertTrue(Math.abs(ahead.x) > 0.8, "The vehicle did not turn: " + ahead);
-            WorldlyPosition self = dish.getLocation();
-            float aimed = dish.getPower(new WorldlyPosition(
-                    (float) (self.x + ahead.x * 100), (float) (self.y + ahead.y * 100), (float) (self.z + ahead.z * 100), self.level
-            ));
-            float old = dish.getPower(new WorldlyPosition(self.x, self.y, self.z - 100, self.level));
-            helper.assertTrue(aimed > old, "The dish still points where it did before turning (" + aimed + " ahead, " + old + " north)");
             helper.succeed();
         });
     }

@@ -167,30 +167,17 @@ public class CommonRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_jukebox", has(Items.JUKEBOX))
                 .save(conditionBuilder.apply(SimpleRadioItems.AUDIO_LOADER));
 
-        // A dish is a receiver built around a reflector, so it costs a receiving module and a ring of iron.
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH)
-                .define('I', Items.IRON_INGOT)
-                .define('Q', Items.AMETHYST_SHARD)
-                .define('C', SimpleRadioItems.COPPER_WIRE)
-                .define('R', SimpleRadioItems.RECEIVING_MODULE)
-                .pattern("IQI")
-                .pattern("IRI")
-                .pattern(" C ")
-                .unlockedBy("has_receiving_module", has(SimpleRadioItems.RECEIVING_MODULE))
-                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD))
-                .save(conditionBuilder.apply(SimpleRadioItems.DISH));
-
-        // The array's controller is a dish that has been given a transmitter as well.
+        // The array's controller both receives and transmits, so it costs a module of each kind.
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SimpleRadioItems.DISH_ARRAY)
-                .define('D', SimpleRadioItems.DISH)
+                .define('R', SimpleRadioItems.RECEIVING_MODULE)
                 .define('B', Items.IRON_BLOCK)
                 .define('Q', Items.QUARTZ)
                 .define('C', SimpleRadioItems.COPPER_WIRE)
                 .define('T', SimpleRadioItems.TRANSMITTING_MODULE)
-                .pattern(" D ")
+                .pattern(" R ")
                 .pattern("QTQ")
                 .pattern("CBC")
-                .unlockedBy("has_dish", has(SimpleRadioItems.DISH))
+                .unlockedBy("has_receiving_module", has(SimpleRadioItems.RECEIVING_MODULE))
                 .unlockedBy("has_transmitting_module", has(SimpleRadioItems.TRANSMITTING_MODULE))
                 .save(conditionBuilder.apply(SimpleRadioItems.DISH_ARRAY));
 

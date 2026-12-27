@@ -57,7 +57,6 @@
   "block.handheldradio.receiver": "Receiver",
   "block.handheldradio.transmitter": "Transmitter",
   "block.handheldradio.relay": "Relay Tower",
-  "block.handheldradio.dish": "Dish",
   "block.handheldradio.dish_array": "Dish Array Controller",
   "block.handheldradio.dish_panel": "Dish Panel",
   "block.handheldradio.audio_loader": "Audio Loader",

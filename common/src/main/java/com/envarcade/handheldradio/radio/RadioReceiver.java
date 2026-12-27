@@ -62,7 +62,7 @@ public class RadioReceiver extends RadioRouter implements Receiver {
      * Reception power for a transmission arriving from a particular place.
      *
      * <p>An ordinary receiver takes no notice of direction, so this is simply {@link #getPower()}. Aimed
-     * receivers such as the dish override it to favour signals arriving down their axis.
+     * receivers such as the dish array override it to favour signals arriving down their axis.
      *
      * @param from where the transmission is coming from, which may be null
      */

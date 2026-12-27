@@ -6,14 +6,13 @@
 - Relay towers, which receive on a frequency and rebroadcast at full strength so chained towers extend range.
 - Working upgrade modules. Range and clarity modules can now be fitted to radios at the Radiosmithing Station, which gained three module bays and a control for choosing which kind of upgrade a module becomes.
 - Rechargeable batteries for handheld transceivers. Charge is spent while transmitting and scales with how much is actually being said. Battery modules raise capacity, solar modules recharge in daylight, and redstone dust in a Radiosmithing Station bay tops a set up.
-- Directional dishes: receivers with enormous reach along the axis they point and almost none off it.
 - An audio loader block that broadcasts a music disc over a frequency.
-- Dish arrays: a controller surrounded by a 3x3, 5x5 or 7x7 square of dish panels becomes one large dish that both receives and transmits where it points.
+- Dish arrays: a controller surrounded by a 3x3, 5x5 or 7x7 square of dish panels becomes one large dish that both receives and transmits, with enormous reach where it points and almost none anywhere else.
 - Create contraptions can carry dish arrays while they stay on the air. The aim follows the movement, wires stay connected, and the array holds together without glue.
 - With Create installed, dish arrays are made from its parts, can be picked up with its wrench, and show their details through Engineer's Goggles.
 - Tracking bearings, which turn and tilt a dish array to follow another radio, a place or a distress beacon. They make up for the vehicle they are on turning beneath them.
 - A signal meter that shows the strength, distance and losses of a signal, and links tracking bearings to their target.
-- Receivers, dishes, dish arrays and tracking bearings give their signal strength to comparators, and with Create also to display links along with their frequency.
+- Receivers, dish arrays and tracking bearings give their signal strength to comparators, and with Create also to display links along with their frequency.
 - Cipher keys. A locked radio is only understood by radios locked with the same key, and is static to everyone else.
 - Distress beacons, which repeat a call for help while they are switched on.
 - Announcers, which record a message and play it over their wires when powered or when a train arrives at the Create station beside them.
@@ -27,7 +26,7 @@
 - Fabric support, for now. Create is not available there for this version of Minecraft.
 
 ### Compatibility
-- Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish aimed at the sky is what makes such a link practical.
+- Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish array aimed at the sky is what makes such a link practical.
 - Etched. Records can now be identified and broadcast over a frequency, and streamed back on the receiving end. This was previously stubbed out.
 - Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 
@@ -36,7 +35,6 @@
 - On a dedicated server, players were not told which items are catalysts, so powered blocks looked as if they had none.
 - Radios that were the only one on their frequency went deaf when they became part of a vehicle, until they were retuned or reloaded.
 - Microphones and carried radios on a Sable, Create Aeronautics or Create: Loconautics vehicle did not pick up voices or sounds made aboard it.
-- Dishes kept pointing the way they were built when the vehicle they were on turned.
 - Wires stayed behind when a vehicle left, and disconnected once that area unloaded.
 - Assembling a vehicle with a disc in an audio loader dropped a second copy of the disc.
 - Removing the catalyst from an audio loader did not stop the disc it was broadcasting.

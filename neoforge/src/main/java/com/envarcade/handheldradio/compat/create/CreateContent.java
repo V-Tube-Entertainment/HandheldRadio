@@ -51,7 +51,7 @@ public class CreateContent {
 
     static void initialize() {
         BlockStressValues.IMPACTS.register(TRACKING_BEARING, () -> STRESS);
-        for (BlockEntityType<?> type : List.of(SimpleRadioBlockEntities.RECEIVER, SimpleRadioBlockEntities.DISH, SimpleRadioBlockEntities.DISH_ARRAY, TRACKING_BEARING_ENTITY)) {
+        for (BlockEntityType<?> type : List.of(SimpleRadioBlockEntities.RECEIVER, SimpleRadioBlockEntities.DISH_ARRAY, TRACKING_BEARING_ENTITY)) {
             DisplaySource.BY_BLOCK_ENTITY.add(type, SIGNAL);
             DisplaySource.BY_BLOCK_ENTITY.add(type, FREQUENCY);
         }

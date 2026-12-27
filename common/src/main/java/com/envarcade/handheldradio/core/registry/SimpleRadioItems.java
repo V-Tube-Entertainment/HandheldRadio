@@ -32,7 +32,6 @@ public class SimpleRadioItems {
     public static ReceiverItem RECEIVER = register(id("receiver"), new ReceiverItem(new Item.Properties().stacksTo(16)));
 
     public static AudioLoaderItem AUDIO_LOADER = register(id("audio_loader"), new AudioLoaderItem(new Item.Properties().stacksTo(16)));
-    public static DishItem DISH = register(id("dish"), new DishItem(new Item.Properties().stacksTo(16)));
     public static DishArrayItem DISH_ARRAY = register(id("dish_array"), new DishArrayItem(new Item.Properties().stacksTo(16)));
     public static Item DISH_PANEL = register(id("dish_panel"), new BlockItem(SimpleRadioBlocks.DISH_PANEL, new Item.Properties()));
     public static RelayItem RELAY = register(id("relay"), new RelayItem(new Item.Properties().stacksTo(16)));
