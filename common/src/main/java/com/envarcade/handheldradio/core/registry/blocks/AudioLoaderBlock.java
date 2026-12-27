@@ -20,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -31,6 +32,9 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -51,6 +55,12 @@ public class AudioLoaderBlock extends BaseEntityBlock implements Routing, Transm
     }
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+
+    // The same cabinet as the relay
+    private static final VoxelShape SHAPE_NORTH = Shapes.or(Block.box(2.0, 0.0, 4.0, 14.0, 9.0, 16.0), Block.box(1.0, 9.0, 3.0, 15.0, 12.0, 16.0));
+    private static final VoxelShape SHAPE_EAST = Shapes.or(Block.box(0.0, 0.0, 2.0, 12.0, 9.0, 14.0), Block.box(0.0, 9.0, 1.0, 13.0, 12.0, 15.0));
+    private static final VoxelShape SHAPE_SOUTH = Shapes.or(Block.box(2.0, 0.0, 0.0, 14.0, 9.0, 12.0), Block.box(1.0, 9.0, 0.0, 15.0, 12.0, 13.0));
+    private static final VoxelShape SHAPE_WEST = Shapes.or(Block.box(4.0, 0.0, 2.0, 16.0, 9.0, 14.0), Block.box(3.0, 9.0, 1.0, 16.0, 12.0, 15.0));
 
     public AudioLoaderBlock(Properties properties) {
         super(properties);
@@ -82,6 +92,16 @@ public class AudioLoaderBlock extends BaseEntityBlock implements Routing, Transm
 
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(FACING)) {
+            case NORTH -> SHAPE_NORTH;
+            case EAST -> SHAPE_EAST;
+            case SOUTH -> SHAPE_SOUTH;
+            default -> SHAPE_WEST;
+        };
     }
 
     @Override
