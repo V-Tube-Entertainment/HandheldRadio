@@ -51,7 +51,8 @@ This mod is a plugin of Simple Voice Chat which adds radio communication over fr
 | ✅      | Audio loader that broadcasts music discs over a frequency                                              |
 | ✅      | Tracking bearings, signal meters and signal strength on Create display boards                          |
 | ✅      | Cipher keys, distress beacons, station announcers and intercoms                                        |
-| ✅      | Multiblock dish arrays that keep working while Create turns them, with Cosmonautics orbital distance   |
+| ✅      | Multiblock dish arrays that keep working while Create turns them                                       |
+| ✅      | Radio between worlds and ships in space with Create: Cosmonautics                                      |
 | ❌      | Transmission mapping                                                                                   |
 
 <br>
@@ -65,6 +66,8 @@ With Create installed, an array moves as one piece without glue and stays on the
 A **Tracking Bearing** aims for you. Power it like any other bearing, and it turns the array and tilts its dishes until they face the target, then stays on it while either end moves, whether that is a train, a ship or the other array. Click a radio with a **Signal Meter** to link it, or sneak and click any block to remember that place, then use the meter on the bearing. A bearing without a target turns to the nearest distress beacon calling on the array's frequency.
 
 Arrays are then also made from Create's own parts (copper sheets, andesite alloy, brass casing and electron tubes), can be picked up with a wrench, and show their size, frequency, power and beam width through Engineer's Goggles.
+
+With Create: Cosmonautics, radios also reach other worlds and ships in space, and the real distance between them decides how well. The moon is too far for ordinary radios: use a dish array on both ends, each pointed straight up. Ships in orbit are closer. A Tracking Bearing linked to a radio on another world or ship points up by itself.
 
 <br>
 

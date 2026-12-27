@@ -110,17 +110,15 @@ public class RadioTransmitter extends RadioRouter implements Transmitter {
             WorldlyPosition toPos = receiver.getLocation();
             double transmissionPower = source.frequencingType == -1 ? this.getPower(this.frequency.getModulation(), toPos) : source.transmissionPower;
 
-            double distance = fromPos.distance(toPos);
+            RadioPath path = RadioPath.between(fromPos, toPos);
+            if (path == null) return false;
 
             // Mirror the environmental modifier applied in RadioSource#travel. Without this the routing gate would
             // reject transmissions that clear high air makes viable, and admit ones that weather has already killed.
-            double diminishment = Math.max(0d, type.transmissionDiminishment + EnvironmentalInterference.modify(
-                    fromPos, toPos, type.transmissionDiminishment, this.frequency.getModulation()
-            ));
+            double base = type.transmissionDiminishment + path.interference(this.frequency.getModulation());
+            double diminishment = Math.max(0d, base + EnvironmentalInterference.modify(fromPos, toPos, base, this.frequency.getModulation()));
 
-            double cost = distance * diminishment;
-
-            return (transmissionPower + receiver.getPower(fromPos)) >= cost;
+            return transmissionPower >= path.distanceTo(receiver, fromPos) * diminishment;
         }
 
         return super.shouldRouteTo(source, destination);

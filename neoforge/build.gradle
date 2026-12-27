@@ -106,6 +106,10 @@ dependencies {
 
     runtimeOnly libs.neoforge.lexiconfig
     runtimeOnly libs.bundles.neoforge.environment
+    // Not there by default, as Cosmonautics crashes the game test server, which has no dimensions but the vanilla ones.
+    // To test with it: "./gradlew :neoforge:runServer -Pcosmonautics", then "/test run OrbitTest.distancesAreReal"
+    // and "/test run OrbitTest.worldsAndShipsHearEachOther" in its console.
+    if (project.hasProperty('cosmonautics')) runtimeOnly(libs.neoforge.cosmonautics)
 }
 
 substituteResources.dependsOn compileDatagenJava, processDatagenResources

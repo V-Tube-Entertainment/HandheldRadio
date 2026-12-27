@@ -13,7 +13,7 @@ import java.util.UUID;
  * other, so that this always agrees with what is actually heard.
  *
  * @param strength    from 0, when nothing arrives, to 1, when it is as clear as it gets
- * @param distance    blocks in between, or -1 between dimensions
+ * @param distance    blocks in between, or -1 if that is unknown because the other end is in another dimension
  * @param environment how much more is lost along the way than in clear weather at ground level. May be negative
  * @param aim         how much of its power the transmitter has in this direction
  */
@@ -39,7 +39,8 @@ public record SignalReport(RadioTransmitter transmitter, float strength, double 
         );
         float full = transmitter.getPower(modulation);
         float aim = full == 0 ? 0 : transmitter.getPower(modulation, to) / full;
-        return new SignalReport(transmitter, strength, from.level == to.level ? from.distance(to) : -1, environment, aim);
+        RadioPath path = RadioPath.between(from, to);
+        return new SignalReport(transmitter, strength, path == null || path.foreign() ? -1 : path.distance(), environment, aim);
     }
 
     /** @return the clearest transmission there is to be heard by this receiver, or null if nobody is transmitting. */

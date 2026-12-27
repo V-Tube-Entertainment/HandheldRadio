@@ -1,5 +1,6 @@
 package com.envarcade.handheldradio.radio;
 
+import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import org.joml.Vector3f;
 
@@ -15,9 +16,9 @@ public record Beam(double cone, double offAxisPower, double orbitalBonus) {
     private static final float SKYWARD = 0.5f;
 
     public float strength(WorldlyPosition self, Vector3f aim, WorldlyPosition other) {
-        // Another dimension has no meaningful bearing within this one, so a dish pointed at the sky counts as
+        // Another world, or another ship in space, has no meaningful bearing within this one, so a dish pointed at the sky counts as
         // aimed at it: from here, another world is up.
-        if (self.level != null && other.level != null && self.level != other.level) {
+        if (self.level != null && other.level != null && (self.level != other.level || CompatCore.isApart(self, other))) {
             return (float) (aim.y < SKYWARD ? offAxisPower : orbitalBonus);
         }
 

@@ -53,8 +53,7 @@ public class CompatCore {
             "Sable", "sable", SimpleRadioLibrary.SERVER_CONFIG.compatibilities.sable
     );
     public static CompatibilityInstance COSMONAUTICS = new CompatibilityInstance(
-            "Create: Cosmonautics", "rocketnautics", SimpleRadioLibrary.SERVER_CONFIG.compatibilities.cosmonautics,
-            List.of(SABLE)
+            "Create: Cosmonautics", "rocketnautics", SimpleRadioLibrary.SERVER_CONFIG.compatibilities.cosmonautics
     );
 
     public static CompatibilityInstance CURIOS = new CompatibilityInstance(
@@ -166,6 +165,13 @@ public class CompatCore {
      */
     public static Double orbitalDistance(WorldlyPosition from, WorldlyPosition to) {
         return Services.COMPAT.orbitalDistance(from, to);
+    }
+
+    /**
+     * @see com.envarcade.handheldradio.platform.services.CompatPlatform#isApart
+     */
+    public static boolean isApart(WorldlyPosition one, WorldlyPosition other) {
+        return Services.COMPAT.isApart(one, other);
     }
 
     public static RadioManager.CollectionResult verifyLocationCollection(WorldlyPosition position, Class<?> clazz) {

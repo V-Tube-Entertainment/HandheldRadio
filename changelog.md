@@ -26,7 +26,7 @@
 - Fabric support, for now. Create is not available there for this version of Minecraft.
 
 ### Compatibility
-- Create: Cosmonautics. Transmissions between dimensions it models as celestial bodies are now costed by their real separation in the orbital frame rather than a flat penalty, so reaching another world is easier near approach and harder at conjunction. A dish array aimed at the sky is what makes such a link practical.
+- Create: Cosmonautics. Radios reach between the overworld, the moon and ships in space, and the real distance between them decides how well. Ordinary radios are too weak for the moon, but dish arrays pointed at the sky on both ends get there. Other dimensions, like the Nether, stay out of reach unless `crossDimensional` is turned on.
 - Etched. Records can now be identified and broadcast over a frequency, and streamed back on the receiving end. This was previously stubbed out.
 - Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 

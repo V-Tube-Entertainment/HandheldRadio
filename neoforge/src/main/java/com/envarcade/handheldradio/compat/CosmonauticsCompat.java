@@ -4,23 +4,21 @@ import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.SimpleRadioLibrary;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import dev.devce.rocketnautics.api.orbit.DeepSpaceHelper;
+import dev.devce.rocketnautics.content.orbit.DeepSpaceData;
+import dev.devce.rocketnautics.content.orbit.DeepSpaceInstance;
 import dev.devce.rocketnautics.content.orbit.universe.CubePlanet;
-import dev.devce.rocketnautics.content.orbit.universe.UniverseDefinition;
-import dev.devce.rocketnautics.shaded.orekit.time.AbsoluteDate;
-import dev.devce.rocketnautics.shaded.orekit.utils.TimeStampedPVCoordinates;
-import it.unimi.dsi.fastutil.Pair;
+import dev.devce.rocketnautics.shaded.hipparchus.geometry.euclidean.threed.Vector3D;
+import dev.devce.rocketnautics.shaded.orekit.frames.Frame;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
 /**
- * Integration with Create: Cosmonautics, which models Minecraft dimensions as celestial bodies orbiting in a
- * shared frame.
+ * Integration with Create: Cosmonautics, which models dimensions as celestial bodies that orbit each other. Its ships
+ * share one dimension while in space, where each has a plot to itself that is unrelated to where it really is.
  *
- * <p>SimpleRadio otherwise treats every cross-dimensional hop identically, charging a flat
- * {@code dimensionalInterference} regardless of where the two ends actually are. Where Cosmonautics is present,
- * both ends can instead be projected into its orbital frame and the true separation measured, so reaching the
- * moon is easy near approach and hard at conjunction.
+ * <p>Here every place is found on one map of the whole universe, so that the distance between any two is the real one.
  *
  * <p>This class touches Cosmonautics types directly, so every caller must gate on
  * {@link com.envarcade.handheldradio.CompatCore#COSMONAUTICS} being loaded first. Note that Cosmonautics shades
@@ -28,61 +26,82 @@ import org.joml.Vector3d;
  * need revisiting if upstream changes its shade configuration.
  */
 public class CosmonauticsCompat {
-    /** Orbital distances are in metres and astronomical in size; this brings them into radio range. */
-    private static double scale() {
-        return SimpleRadioLibrary.SERVER_CONFIG.compatibilities.cosmonautics.distanceScale;
-    }
+    private static boolean warned = false;
 
-    /**
-     * Projects a position into the universe's global frame.
-     *
-     * @return null when this dimension is not a celestial body Cosmonautics knows about, e.g. an ordinary
-     * modded dimension, or when no universe is loaded.
-     */
     @Nullable
-    public static Vector3d globalPosition(WorldlyPosition position) {
-        Level level = position.level;
-        if (level == null) return null;
+    private static DeepSpaceData data(WorldlyPosition position) {
+        MinecraftServer server = position.level == null ? null : position.level.getServer();
+        return server == null || DeepSpaceData.tooSoon(server) ? null : DeepSpaceData.getInstance(server);
+    }
 
-        UniverseDefinition universe = DeepSpaceHelper.getUniverse(level).orElse(null);
-        if (universe == null) return null;
+    @Nullable
+    private static DeepSpaceInstance shipAt(WorldlyPosition position, DeepSpaceData data) {
+        return data.getInstanceForPos(position.blockPos().getX(), position.blockPos().getZ());
+    }
 
-        CubePlanet planet = universe.getPlanetByDimension(level.dimension());
-        if (planet == null) return null;
+    /** @return where this is in the universe, in metres, or null if it is on no planet and no ship. */
+    @Nullable
+    private static Vector3D locate(WorldlyPosition position, DeepSpaceData data) {
+        if (!DeepSpaceHelper.isDeepSpace(position.level)) {
+            CubePlanet planet = data.getUniverse().getPlanetByDimension(position.level.dimension());
+            return planet == null ? null : locate(position, planet, data);
+        }
+        DeepSpaceInstance ship = shipAt(position, data);
+        return ship == null ? null : locate(ship, data);
+    }
 
-        AbsoluteDate date = DeepSpaceHelper.getDateByTicks(level.getGameTime());
+    @Nullable
+    public static Vector3D locate(DeepSpaceInstance ship, DeepSpaceData data) {
+        // A ship can be ahead of everyone else's time while it is speeding through its orbit. What counts is
+        // where it is around the body it orbits, and where that body is now.
+        return ship.isCorrupted() ? null : onMap(ship.getPosition().getFrame(), ship.getPosition().getCurrentPosition(), data);
+    }
 
-        // No velocity: we want where the antenna is, not where it is heading.
-        Pair<TimeStampedPVCoordinates, ?> global = DeepSpaceHelper.localPositionToGlobalPositionAndRotation(
-                new Vector3d(position.x, position.y, position.z), null, level, planet, date
-        );
-        if (global == null || global.left() == null) return null;
+    public static Vector3D locate(WorldlyPosition position, CubePlanet planet, DeepSpaceData data) {
+        // What Cosmonautics calls global here is still relative to the planet's own centre.
+        Vector3D local = DeepSpaceHelper.localPositionToGlobalPositionAndRotation(
+                new Vector3d(position.x, position.y, position.z), null, position.level, planet, data.getUniverseTime()
+        ).left().getPosition();
+        return onMap(planet.orekitFrame(), local, data);
+    }
 
-        var coordinates = global.left().getPosition();
-        return new Vector3d(coordinates.getX(), coordinates.getY(), coordinates.getZ());
+    private static Vector3D onMap(Frame frame, Vector3D position, DeepSpaceData data) {
+        return frame.getStaticTransformTo(Frame.getRoot(), data.getUniverseTime()).transformPosition(position);
+    }
+
+    /** @return whether these are aboard different ships in space. */
+    public static boolean isApart(WorldlyPosition one, WorldlyPosition other) {
+        Level level = one.level;
+        if (level == null || level != other.level || !DeepSpaceHelper.isDeepSpace(level)) return false;
+
+        DeepSpaceData data = data(one);
+        return data != null && shipAt(one, data) != shipAt(other, data);
     }
 
     /**
-     * @return the separation between two positions in the orbital frame, converted to blocks, or null when
-     * either end is not on a body Cosmonautics models.
+     * @return the real distance between two places in blocks of radio range, or null when they are in the same place, or
+     * either is somewhere Cosmonautics knows nothing about.
      */
     @Nullable
     public static Double orbitalDistance(WorldlyPosition from, WorldlyPosition to) {
         if (!SimpleRadioLibrary.SERVER_CONFIG.compatibilities.cosmonautics.orbitalDistance) return null;
 
         try {
-            Vector3d fromGlobal = globalPosition(from);
-            if (fromGlobal == null) return null;
+            if (from.level == to.level && !isApart(from, to)) return null;
 
-            Vector3d toGlobal = globalPosition(to);
-            if (toGlobal == null) return null;
-
-            return fromGlobal.distance(toGlobal) * scale();
-        } catch (Throwable throwable) {
-            // Orbital mechanics is a lot of machinery to have between a player and hearing their friend; if it
-            // throws, fall back to the flat penalty rather than dropping the transmission.
-            CommonSimpleRadio.warn("Failed to compute orbital distance, falling back: {}", throwable.toString());
+            DeepSpaceData data = data(from);
+            Vector3D start = data == null ? null : locate(from, data);
+            Vector3D end = start == null ? null : locate(to, data);
+            return end == null ? null : inBlocks(start.distance(end));
+        } catch (Exception | LinkageError exception) {
+            // Asked for every bit of audio, so once is enough.
+            if (!warned) CommonSimpleRadio.warn("Failed to find the distance between two worlds: {}", exception.toString());
+            warned = true;
             return null;
         }
+    }
+
+    public static double inBlocks(double metres) {
+        return metres * SimpleRadioLibrary.SERVER_CONFIG.compatibilities.cosmonautics.distanceScale;
     }
 }

@@ -316,7 +316,7 @@ public class SimpleRadioServerConfig extends LexiconData {
         @LexiconEntry(comment = "The base amount of interference to give to all FM radio transmissions. Defaults to 2.")
         public Double baseFMInterference = 2d;
 
-        @LexiconEntry(comment = "Whether or not the radios work across dimensions. Defaults to false.")
+        @LexiconEntry(comment = "Whether or not the radios work across dimensions. The worlds of Create: Cosmonautics are always connected, unless that is turned off in its compatibility settings. Defaults to false.")
         public Boolean crossDimensional = false;
         @LexiconEntry(comment = "The base amount of interference to give to radio transmission per block across dimensions. Defaults to 4.")
         public Double dimensionalInterference = 4d;
@@ -630,7 +630,7 @@ public class SimpleRadioServerConfig extends LexiconData {
             @LexiconEntry(comment = "When false, removes compatibility for Create: Cosmonautics. Defaults to true.")
             public Boolean enabled = true;
 
-            @LexiconEntry(comment = "When true, transmissions between dimensions that Cosmonautics knows as celestial bodies are costed by their real distance in the orbital frame rather than the flat cross-dimensional penalty. Talking to the moon then gets easier near approach and harder at conjunction. Defaults to true.")
+            @LexiconEntry(comment = "When true, radios reach between planets, moons and ships in space, even while crossDimensional is false, and the real distance between them decides how well. When false, those are treated like any other dimension. Defaults to true.")
             public Boolean orbitalDistance = true;
 
             @LexiconEntry(comment = "How many blocks of transmission distance one metre of real orbital separation is worth. Orbital distances are astronomical, so this scales them down to something a radio can plausibly cross. Defaults to 0.001.")

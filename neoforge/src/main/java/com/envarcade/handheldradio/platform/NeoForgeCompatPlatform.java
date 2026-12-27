@@ -69,6 +69,11 @@ public class NeoForgeCompatPlatform implements CompatPlatform {
     }
 
     @Override
+    public boolean isApart(WorldlyPosition one, WorldlyPosition other) {
+        return CompatCore.COSMONAUTICS.isLoaded && CompatCore.COSMONAUTICS.enabled && CosmonauticsCompat.isApart(one, other);
+    }
+
+    @Override
     public RadioManager.CollectionResult verifyLocationCollection(WorldlyPosition location, Class<?> clazz) {
         return RadioManager.CollectionResult.PASS;
     }

@@ -182,7 +182,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
         }
         if (level == null || position == null) return;
 
-        if (!SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional && level != radioSource.origin.level) return;
+        if (level != radioSource.origin.level && RadioPath.between(radioSource.origin, getLocation()) == null) return;
 
         // A clarity module cleans up the signal at the point it is played back, so it uses this speaker's
         // upgrades rather than those of whatever transmitted it.

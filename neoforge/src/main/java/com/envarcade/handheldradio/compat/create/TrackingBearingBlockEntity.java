@@ -186,7 +186,7 @@ public class TrackingBearingBlockEntity extends MechanicalBearingBlockEntity {
         for (Object candidate : List.copyOf(array.frequency.getTransmitters())) {
             if (!(candidate instanceof RadioTransmitter beacon) || !beacon.distress || !beacon.isActive()) continue;
             WorldlyPosition there = beacon.getLocation();
-            if (there == null || there.level != here.level) continue;
+            if (there == null || there.level != here.level || CompatCore.isApart(here, there)) continue;
 
             double distance = here.distance(there);
             if (distance < best && distance <= beacon.getPower(beacon.frequency.getModulation()) + array.getPower(array.frequency.getModulation())) {
@@ -197,7 +197,7 @@ public class TrackingBearingBlockEntity extends MechanicalBearingBlockEntity {
         return nearest;
     }
 
-    /** @return where to point from here. Anything in another dimension is up, the way it is for dishes in general. */
+    /** @return where to point from here. Anything in another world is up, the way it is for dishes in general. */
     @Nullable
     private Vector3f directionFrom(@Nullable WorldlyPosition from) {
         if (from == null || from.level == null || target == null && followed == null) return null;
@@ -205,6 +205,7 @@ public class TrackingBearingBlockEntity extends MechanicalBearingBlockEntity {
 
         Vector3f to = followed != null && followed.getLocation() != null
                 ? new Vector3f(followed.getLocation()) : target.position().getCenter().toVector3f();
+        if (CompatCore.isApart(from, WorldlyPosition.of(to, from.level))) return new Vector3f(0, 1, 0);
         to.sub(from.x, from.y, from.z);
         return to.lengthSquared() < 1 ? null : to.normalize();
     }

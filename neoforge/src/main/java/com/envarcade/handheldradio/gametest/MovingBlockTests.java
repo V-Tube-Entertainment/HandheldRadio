@@ -3,6 +3,7 @@ package com.envarcade.handheldradio.gametest;
 import com.envarcade.handheldradio.CompatCore;
 import com.envarcade.handheldradio.gametest.tests.ContraptionTest;
 import com.envarcade.handheldradio.gametest.tests.MovingDishArrayTest;
+import com.envarcade.handheldradio.gametest.tests.OrbitTest;
 import com.envarcade.handheldradio.gametest.tests.SubLevelTest;
 import com.envarcade.handheldradio.gametest.tests.TrackingBearingTest;
 import com.envarcade.handheldradio.gametest.tests.TrainRadioTest;
@@ -29,6 +30,7 @@ public class MovingBlockTests {
             tests.addAll(SimpleRadioTestFunction.from(TrainRadioTest.class));
         }
         if (CompatCore.SABLE.isLoaded() && CompatCore.CREATE.isLoaded()) tests.addAll(SimpleRadioTestFunction.from(VehicleBearingTest.class));
+        if (CompatCore.COSMONAUTICS.isLoaded()) tests.addAll(SimpleRadioTestFunction.from(OrbitTest.class));
         return tests;
     }
 }

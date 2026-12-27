@@ -2,6 +2,7 @@ package com.envarcade.handheldradio.gametest.tests;
 
 import com.envarcade.handheldradio.CommonSimpleRadio;
 import com.envarcade.handheldradio.ServerSimpleRadioApi;
+import com.envarcade.handheldradio.SimpleRadioLibrary;
 import com.envarcade.handheldradio.central.DishTarget;
 import com.envarcade.handheldradio.central.Frequency;
 import com.envarcade.handheldradio.central.WorldlyPosition;
@@ -22,6 +23,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -78,6 +80,33 @@ public class SignalTest {
         frequency.removeReceiver(receiver);
         frequency.removeTransmitter(transmitter);
         helper.assertTrue(faded && lost, "It never went out of range");
+        helper.succeed();
+    }
+
+    /** Other dimensions are out of reach, however strong the signal, unless the server allows it. */
+    @GameTest(template = "field", timeoutTicks = 100)
+    public static void otherDimensionsAreOptional(SimpleRadioTestHelper helper) {
+        Frequency frequency = frequency("913.44");
+        WorldlyPosition here = WorldlyPosition.of(helper.absolutePos(MIDDLE), helper.getLevel());
+        WorldlyPosition there = new WorldlyPosition(here.x / 8, here.y, here.z / 8, helper.getLevel().getServer().getLevel(Level.NETHER));
+        RadioTransmitter transmitter = station(frequency, here);
+        RadioReceiver receiver = (RadioReceiver) frequency.addReceiver(UUID.randomUUID(), there);
+        receiver.frequencingType(SimpleRadioFrequencing.RECEIVER);
+
+        boolean before = SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional;
+        SignalReport closed, open;
+        try {
+            SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional = false;
+            closed = SignalReport.measure(transmitter, receiver);
+            SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional = true;
+            open = SignalReport.measure(transmitter, receiver);
+        } finally {
+            SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional = before;
+        }
+        frequency.removeReceiver(receiver);
+        frequency.removeTransmitter(transmitter);
+        helper.assertTrue(closed.strength() == 0, "The Nether is in reach without being allowed: " + closed);
+        helper.assertTrue(open.strength() > 0 && open.distance() == -1, "The Nether is not in reach although it is allowed: " + open);
         helper.succeed();
     }
 

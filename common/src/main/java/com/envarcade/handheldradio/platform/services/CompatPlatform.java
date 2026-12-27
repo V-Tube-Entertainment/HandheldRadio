@@ -28,10 +28,12 @@ public interface CompatPlatform {
      * The real separation between two positions in a shared orbital frame, in blocks, for mods that model
      * dimensions as celestial bodies.
      *
-     * @return null when the loader or the installed mods cannot answer, in which case the caller falls back to
-     * the flat cross-dimensional penalty.
+     * @return null when both are in the same world, or the installed mods do not know where one of them is.
      */
     default Double orbitalDistance(WorldlyPosition from, WorldlyPosition to) { return null; }
+
+    /** @return whether these are in separate places in space that merely share a dimension, so its coordinates say nothing about how they lie. */
+    default boolean isApart(WorldlyPosition one, WorldlyPosition other) { return false; }
 
     /**
      * @return the same for every block of one vehicle, including anything coupled to it, or null for blocks that are not

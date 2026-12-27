@@ -237,27 +237,12 @@ public class RadioSource implements Source {
             transmissionDiminishment = type.transmissionDiminishment;
             diminishmentMethod = type.diminishmentMethod;
 
-            if (to instanceof RadioReceiver receiver) {
-                if (distance > receiver.frequencingType.receptionFloor) {
-                    distance = Math.max(receiver.frequencingType.receptionFloor, distance - receiver.getPower(fromPos));
-                }
-            }
-
-            if (fromPos.level.dimensionType() != toPos.level.dimensionType()) {
-                if (SimpleRadioLibrary.SERVER_CONFIG.frequency.crossDimensional) {
-                    // Where a mod models these dimensions as celestial bodies, charge the real separation
-                    // between them instead of a flat penalty; the cost then varies as the bodies orbit.
-                    Double orbital = CompatCore.orbitalDistance(fromPos, toPos);
-                    if (orbital != null) {
-                        distance = orbital;
-                    } else {
-                        double interference = SimpleRadioLibrary.SERVER_CONFIG.frequency.dimensionalInterference;
-                        transmissionDiminishment += frequency.getModulation() == Frequency.Modulation.FREQUENCY ? interference : interference/2;
-                    }
-                } else {
-                    this.transmissionPower = 0;
-                    transmissionDiminishment = 0;
-                }
+            RadioPath path = RadioPath.between(fromPos, toPos);
+            if (path == null) {
+                this.transmissionPower = 0;
+            } else {
+                distance = to instanceof RadioReceiver receiver ? path.distanceTo(receiver, fromPos) : path.distance();
+                transmissionDiminishment += path.interference(frequency.getModulation());
             }
 
             // Weather and sky clearance only apply over the air; wires are physical and unaffected.
