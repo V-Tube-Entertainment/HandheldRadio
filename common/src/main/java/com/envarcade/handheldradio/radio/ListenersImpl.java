@@ -43,6 +43,8 @@ public class ListenersImpl implements Listeners {
             float distance = position.distance(at);
             if (distance > listener.getRange()) continue;
 
+            // Radios in the same inventory are equally far away, and none of them may push out another.
+            while (qualified.containsKey(distance)) distance = Math.nextUp(distance);
             qualified.put(distance, listener);
         }
         return qualified;

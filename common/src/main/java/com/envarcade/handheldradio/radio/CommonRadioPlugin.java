@@ -15,7 +15,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.net.URL;
 import java.util.Enumeration;
-import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -61,37 +60,6 @@ public class CommonRadioPlugin {
         }
 
         return activity / data.length; // equivalent as the sample size of the array seems to always be 960
-    }
-
-    public static short[] combineAudio(List<short[]> audioParts) {
-        if (audioParts.size() == 1) {
-            return audioParts.get(0);
-        }
-
-        short[] result = new short[960];
-
-        int sample;
-        for (int i = 0; i < result.length; i++) {
-            sample = 0;
-
-            // Combining all the audio parts
-            if (!audioParts.isEmpty()) {
-                for (short[] audio : audioParts) {
-                    if (audio == null) {
-                        sample += 0;
-                    } else {
-                        sample += audio[i];
-                    }
-                }
-
-                // Averaging the audio
-                sample /= audioParts.size();
-            }
-
-            result[i] = (short) Math.max(Short.MIN_VALUE, Math.min(sample, Short.MAX_VALUE));
-        }
-
-        return result;
     }
 
     public static double getFalloff(float distance, float range) {

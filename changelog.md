@@ -33,6 +33,10 @@
 - Create: Loconautics. Its train cars are Sable sub-levels, so radios on trains work the way they do on any other vehicle.
 
 ### Fixed
+- Voices were slowed down over handheld radios, which received everything twice. The same happened to a voice that arrived both directly and through a relay, and to several people sharing a microphone.
+- Hearing yourself over the radio, from someone else's radio, a speaker or a second radio of your own.
+- Only one of the radios in the same inventory could pick up what was said.
+- Voices could break up when the server hesitated for a moment.
 - Relay towers only passed a signal on as far as what was left of it would have reached, rather than at full strength.
 - On a dedicated server, players were not told which items are catalysts, so powered blocks looked as if they had none.
 - Radios that were the only one on their frequency went deaf when they became part of a vehicle, until they were retuned or reloaded.

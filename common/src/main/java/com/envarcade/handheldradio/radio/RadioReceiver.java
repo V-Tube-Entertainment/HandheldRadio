@@ -1,6 +1,5 @@
 package com.envarcade.handheldradio.radio;
 
-import com.envarcade.handheldradio.SimpleRadioApi;
 import com.envarcade.handheldradio.core.central.Upgrades;
 import com.envarcade.handheldradio.central.FrequencingType;
 import com.envarcade.handheldradio.central.Frequency;
@@ -35,10 +34,7 @@ public class RadioReceiver extends RadioRouter implements Receiver {
     }
     public RadioReceiver(Frequency frequency, Entity owner, UUID uuid) {
         this(frequency, uuid);
-        this.owner = owner;
-
-        boolean isClient = owner.level().isClientSide();
-        SimpleRadioApi.registerRouterSided(this, isClient, frequency);
+        this.owner = owner; // the frequency registers this, and doing so twice would have it receive everything twice
     }
     public RadioReceiver(Frequency frequency, WorldlyPosition location) {
         this(frequency, location, UUID.randomUUID());

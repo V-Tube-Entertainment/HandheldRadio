@@ -153,9 +153,20 @@ public class RadioSource implements Source {
         return originalOwner == null ? owner : originalOwner;
     }
 
+    /** @return an id for what one voice sends one way, as the same voice may also arrive by another. */
+    public static UUID streamOf(Source source) {
+        UUID way = source.getOwner(), voice = source.getRealOwner();
+        if (way.equals(voice)) return voice;
+        return new UUID(
+                voice.getMostSignificantBits() ^ way.getMostSignificantBits(),
+                voice.getLeastSignificantBits() ^ way.getLeastSignificantBits()
+        );
+    }
+
     @Override
     public void delegate(UUID owner) {
-        this.originalOwner = this.owner;
+        // Only the first of these is who it came from. Any after that are what it went through.
+        if (this.originalOwner == null) this.originalOwner = this.owner;
         this.owner = owner;
     }
 

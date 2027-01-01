@@ -157,7 +157,7 @@ public class AnnouncerBlockEntity extends AuditoryBlockEntity implements Listeni
         if (!(listener instanceof RadioListener listener)) return;
 
         WorldlyPosition location = CompatCore.modifyPosition(WorldlyPosition.of(worldPosition, level, worldPosition));
-        RadioSource source = new RadioSource(id, location, frame, 1);
+        RadioSource source = new RadioSource(id, location, frame.clone(), 1); // or a replay would be taken for an echo
         if (frame.length == 0) listener.getDecoder(id).resetState();
         else source.activity = CommonRadioPlugin.analyzeActivity(listener.getDecoder(id).decode(frame));
 

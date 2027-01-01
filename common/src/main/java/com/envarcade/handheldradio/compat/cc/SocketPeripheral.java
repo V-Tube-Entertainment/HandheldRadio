@@ -2,6 +2,7 @@ package com.envarcade.handheldradio.compat.cc;
 
 import com.envarcade.handheldradio.central.Socket;
 import com.envarcade.handheldradio.radio.RadioRouter;
+import com.envarcade.handheldradio.radio.RadioSource;
 import com.envarcade.handheldradio.radio.Source;
 import com.envarcade.handheldradio.routers.Router;
 import dan200.computercraft.api.lua.*;
@@ -29,7 +30,7 @@ public class SocketPeripheral<T extends BlockEntity & Socket> implements IPeriph
 
     public void accept(Router router, Source source) {
         RadioRouter radioRouter = (RadioRouter) router;
-        OpusDecoder decoder = radioRouter.getDecoder(source.getOwner());
+        OpusDecoder decoder = radioRouter.getDecoder(RadioSource.streamOf(source));
 
         LuaTable<?, ?> data;
         String sound;

@@ -14,6 +14,7 @@ public class RouterContainer<R extends Router> extends AbstractList<R> {
     private final List<R> content = new ArrayList<>();
 
     public boolean add(R router) {
+        for (R existing : content) if (existing == router) return false;
 
         // See if we can figure out the side from the router
         Boolean isClient = router.isClientSide();

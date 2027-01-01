@@ -57,9 +57,7 @@ public class Intercom {
 
         listener.compileActivity(source);
 
-        // Somebody between two stations is heard by both. Those are separate streams, and must not be mixed up.
-        UUID station = listener.getReference(), voice = source.getOwner();
-        UUID stream = new UUID(voice.getMostSignificantBits() ^ station.getMostSignificantBits(), voice.getLeastSignificantBits() ^ station.getLeastSignificantBits());
+        source.delegate(listener.getReference());
 
         Level level = listener.getLocation().level;
         for (Intercom other : CONNECTED) {
@@ -67,7 +65,6 @@ public class Intercom {
 
             RadioSource copy = source.copy();
             copy.activity = source.activity;
-            copy.owner = stream;
             other.speaker.accept(copy);
         }
     }

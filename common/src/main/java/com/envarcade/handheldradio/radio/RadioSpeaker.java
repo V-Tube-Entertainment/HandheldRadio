@@ -8,12 +8,8 @@ import com.envarcade.handheldradio.core.central.Upgrades;
 import com.envarcade.handheldradio.central.WorldlyPosition;
 import com.envarcade.handheldradio.core.networking.packets.ClientboundSpeakSoundPacket;
 import com.envarcade.handheldradio.platform.Services;
-import com.envarcade.handheldradio.radio.effects.AudioEffect;
-import com.envarcade.handheldradio.radio.effects.BaseAudioEffect;
 import com.envarcade.handheldradio.routers.Speaker;
-import de.maxhenkel.voicechat.api.audiochannel.AudioPlayer;
 import de.maxhenkel.voicechat.api.audiochannel.LocationalAudioChannel;
-import de.maxhenkel.voicechat.api.opus.OpusDecoder;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +18,6 @@ import org.joml.Vector3f;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
 /**
  * A type of {@link RadioRouter} that accepts {@link RadioSource}s and emits them in-world.
@@ -31,17 +26,13 @@ import java.util.function.Supplier;
  * <br>
  * <b>Does not route further.</b>
  */
-public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Speaker {
+public class RadioSpeaker extends RadioRouter implements Speaker {
     /** Heard instead of any sound that is scrambled. */
     private static final String STATIC = "handheldradio:static";
     private static final Random NOISE = new Random();
 
-    // migrated to locational audio channels only due to alternatives not having range property
-    public LocationalAudioChannel audioChannel;
-    public AudioPlayer audioPlayer;
-    private final Map<UUID, Map<UUID, Queue<short[]>>> packetBuffer;
-    private final Map<UUID, OpusDecoder> decoders;
-    private final AudioEffect effect;
+    /** Everyone who can be heard, by who they are. Kept apart so that nobody has to listen to themselves. */
+    private final Map<UUID, VoiceStream> voices = new ConcurrentHashMap<>();
 
     public String category;
     public float range = 8;
@@ -53,10 +44,6 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
 
     protected RadioSpeaker(UUID id) {
         super(id);
-
-        packetBuffer = new ConcurrentHashMap<>();
-        decoders = new ConcurrentHashMap<>();
-        effect = new BaseAudioEffect();
     }
     protected RadioSpeaker() {
         this(UUID.randomUUID());
@@ -107,47 +94,12 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
     }
 
     @Override
-    public short[] get() {
-        short[] audio = generatePacket();
-        if (audio == null) {
-            if (audioPlayer != null)
-                audioPlayer.stopPlaying();
-
-            audioPlayer = null;
-            return null;
-        }
-        return audio;
-    }
-
-    public short[] generatePacket() {
-        List<short[]> totalPacketsToCombine = new ArrayList<>();
-
-        for (Map.Entry<UUID, Map<UUID, Queue<short[]>>> listenerPacket : packetBuffer.entrySet()) {
-            Map<UUID, Queue<short[]>> playerPackets = listenerPacket.getValue();
-            if (playerPackets.isEmpty()) continue;
-
-            List<short[]> playerPacketsToCombine = new ArrayList<>();
-            for (Map.Entry<UUID, Queue<short[]>> playerPacket : playerPackets.entrySet()) {
-                short[] audio = playerPacket.getValue().poll();
-                if (audio != null) playerPacketsToCombine.add(audio);
-            }
-            playerPackets.values().removeIf(Queue::isEmpty);
-
-            totalPacketsToCombine.add(CommonRadioPlugin.combineAudio(playerPacketsToCombine));
-        }
-        packetBuffer.values().removeIf(Map::isEmpty);
-
-        if (totalPacketsToCombine.isEmpty()) return null;
-
-        return CommonRadioPlugin.combineAudio(totalPacketsToCombine);
-    }
-
-    @Override
     public void updateLocation(WorldlyPosition location) {
         super.updateLocation(location);
 
-        if (audioChannel != null) {
-            audioChannel.updateLocation(CommonRadioPlugin.serverApi.createPosition(location.x, location.y, location.z));
+        for (VoiceStream voice : voices.values()) {
+            LocationalAudioChannel channel = voice.getChannel();
+            if (channel != null) channel.updateLocation(CommonRadioPlugin.serverApi.createPosition(location.x, location.y, location.z));
         }
     }
 
@@ -156,6 +108,12 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
         super.tick(tickCount);
 
         if (speakingTime > 0) speakingTime--;
+
+        if (tickCount % 100 == 0) voices.values().removeIf(voice -> {
+            if (!voice.isIdle()) return false;
+            voice.close();
+            return true;
+        });
     }
 
     @Override
@@ -167,8 +125,8 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
     }
 
     public void speak(Source source) {
-        this.compileActivity(source);
         RadioSource radioSource = (RadioSource) source;
+        if (radioSource.data == null) this.compileActivity(source);
 
         // Severity calculation
         ServerLevel level = null;
@@ -186,9 +144,8 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
 
         // A clarity module cleans up the signal at the point it is played back, so it uses this speaker's
         // upgrades rather than those of whatever transmitted it.
-        this.effect.severity = (float) (radioSource.computeSeverity() * Upgrades.clarityMultiplier(upgrades));
-        this.effect.volume = radioSource.volume;
-        if (this.effect.severity >= 100) return;
+        float severity = (float) (radioSource.computeSeverity() * Upgrades.clarityMultiplier(upgrades));
+        if (severity >= 100) return;
 
         // Parsing sound event
         if (radioSource.data == null) {
@@ -204,7 +161,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
                 } else {
                     CommonSimpleRadio.info(
                             "Speaker {} now playing '{}' at severity {}",
-                            this.getReference(), radioSource.sound, this.effect.severity
+                            this.getReference(), radioSource.sound, severity
                     );
                 }
             }
@@ -215,7 +172,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
                     boolean scrambled = radioSource.cipher != null && !radioSource.sound.isEmpty();
                     Services.NETWORKING.sendToPlayer(player, new ClientboundSpeakSoundPacket(
                             this.getReference(), scrambled ? STATIC : radioSource.sound,
-                            radioSource.volume, scrambled ? 1 : radioSource.pitch, scrambled ? 0 : this.effect.severity,
+                            radioSource.volume, scrambled ? 1 : radioSource.pitch, scrambled ? 0 : severity,
                             scrambled ? 0 : radioSource.offset, radioSource.seed
                     ));
                 }
@@ -224,29 +181,16 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
             return;
         }
 
-        // Packet buffer
-        Map<UUID, Queue<short[]>> listenerPackets = packetBuffer.computeIfAbsent(radioSource.owner, k -> new ConcurrentHashMap<>());
-        Queue<short[]> playerPackets = listenerPackets.computeIfAbsent(radioSource.getRealOwner(), k -> new LinkedList<>());
-        if (playerPackets.isEmpty()) {
-            for (int i = 0; i < SimpleRadioLibrary.SERVER_CONFIG.frequency.packetBuffer; i++) {
-                //playerPackets.offer(null);
-            }
-        }
-
-        // Decoding
-        byte[] data = radioSource.data;
-
-        OpusDecoder decoder = getDecoder(radioSource.owner);
-        if (data == null || data.length == 0) {
-            decoder.resetState();
+        VoiceStream voice = voices.computeIfAbsent(radioSource.getRealOwner(), VoiceStream::new);
+        if (radioSource.data.length == 0) {
+            voice.finish();
             return;
         }
-        short[] decoded = decoder.decode(data);
-        if (radioSource.cipher != null) scramble(decoded);
-        short[] filtered = effect.apply(decoded);
 
-        if (!CommonRadioPlugin.isAudioValid(filtered)) return;
-        playerPackets.offer(filtered);
+        boolean live = level.getServer().getPlayerList().getPlayer(voice.voice) != null;
+        short[] decoded = voice.offer(radioSource.data, severity, radioSource.volume, radioSource.cipher != null, live);
+        if (decoded == null) return; // it got here another way as well
+        this.compileActivity(source);
 
         // Loader-specific compat
         Services.COMPAT.onData(this, radioSource, decoded);
@@ -254,8 +198,7 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
         // Common compat
         CompatCore.onData(this, radioSource, decoded);
 
-        if (this.audioPlayer == null)
-            getAudioPlayer().startPlaying();
+        if (voice.start()) voice.play(createChannel(voice.voice));
     }
 
     /** Leaves nothing of the original but how long it is. */
@@ -263,32 +206,35 @@ public class RadioSpeaker extends RadioRouter implements Supplier<short[]>, Spea
         for (int i = 0; i < audio.length; i++) audio[i] = (short) (NOISE.nextGaussian() * 1200);
     }
 
-    public OpusDecoder getDecoder(UUID sender) {
-        return decoders.computeIfAbsent(sender, uuid -> CommonRadioPlugin.serverApi.createDecoder());
+    private LocationalAudioChannel createChannel(UUID voice) {
+        // One of its own for each voice at each speaker, as those are played at the same time.
+        UUID id = new UUID(
+                voice.getMostSignificantBits() ^ reference.getMostSignificantBits(),
+                voice.getLeastSignificantBits() ^ reference.getLeastSignificantBits()
+        );
+
+        // No extra centering here: WorldlyPosition.of(BlockPos) is already block-centered, and
+        // updateLocation() above feeds the un-offset position every tick anyway.
+        WorldlyPosition location = this.getLocation();
+        LocationalAudioChannel channel = CommonRadioPlugin.serverApi.createLocationalAudioChannel(id,
+                CommonRadioPlugin.serverApi.fromServerLevel(location.level),
+                CommonRadioPlugin.serverApi.createPosition(location.x, location.y, location.z)
+        );
+        channel.setDistance(range);
+        channel.setCategory(category);
+        channel.setFilter(player -> isMeantFor(player.getUuid(), voice));
+        return channel;
     }
 
-    private AudioPlayer getAudioPlayer() {
-        if (this.audioPlayer == null) {
-
-            WorldlyPosition location = this.getLocation();
-            this.audioChannel = CommonRadioPlugin.serverApi.createLocationalAudioChannel(this.reference,
-                    CommonRadioPlugin.serverApi.fromServerLevel(location.level),
-                    // No extra centering here: WorldlyPosition.of(BlockPos) is already block-centered, and
-                    // updateLocation() below feeds the un-offset position every tick anyway.
-                    CommonRadioPlugin.serverApi.createPosition(location.x, location.y, location.z)
-            );
-            audioChannel.setDistance(range);
-            audioChannel.setCategory(category);
-
-            this.audioPlayer = CommonRadioPlugin.serverApi.createAudioPlayer(audioChannel, CommonRadioPlugin.serverApi.createEncoder(), this);
-        }
-        return this.audioPlayer;
+    /** Nobody wants to hear themselves a moment later, whether from a friend's radio or a second one of their own. */
+    public static boolean isMeantFor(UUID listener, UUID voice) {
+        return !listener.equals(voice);
     }
 
     @Override
     public void invalidate() {
-        if (this.audioPlayer != null)
-            this.audioPlayer.stopPlaying();
+        voices.values().forEach(VoiceStream::close);
+        voices.clear();
 
         super.invalidate();
     }
